@@ -11,7 +11,6 @@ export type ApiResponse<T> = { data: T; headers: Headers };
 
 const CSRF_COOKIE = "XSRF-TOKEN";
 const CSRF_HEADER = "X-XSRF-TOKEN";
-const NO_CONTENT = 204;
 const SAFE_METHODS: ReadonlySet<HttpMethod> = new Set(["GET"]);
 
 function readCookie(name: string): string | undefined {
@@ -41,7 +40,8 @@ export async function request<T>(method: HttpMethod, path: string, options: Requ
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   });
   if (!response.ok) throw await toApiError(response);
-  const data = response.status === NO_CONTENT ? undefined : await response.json();
+  const text = await response.text();
+  const data: unknown = text === "" ? undefined : JSON.parse(text);
   return { data: data as T, headers: response.headers };
 }
 

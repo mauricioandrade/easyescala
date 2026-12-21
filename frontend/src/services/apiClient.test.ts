@@ -85,6 +85,14 @@ describe("apiClient", () => {
     expect(result).toBeUndefined();
   });
 
+  it("should resolve to undefined when an accepted response has an empty body", async () => {
+    server.use(http.post(`*${ORDERS_URL}`, () => new HttpResponse(null, { status: 202 })));
+
+    const result = await apiPost(ORDERS_URL, { name: "x" });
+
+    expect(result).toBeUndefined();
+  });
+
   it("should expose response headers when using request directly", async () => {
     server.use(http.get(`*${ORDERS_URL}/1`, () => HttpResponse.json({ id: "1" }, { headers: { ETag: '"3"' } })));
 
