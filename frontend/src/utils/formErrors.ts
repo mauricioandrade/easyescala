@@ -10,6 +10,6 @@ export function applyServerFieldErrors<T extends FieldValues>(
 ): boolean {
   const rule = rules.find((candidate) => messageForType(error, candidate.type));
   if (!rule) return false;
-  setError(rule.field, { type: "server", message: messageForType(error, rule.type) });
+  setError(rule.field, { type: "server", message: messageForType(error, rule.type) }, { shouldFocus: true });
   return true;
 }

@@ -13,6 +13,8 @@ Uma tela com erro volta ao normal ao navegar; erros do servidor presos a um camp
 
 ## Arquivos
 
+- **Criar:**
+  - frontend/src/components/RouteErrorBoundary.tsx
 - **Alterar:**
   - frontend/src/components/AppShell.tsx, frontend/src/App.tsx
   - frontend/src/utils/formErrors.ts, frontend/src/utils/fieldErrors.ts
@@ -29,15 +31,18 @@ Uma tela com erro volta ao normal ao navegar; erros do servidor presos a um camp
 
 ## Testes
 
-- [ ] Tela que lança erro: navegar mostra a nova tela
-- [ ] 409 de CNPJ leva o foco ao campo CNPJ
+- [x] Tela que lança erro: navegar mostra a nova tela
+- [x] 409 de CNPJ leva o foco ao campo CNPJ
 
 ## Critérios de pronto
 
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
-—
+- `RouteErrorBoundary` (novo) junta o `ErrorBoundary` com `resetKeys={[pathname]}`; usado no `App` e no `AppShell`.
+- Erros de campo vindos do servidor: `shouldFocus` no erro de regra (`applyServerFieldErrors`) e no primeiro erro de validação (`applyValidationErrors`). O foco no campo faz o leitor de tela ler a mensagem pelo `aria-describedby`.
+- Playwright: projeto `setup` com `trace: "off"`, para o trace de uma nova tentativa no CI não guardar a senha do platform admin.
+- Verificação: lint 0, typecheck 0, 245 testes, 97,1% de linhas, build OK; E2E 3/3.

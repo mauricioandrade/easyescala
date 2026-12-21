@@ -13,16 +13,18 @@ function Broken(): never {
   throw new Error("quebrou");
 }
 
-function renderShell(child = <p>Conteúdo</p>) {
+function renderShell(child = <p>Conteúdo</p>, initialPath = "/") {
   return renderWithProviders(
     <Routes>
       <Route element={<RequireAuth />}>
         <Route element={<AppShell />}>
           <Route path="/" element={child} />
+          <Route path="/quebrada" element={<Broken />} />
         </Route>
       </Route>
       <Route path="*" element={<CurrentPath />} />
     </Routes>,
+    initialPath,
   );
 }
 
@@ -56,5 +58,14 @@ describe("AppShell", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Esta tela encontrou um erro");
     expect(screen.getByRole("button", { name: "Sair" })).toBeVisible();
+  });
+
+  it("should show the next view when navigating away from a crashed view", async () => {
+    renderShell(<p>Conteúdo</p>, "/quebrada");
+    await screen.findByRole("alert");
+
+    await userEvent.click(screen.getByRole("link", { name: "Início" }));
+
+    expect(await screen.findByText("Conteúdo")).toBeVisible();
   });
 });

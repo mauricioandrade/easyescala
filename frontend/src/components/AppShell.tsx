@@ -1,10 +1,9 @@
 import { Outlet } from "react-router";
-import { ErrorBoundary } from "react-error-boundary";
 import { useAuthenticatedSession } from "@/hooks/useSession";
 import { activeMembership } from "@/utils/sessionRoutes";
 import { AppHeader } from "./AppHeader";
+import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { TrialBanner } from "./TrialBanner";
-import { ViewErrorFallback } from "./ViewErrorFallback";
 
 export function AppShell() {
   const session = useAuthenticatedSession();
@@ -14,9 +13,9 @@ export function AppShell() {
       <AppHeader />
       <TrialBanner isCompanyAdmin={isCompanyAdmin} />
       <main className="mx-auto w-full max-w-5xl p-4 md:p-6">
-        <ErrorBoundary FallbackComponent={ViewErrorFallback}>
+        <RouteErrorBoundary>
           <Outlet />
-        </ErrorBoundary>
+        </RouteErrorBoundary>
       </main>
     </div>
   );

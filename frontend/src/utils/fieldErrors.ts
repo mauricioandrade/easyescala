@@ -15,8 +15,8 @@ export function applyValidationErrors<T extends FieldValues>(
   setError: UseFormSetError<T>,
   fields: readonly Path<T>[],
 ): void {
-  knownErrors(error, fields).forEach((fieldError) => {
+  knownErrors(error, fields).forEach((fieldError, index) => {
     const field = fields.find((candidate) => candidate === fieldError.field);
-    if (field) setError(field, { type: "server", message: fieldError.message });
+    if (field) setError(field, { type: "server", message: fieldError.message }, { shouldFocus: index === 0 });
   });
 }

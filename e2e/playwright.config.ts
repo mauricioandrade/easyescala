@@ -5,7 +5,6 @@ import { PLATFORM_ADMIN_STATE } from "./support/env";
 const ROOT_ENV_FILE = "../.env";
 if (existsSync(ROOT_ENV_FILE)) process.loadEnvFile(ROOT_ENV_FILE);
 
-
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -19,7 +18,7 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   projects: [
-    { name: "setup", testMatch: /.*\.setup\.ts/ },
+    { name: "setup", testMatch: /.*\.setup\.ts/, use: { trace: "off" } },
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"], storageState: PLATFORM_ADMIN_STATE },

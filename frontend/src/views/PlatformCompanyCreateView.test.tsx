@@ -86,6 +86,7 @@ describe("PlatformCompanyCreateView", () => {
 
     expect(await screen.findByText("Este CNPJ já está cadastrado.")).toBeVisible();
     expect(screen.getByLabelText("CNPJ")).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("CNPJ")).toHaveFocus();
   });
 
   it("should show server validation errors on their fields", async () => {
@@ -100,6 +101,7 @@ describe("PlatformCompanyCreateView", () => {
     await submit();
 
     expect(await screen.findByText("E-mail inválido.")).toBeVisible();
+    expect(screen.getByLabelText("E-mail do admin")).toHaveFocus();
     expect(screen.queryByText("Dados inválidos.")).not.toBeInTheDocument();
   });
 
