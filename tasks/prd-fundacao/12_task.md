@@ -32,17 +32,26 @@ Cada empresa tem uma assinatura com histórico de mudanças; empresas suspensas 
 
 ## Testes
 
-- [ ] SubscriptionServiceIT: trial criado com fim = hoje + dias; mudança grava histórico com autor e nota
-- [ ] SubscriptionWriteGuardIT: suspensa → POST de convite 403 com a mensagem; GET 200; logout e marcar aviso como lido continuam funcionando
-- [ ] SubscriptionControllerIT: dias restantes calculados; empresa B não aparece para A
+- [x] SubscriptionServiceIT: trial criado com fim = hoje + dias; mudança grava histórico com autor e nota
+- [x] SubscriptionWriteGuardIT: suspensa → POST de convite 403 com a mensagem; GET 200; logout e marcar aviso como lido continuam funcionando
+- [x] SubscriptionControllerIT: dias restantes calculados; empresa B não aparece para A
 
 ## Critérios de pronto
 
-- [ ] RF-23 e RF-24 atendidos (serviço do RF-19 pronto para o platform)
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-23 e RF-24 atendidos (serviço do RF-19 pronto para o platform)
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 A cobrança nunca apaga dados (domain.md §7).
+
+**Feito (2026-12-21), notas para as próximas tarefas:**
+- API pública: `SubscriptionService.startTrial(companyId, TrialRequest(plan, max, trialDays), actorId)`, `change(companyId, SubscriptionChange, ChangeContext(actorId, note, expectedVersion))` → `412 stale-version` se a versão não bater (o platform faz o `If-Match`/`ETag` com `SubscriptionView.version()`), `findForCompany`, `history`, `isReadOnly`. Mudança sem diferença real não grava histórico.
+- O histórico é gravado e lido por `SubscriptionHistoryStore` (JdbcClient + jsonb), sem entidade JPA: o Hibernate 7 com Jackson 3 não mapeia `jsonb` de forma simples. A tabela é append-only para o app (`REVOKE UPDATE, DELETE`).
+- `trial_notifications` foi criada na V6; a entidade/store fica para a tarefa 14 (job do teste).
+- `trialDaysLeft` = dias entre hoje (`Clock`, São Paulo) e `trialEndsOn`, no mínimo 0; `null` fora de `TRIAL`.
+- `SubscriptionWriteGuardFilter` é um filtro de servlet comum (fora do `SecurityConfig`), que roda dentro da cadeia de segurança, depois do `ActiveMembershipFilter`, e por isso enxerga o `TenantContext`. Platform admin não passa pela barreira.
+- `ActiveEmployeeCounter` (porta do billing) tem a implementação provisória `NoEmployeesYetCounter` (0). O workforce deve substituí-la (remover o provisório).
+- Testes: `PlatformAdminBootstrapIT` agora tira a marca `platform_admin` dos existentes em vez de apagá-los (o histórico tem FK para `users`).

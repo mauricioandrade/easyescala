@@ -29,11 +29,8 @@ class PlatformAdminBootstrapIT extends IntegrationTest {
     private JdbcClient jdbcClient;
 
     @BeforeEach
-    void removeExistingPlatformAdmins() {
-        var admins = "SELECT id FROM users WHERE platform_admin";
-        jdbcClient.sql("DELETE FROM password_reset_tokens WHERE user_id IN (" + admins + ")").update();
-        jdbcClient.sql("DELETE FROM terms_acceptances WHERE user_id IN (" + admins + ")").update();
-        jdbcClient.sql("DELETE FROM users WHERE platform_admin").update();
+    void demoteExistingPlatformAdmins() {
+        jdbcClient.sql("UPDATE users SET platform_admin = false WHERE platform_admin").update();
     }
 
     @Test
