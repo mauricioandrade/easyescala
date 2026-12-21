@@ -5,6 +5,7 @@ import { STRONG_PASSWORD, uniqueCnpj, uniqueEmail } from "./uniqueData";
 
 const CSRF_COOKIE = "XSRF-TOKEN";
 const CSRF_HEADER = "X-XSRF-TOKEN";
+const NO_SESSION = { cookies: [], origins: [] };
 
 async function csrfHeaders(context: APIRequestContext): Promise<Record<string, string>> {
   await context.get("/api/v1/auth/session");
@@ -28,7 +29,7 @@ async function createCompany(baseURL: string, adminEmail: string): Promise<void>
 }
 
 async function acceptInvitation(baseURL: string, invitationPath: string): Promise<void> {
-  const visitor = await playwrightRequest.newContext({ baseURL });
+  const visitor = await playwrightRequest.newContext({ baseURL, storageState: NO_SESSION });
   const token = invitationPath.split("/").at(-1);
   const preview = await (await visitor.get(`/api/v1/public/invitations/${token}`)).json();
   await postJson(visitor, `/api/v1/public/invitations/${token}/accept`, {

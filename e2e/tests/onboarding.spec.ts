@@ -3,6 +3,8 @@ import { linkFromLatestEmail } from "../support/mailpit";
 import { fillNewPassword } from "../support/pages";
 import { STRONG_PASSWORD, uniqueCnpj, uniqueEmail } from "../support/uniqueData";
 
+const NO_SESSION = { cookies: [], origins: [] };
+
 async function registerCompany(page: Page, adminEmail: string): Promise<void> {
   await page.goto("/plataforma");
   await page.getByRole("link", { name: "Cadastrar empresa" }).click();
@@ -40,7 +42,8 @@ test("should onboard a company from registration to its admin inviting another a
   await expect(page.getByRole("heading", { name: "Posto Onboarding" })).toBeVisible();
 
   const invitationPath = await linkFromLatestEmail(request, adminEmail, "/convite/");
-  const admin = await (await browser.newContext({ baseURL, locale: "pt-BR" })).newPage();
+  const adminContext = await browser.newContext({ baseURL, locale: "pt-BR", storageState: NO_SESSION });
+  const admin = await adminContext.newPage();
   await admin.goto(invitationPath);
   await fillNewPassword(admin, STRONG_PASSWORD);
   await admin.getByLabel("Li e aceito os termos de uso e a política de privacidade.").check();
