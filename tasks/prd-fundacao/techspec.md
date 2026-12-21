@@ -245,7 +245,7 @@ Aprovadas pelo usuário em 2026-12-21. As versões vêm dos BOMs (Spring Boot 4.
 
 **Backend:** `spring-boot-starter-web`, `-security`, `-data-jpa`, `-validation`, `-mail`, `-actuator`, `flyway-core` + `flyway-database-postgresql`, `postgresql`, `spring-session-jdbc`, `spring-modulith-starter-core` + `-starter-jpa`/`-starter-jdbc` (registro de eventos), `springdoc-openapi-starter-webmvc-ui`, `bucket4j` (core, em memória); testes: `spring-boot-starter-test`, `spring-security-test`, `spring-modulith-starter-test`, `testcontainers` (postgresql, junit-jupiter); plugin JaCoCo.
 
-**Frontend:** `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`, `tailwindcss`, shadcn/ui (componentes copiados + `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`, `@radix-ui/*` conforme o componente), `date-fns`, `vite-plugin-pwa`, `openapi-typescript`; dev: `vitest`, `@vitest/coverage-v8`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `jsdom`, `msw`, ESLint + `eslint-plugin-react-hooks`.
+**Frontend:** `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `react-hook-form`, `zod`, `react-error-boundary` (aprovada em 2026-12-21, regra 16 da `react-frontend`), `@hookform/resolvers`, `tailwindcss`, shadcn/ui (componentes copiados + `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`, `@radix-ui/*` conforme o componente), `date-fns`, `vite-plugin-pwa`, `openapi-typescript`; dev: `vitest`, `@vitest/coverage-v8`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `jsdom`, `msw`, ESLint + `eslint-plugin-react-hooks`.
 
 **E2E:** `@playwright/test`.
 

@@ -80,4 +80,6 @@ Ficam em `.agents/skills/` (Codex/Antigravity); `.claude/skills/` tem links para
 - `react-frontend`: regras e exemplos de React. Obrigatória em toda implementação no frontend.
 - `criar-prd`, `criar-techspec`, `criar-tasks`, `executar-task`, `executar-qa`, `executar-revisao`: fluxo SDD acima.
 - `caveman`: respostas curtas para economizar tokens (externa, versão em `skills-lock.json`).
+- `frontend-design` (Anthropic): direção visual, tipografia e paleta ao criar ou redesenhar telas. Use junto com a `react-frontend` ao começar uma tela nova ou o design system.
+- `web-design-guidelines` (Vercel): revisão de UI/UX e acessibilidade dos arquivos do frontend; use no `executar-revisao` e antes de fechar tarefas de tela.
 NÃO instale, atualize ou remova skills sem perguntar.
