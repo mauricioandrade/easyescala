@@ -46,6 +46,26 @@ public class Membership {
         this.createdAt = createdAt;
     }
 
+    public boolean isActive() {
+        return status == MembershipStatus.ACTIVE;
+    }
+
+    public void deactivate(UUID by, Instant now) {
+        this.status = MembershipStatus.INACTIVE;
+        this.deactivatedBy = by;
+        this.deactivatedAt = now;
+    }
+
+    public void reactivate() {
+        this.status = MembershipStatus.ACTIVE;
+        this.deactivatedBy = null;
+        this.deactivatedAt = null;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
     public UUID getId() {
         return id;
     }

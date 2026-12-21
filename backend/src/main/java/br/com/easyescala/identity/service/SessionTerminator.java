@@ -18,6 +18,14 @@ public class SessionTerminator {
         terminateAllExcept(userId, null);
     }
 
+    public void terminateWhereActiveCompany(UUID userId, UUID companyId) {
+        sessions.findByPrincipalName(userId.toString()).entrySet().stream()
+                .filter(entry -> companyId.equals(entry.getValue().getAttribute(SessionKeys.ACTIVE_COMPANY_ID)))
+                .map(java.util.Map.Entry::getKey)
+                .toList()
+                .forEach(sessions::deleteById);
+    }
+
     public void terminateAllExcept(UUID userId, String keepSessionId) {
         sessions.findByPrincipalName(userId.toString()).keySet().stream()
                 .filter(id -> !id.equals(keepSessionId))

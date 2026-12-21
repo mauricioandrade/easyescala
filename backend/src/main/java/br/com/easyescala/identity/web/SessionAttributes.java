@@ -1,5 +1,6 @@
 package br.com.easyescala.identity.web;
 
+import br.com.easyescala.identity.service.SessionKeys;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import java.util.Optional;
@@ -8,8 +9,8 @@ import org.springframework.session.FindByIndexNameSessionRepository;
 
 public final class SessionAttributes {
 
-    private static final String USER_ID = "easyescala.userId";
-    private static final String ACTIVE_COMPANY_ID = "easyescala.activeCompanyId";
+    private static final String USER_ID = SessionKeys.USER_ID;
+    private static final String ACTIVE_COMPANY_ID = SessionKeys.ACTIVE_COMPANY_ID;
 
     private SessionAttributes() {
     }

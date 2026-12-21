@@ -27,16 +27,22 @@ O admin da empresa lista os admins e desativa ou reativa outro admin; a desativa
 
 ## Testes
 
-- [ ] MemberDeactivationIT: desativado com sessão aberta recebe 401 na próxima requisição; último admin → 422; a si mesmo → 422; reativar devolve o acesso
-- [ ] MemberIsolationIT: admin da A não lista nem altera membro da B (404)
+- [x] MemberDeactivationIT: desativado com sessão aberta recebe 401 na próxima requisição; último admin → 422; a si mesmo → 422; reativar devolve o acesso
+- [x] MemberIsolationIT: admin da A não lista nem altera membro da B (404)
 
 ## Critérios de pronto
 
-- [ ] RF-08 e RF-09 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-08 e RF-09 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 O `ActiveMembershipFilter` (tarefa 7) já garante a derrubada; o encerramento das sessões é reforço.
+
+**Feito (2026-12-21), notas:**
+- Interpretação do RF-08: "cancela os convites pendentes" = os convites **enviados pela pessoa desativada** (`invited_by`). Não pode existir convite pendente para o e-mail de quem já é membro (`409 already-member`). **Confirmar com o usuário.**
+- A regra do último admin trava os admins ativos da empresa (`SELECT ... FOR UPDATE`) contra desativações simultâneas. Pela API ela não é alcançável sozinha (quem desativa é outro admin ativo e não pode desativar a si mesmo), então é testada no serviço. Vale para chamadas futuras do platform.
+- `SessionTerminator.terminateWhereActiveCompany(userId, companyId)` encerra só as sessões com aquela empresa ativa. As chaves da sessão estão em `identity.service.SessionKeys`.
+- `ApiClient.patch` disponível para os testes.

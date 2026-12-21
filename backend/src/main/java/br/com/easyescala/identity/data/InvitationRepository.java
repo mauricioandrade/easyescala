@@ -18,6 +18,8 @@ public interface InvitationRepository extends JpaRepository<Invitation, UUID> {
 
     Page<Invitation> findByCompanyId(UUID companyId, Pageable pageable);
 
+    java.util.List<Invitation> findByCompanyIdAndInvitedByAndStatus(UUID companyId, UUID invitedBy, InvitationStatus status);
+
     Page<Invitation> findByCompanyIdAndStatus(UUID companyId, InvitationStatus status, Pageable pageable);
 
     @Query("""

@@ -14,7 +14,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 8 | Convites do admin da empresa e envio por e-mail | 5, 7 | sim (com 10 e 12) | feita |
 | 9 | Aceite público do convite e termos de uso | 8 | sim (com 11 e 13) | feita |
 | 10 | Esqueci a senha | 5, 7 | sim (com 8 e 12) | feita |
-| 11 | Membros: listar, desativar e reativar admins | 8 | sim (com 9 e 13) | pendente |
+| 11 | Membros: listar, desativar e reativar admins | 8 | sim (com 9 e 13) | feita |
 | 12 | Módulo billing: assinatura, histórico e barreira de somente leitura | 4, 7 | sim (com 8 e 10) | feita |
 | 13 | Job do período de teste e endpoints de avisos | 5, 12 | sim (com 9 e 11) | pendente |
 | 14 | Módulo platform: empresas e assinaturas | 4, 8, 12 | sim (com 15) | pendente |
