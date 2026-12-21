@@ -13,7 +13,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 7 | Segurança e sessão: login, logout, sessão, empresa ativa, troca de senha, bloqueio e rate limit | 4, 6 | não | feita |
 | 8 | Convites do admin da empresa e envio por e-mail | 5, 7 | sim (com 10 e 12) | feita |
 | 9 | Aceite público do convite e termos de uso | 8 | sim (com 11 e 13) | pendente |
-| 10 | Esqueci a senha | 5, 7 | sim (com 8 e 12) | pendente |
+| 10 | Esqueci a senha | 5, 7 | sim (com 8 e 12) | feita |
 | 11 | Membros: listar, desativar e reativar admins | 8 | sim (com 9 e 13) | pendente |
 | 12 | Módulo billing: assinatura, histórico e barreira de somente leitura | 4, 7 | sim (com 8 e 10) | pendente |
 | 13 | Job do período de teste e endpoints de avisos | 5, 12 | sim (com 9 e 11) | pendente |

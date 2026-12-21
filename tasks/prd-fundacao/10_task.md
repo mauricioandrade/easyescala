@@ -29,15 +29,17 @@ Qualquer pessoa pede a redefinição com resposta neutra; quem tem conta recebe 
 
 ## Testes
 
-- [ ] PasswordResetIT: e-mail existente e inexistente → mesma resposta, só o existente recebe e-mail; link usado ou com mais de 1 h (Clock) → 404; redefinição encerra a sessão aberta em outro "navegador"; senha fraca → 422
+- [x] PasswordResetIT: e-mail existente e inexistente → mesma resposta, só o existente recebe e-mail; link usado ou com mais de 1 h (Clock) → 404; redefinição encerra a sessão aberta em outro "navegador"; senha fraca → 422
 
 ## Critérios de pronto
 
-- [ ] RF-14 e RF-15 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-14 e RF-15 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Usuário desativado não recebe link.
+
+**Feito (2026-12-21):** mesmo padrão dos convites (evento `PasswordResetRequested(userId)` → `@Async @TransactionalEventListener` → token gerado no ouvinte, só o hash no banco, validade de 1 h). Um pedido novo marca os tokens abertos como usados. Usuário desativado ou inexistente não gera evento (a resposta é sempre 202 com corpo vazio). A redefinição zera o bloqueio de login e encerra **todas** as sessões. `users` e `password_reset_tokens` não têm RLS, então aqui não é preciso usar o modo sistema.
