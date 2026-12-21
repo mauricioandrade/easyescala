@@ -30,16 +30,22 @@ A pessoa convidada vê a empresa e o próprio nome pelo link, cria a senha (ou e
 
 ## Testes
 
-- [ ] InvitationFlowIT: preview mostra só empresa e nome; aceite com conta nova → 200 + sessão; segundo uso → 404; expirado → 410; sem aceitar termos → 422; senha fraca → 422
-- [ ] InvitationExistingAccountIT: sem login → 401; logado com o mesmo e-mail → ganha acesso à empresa B mantendo a A; logado com outro e-mail → 401
+- [x] InvitationFlowIT: preview mostra só empresa e nome; aceite com conta nova → 200 + sessão; segundo uso → 404; expirado → 410; sem aceitar termos → 422; senha fraca → 422
+- [x] InvitationExistingAccountIT: sem login → 401; logado com o mesmo e-mail → ganha acesso à empresa B mantendo a A; logado com outro e-mail → 401
 
 ## Critérios de pronto
 
-- [ ] RF-04, RF-05 e RF-06 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-04, RF-05 e RF-06 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Rotas públicas já cobertas pelo rate limit da tarefa 7.
+
+**Feito (2026-12-21), notas para as próximas tarefas:**
+- O preview devolve também `termsVersion` e `privacyVersion` vigentes (`easyescala.legal.*`, provisoriamente `"2026-12"`), para o frontend mandar de volta no aceite sem guardar as versões em código.
+- O primeiro acesso a um convite vencido responde 410 e o marca como `EXPIRED`; daí em diante o mesmo link responde 404 (`invitation-invalid`).
+- Conta existente sem sessão do mesmo e-mail → `401 login-required`. O aceite abre a sessão com a empresa do convite como ativa.
+- `InvitationFixture.inviteAndReadToken(companyId, email)` cria o convite e devolve o token lido do e-mail.
