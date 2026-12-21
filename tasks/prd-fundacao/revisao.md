@@ -47,3 +47,20 @@ Revisão por área: backend (Java, Spring) e frontend + E2E, mais as migrations 
 - **Frontend:** sem credenciais no storage, CSRF em todo método que não é GET, cache limpo no login, no logout e na troca de empresa, e fim de sessão leva ao login. Nada de tenant lido da URL, nenhuma regra trabalhista no cliente e nenhum `dangerouslySetInnerHTML`.
 - **Regras da skill:** componentes com até 30 linhas, sem props spreading, telas lazy, só Tailwind, StrictMode ligado, campos com label e `aria-describedby`.
 - **Testes:** cobrem isolamento, CSRF, bloqueio, rate limit, If-Match, somente leitura e o job do teste. No frontend, MSW, consultas por role e label, e os estados de carregando, vazio e erro. O E2E usa asserções web-first, sem espera fixa.
+
+## Correções (2026-12-21, tarefas 21 a 24)
+
+| Item | Situação | Commit |
+|---|---|---|
+| Crítico: senha acima de 72 bytes | Corrigido (tarefa 21) | `d6f3460` |
+| Importante: lock otimista, unicidade e sort viram 500 | Corrigido (tarefa 21) | `d6f3460` |
+| Importante: eventos sem reenvio | Corrigido (tarefa 22) | `7d3db15` |
+| Importante: tela com erro não destrava | Corrigido (tarefa 23) | `0dcc25a` |
+| Importante: erro de campo sem anúncio | Corrigido (tarefa 23) | `0dcc25a` |
+| Importante: trace do setup com a senha | Corrigido (tarefa 23) | `0dcc25a` |
+| Importante: tamanho de classes e linhas | Corrigido, exceto as entidades `Invitation` (123) e `User` (117): decisão pendente | `b8ae7d9` |
+| Sugestão: fuso do `TrialLifecycleJob` | Corrigido (tarefa 24) | `b8ae7d9` |
+
+As outras sugestões continuam abertas. Verificações depois das correções: `./mvnw verify` (188 testes, 96,8% de linhas); frontend com lint, typecheck, 245 testes (97,1%) e build; E2E 3/3.
+
+**Veredito após as correções: pronto para PR**, com a decisão sobre as duas entidades em aberto.
