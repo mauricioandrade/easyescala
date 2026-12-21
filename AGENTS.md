@@ -67,6 +67,14 @@ Cada funcionalidade segue as skills, nesta ordem, uma etapa por sessão:
 `criar-prd` → `criar-techspec` → `criar-tasks` → `executar-task` (uma tarefa por sessão) → `executar-qa` → `executar-revisao`.
 Os artefatos ficam em `tasks/prd-[slug]/`. A entrada do PRD é a [visão](EasyEscala-visao.md).
 
+## Orçamento de uso: antes de cada tarefa (OBRIGATÓRIO)
+Uma tarefa só começa se der para terminá-la dentro dos limites do plano.
+1. Antes de `executar-task` (e de cada tarefa de uma onda), chame a ferramenta `mcp__usage-meter__usage_status` (mod `usage-meter` do Claude Code).
+2. `canStartTask: true` → pode começar.
+3. `canStartTask: false` (limite de 5 h ≥ 80% ou semanal ≥ 90%) → NÃO comece. Deixe a tarefa como `pendente`, informe o motivo e o horário de `waitUntil`, e pare. Se a sessão estiver num `/loop`, agende a retomada para depois do reset.
+4. Uma tarefa já começada é terminada até um estado verde (testes passando + commit); nunca pare no meio com o build quebrado.
+5. Sem a ferramenta (outro harness ou sessão sem o mod): siga sem a checagem e avise isso no relatório.
+
 ## Skills do projeto
 Ficam em `.agents/skills/` (Codex/Antigravity); `.claude/skills/` tem links para elas (Claude Code):
 - `react-frontend`: regras e exemplos de React. Obrigatória em toda implementação no frontend.

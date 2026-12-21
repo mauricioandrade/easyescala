@@ -18,6 +18,9 @@ Implementa **uma** tarefa por sessão, com contexto limpo.
 
 ## Fluxo de trabalho
 
+### 0. Checar o orçamento de uso
+Siga a seção "Orçamento de uso" do `AGENTS.md`: chame `mcp__usage-meter__usage_status` e só comece se `canStartTask` for `true`. Se for `false`, não mude nada, informe o motivo e o `waitUntil`, e pare.
+
 ### 1. Carregar o contexto mínimo
 Leia, nesta ordem: `[n]_task.md`, as seções da `techspec.md` que a tarefa cita e os `RF-xx` do `prd.md`. Não leia o projeto inteiro: leia os arquivos listados em **Arquivos** e os vizinhos que servirem de referência.
 
