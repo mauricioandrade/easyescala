@@ -23,6 +23,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 17 | Frontend: área do admin (membros, convites, faixa do teste e avisos) | 11, 13, 16 | não | feita |
 | 18 | Frontend: área da plataforma | 14, 17 | não | feita |
 | 19 | E2E do fluxo principal | 15, 16, 17, 18 | não | feita |
+| 20 | Correções do QA: sessão encerrada leva ao login e erros 4xx sem novas tentativas | 19 | não | feita |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 
@@ -40,5 +41,6 @@ Status possíveis: pendente · em andamento · feita · bloqueada
 - **Onda 10:** 17
 - **Onda 11:** 18
 - **Onda 12:** 19 (E2E do fluxo principal)
+- **Onda 13:** 20 (correções do QA)
 
 Execução combinada: em sequência, nesta ordem, um commit por tarefa, com pausa para revisão ao fim de cada onda.

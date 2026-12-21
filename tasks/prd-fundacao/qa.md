@@ -75,3 +75,14 @@ Os dois têm a mesma origem (a configuração de `retry` do `QueryClient` em `fr
   - O 403 de CSRF no primeiro login foi corrigido no commit `c871f32` e conferido de novo nesta QA.
   - O limite de 20 chamadas por minuto nas rotas públicas (429 ao repetir a suíte E2E em sequência) é o comportamento esperado.
   - O relatório de falha do Playwright (`e2e/test-results/`) mostra o valor dos campos, inclusive senhas. É um cuidado de quem roda os testes, não um defeito do produto.
+
+## Reteste após a tarefa 20 (2026-12-21)
+
+| Bug | Resultado | Evidência |
+|---|---|---|
+| 1. Sessão encerrada no meio do uso não levava ao login | Corrigido: o admin desativado, na próxima ação, vai a `/entrar` em 128–228 ms com o aviso "Sua sessão foi encerrada. Entre de novo." | `reteste-bug1-sessao-encerrada-vai-ao-login.png` |
+| 2. Erros 4xx tentados de novo 3 vezes | Corrigido: "Empresa não encontrada." aparece em ~1,2 s, contando o carregamento da página | `reteste-bug2-nao-encontrada-na-hora.png` |
+
+Com o bug 1 corrigido, o critério do RF-08 passa, e a ressalva de tela do RF-13 e do RF-15 deixa de valer (a próxima ação leva ao login). Verificações depois da correção: `npm run lint`, `npm run typecheck`, `npm test` (244 testes, 97,1% de linhas), `npm run build` e `npx playwright test` (3/3) passaram.
+
+**Resultado após o reteste: APROVADO.**
