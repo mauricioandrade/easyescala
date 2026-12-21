@@ -6,7 +6,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 |---|---|---|---|---|
 | 1 | Esqueleto do backend e infraestrutura local | — | sim | feita |
 | 2 | Esqueleto do frontend PWA | — | sim | feita |
-| 3 | Módulo shared: tenant, RLS na conexão, erros, tempo, CNPJ, tokens e auditoria | 1 | não | pendente |
+| 3 | Módulo shared: tenant, RLS na conexão, erros, tempo, CNPJ, tokens e auditoria | 1 | não | feita |
 | 4 | Módulo company: empresa, unidade e setor padrão, e RLS provado | 3 | sim (com 5) | pendente |
 | 5 | Módulo notification: envio de e-mail e avisos no app | 3 | sim (com 4 e 6) | pendente |
 | 6 | Módulo identity: dados, política de senha e bootstrap do platform admin | 3, 4 | sim (com 5) | pendente |

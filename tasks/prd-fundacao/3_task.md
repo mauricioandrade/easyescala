@@ -35,19 +35,29 @@ O `shared` oferece `TenantContext`/`AccessScope`, o `TenantAwareDataSource` que 
 
 ## Testes
 
-- [ ] CnpjValidatorTest: CNPJs numéricos válidos e inválidos, alfanumérico válido (exemplo oficial da RFB), máscara, tamanho errado
-- [ ] TokenGeneratorTest: 43 caracteres Base64URL, hash determinístico de 64 hex, dois tokens diferentes
-- [ ] GlobalExceptionHandlerTest (WebMvc slice): 400 com campos, 404, BusinessException com type e status
-- [ ] TenantAwareDataSourceIT: a conexão recebe `app.company_id` do contexto; sem contexto fica vazio e `bypass_rls = off`
-- [ ] AuditLogIT: grava o evento; o usuário do app não consegue UPDATE/DELETE
+- [x] CnpjValidatorTest: CNPJs numéricos válidos e inválidos, alfanumérico válido (exemplo oficial da RFB), máscara, tamanho errado
+- [x] TokenGeneratorTest: 43 caracteres Base64URL, hash determinístico de 64 hex, dois tokens diferentes
+- [x] GlobalExceptionHandlerTest (WebMvc slice): 400 com campos, 404, BusinessException com type e status
+- [x] TenantAwareDataSourceIT: a conexão recebe `app.company_id` do contexto; sem contexto fica vazio e `bypass_rls = off`
+- [x] AuditLogIT: grava o evento; o usuário do app não consegue UPDATE/DELETE
 
 ## Critérios de pronto
 
-- [ ] Ninguém fora do `shared` precisa mexer no handler global para criar um erro novo
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] Ninguém fora do `shared` precisa mexer no handler global para criar um erro novo
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Isto é a base da segunda barreira (RF-17): falha fechada quando não há contexto. Mantenha as classes abaixo de 100 linhas.
+
+**Feito (2026-12-21), notas para as próximas tarefas:**
+- `shared` é um módulo **OPEN** no Spring Modulith (`package-info.java`): os outros módulos podem usar os subpacotes dele (`tenant`, `error`, `cnpj`, `security`, `audit`, `config`).
+- `TenantContext.runAsSystem(...)` **recusa rodar dentro de uma transação** (lança `IllegalStateException`): a conexão já teria sido configurada. Chame-o por fora do `@Transactional` (no controller, no filtro, no job, no ouvinte), nunca dentro do service transacional.
+- `TenantAwareDataSource` embrulha só o bean `dataSource` (o Flyway usa o próprio DataSource com o usuário owner).
+- Erros: lance `new BusinessException(HttpStatus.X, "tipo-em-kebab", "Mensagem em português.")` ou `NotFoundException`; o handler global já converte em Problem Details (`type` = `https://easyescala.com.br/problems/{tipo}`). Validação → 400 com `errors[{field,message}]`.
+- `AuditLog.record(AuditEntry.of(tipo, alvo, payload))` usa a empresa e o ator do contexto; em modo sistema use `.forCompany(id)`. A tabela é append-only para o app.
+- `AppProperties` (`easyescala.zone`, `frontend-url`, `mail.from`) e o bean `Clock` no fuso de São Paulo estão disponíveis.
+- CNPJ: `CnpjValidator.normalize/isValid` e a anotação `@ValidCnpj` (numérico e alfanumérico, conferido com o exemplo oficial `12.ABC.345/01DE-35`).
+- Cobertura do backend: 95,4% das linhas.
