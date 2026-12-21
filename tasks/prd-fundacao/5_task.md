@@ -31,15 +31,17 @@ O `notification` envia e-mail em texto pela porta `EmailSender` (SMTP/Mailpit) e
 
 ## Testes
 
-- [ ] NotificationServiceIT: cria, lista não lidos, marca como lido; aviso de outra empresa não aparece
-- [ ] SmtpEmailSenderTest: monta a mensagem (para, assunto, corpo, remetente)
+- [x] NotificationServiceIT: cria, lista não lidos, marca como lido; aviso de outra empresa não aparece
+- [x] SmtpEmailSenderTest: monta a mensagem (para, assunto, corpo, remetente)
 
 ## Critérios de pronto
 
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Os endpoints de avisos entram na tarefa 13. HTML fica fora (techspec §13).
+
+**Feito (2026-12-21):** API pública do módulo: `EmailSender`/`EmailMessage` e `NotificationService` (`notify(NewNotification)`, `listFor(userId, unreadOnly, pageable)`, `markRead(id, userId)` → `NotFoundException` para aviso de outro usuário). `notifications.user_id` ainda **sem FK**: adicionar `REFERENCES users (id)` na V5 (tarefa 6). `EmailMasker` (shared/privacy) mascara e-mails nos logs. Testes de integração: `IntegrationTest` importa `TestMailConfig`, então o `EmailSender` é o `CapturingEmailSender` (use `capturingEmailSender.lastTo(email)` para ler o e-mail enviado).
