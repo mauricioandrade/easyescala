@@ -33,18 +33,26 @@ O admin da empresa gerencia admins e convites, vê a faixa do teste e os avisos 
 
 ## Testes
 
-- [ ] AdminMembersView: 4 estados; convidar com sucesso e com 409; desativar o último admin mostra o erro
-- [ ] TrialBanner: dias restantes; suspensa
-- [ ] NotificationBell: contador e marcar como lido
-- [ ] Services e hooks com MSW
+- [x] AdminMembersView: 4 estados; convidar com sucesso e com 409; desativar o último admin mostra o erro
+- [x] TrialBanner: dias restantes; suspensa
+- [x] NotificationBell: contador e marcar como lido
+- [x] Services e hooks com MSW
 
 ## Critérios de pronto
 
-- [ ] RF-07, RF-08, RF-09 e RF-24 atendidos na interface
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-07, RF-08, RF-09 e RF-24 atendidos na interface
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Use `DataTable` genérico, reaproveitado na tarefa 18.
+
+- Peças genéricas prontas para a tarefa 18: `DataTable` (colunas tipadas), `Pagination`, `QueryState` (carregando, erro com "Tentar de novo", vazio), `StatusBadge` (rótulos em português de membros, convites e assinatura), `ConfirmDialog`, `Tabs` e o tipo `Page<T>`.
+- Rota `/admin/membros` (item "Administradores" no menu) protegida pelo novo guard `RequireCompanyAdmin`. As rotas ficam no `AppRoutes.tsx`; o `App.tsx` não mudou.
+- A faixa do teste só aparece para admin da empresa (o endpoint `/subscription` é só dele). Mostra "Teste grátis: N dias restantes" (com singular e "último dia") e, se suspensa ou cancelada, "Assinatura suspensa, fale com o suporte". Para `ACTIVE` e `PAST_DUE` não aparece nada: o PRD não define texto para atraso.
+- O sino mostra o contador de não lidos (o `totalElements` da lista `unread=true`), lista até 10, marca como lido e atualiza a cada 60 s.
+- O 403 `subscription-suspended` vira sempre "Assinatura suspensa. Fale com o suporte para voltar a fazer alterações.", em qualquer ação que mostre erro (`errorMessage`).
+- Os botões de ação das tabelas usam `aria-label` com o nome da pessoa ("Desativar Maria Souza"): com `<span sr-only>` o nome acessível saía colado.
+- Mensagens de sucesso por toast (`sonner`, que já estava no projeto). Troquei o "Close" do `ui/dialog` (shadcn) por "Fechar".

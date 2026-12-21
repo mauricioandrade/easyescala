@@ -20,7 +20,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 14 | Módulo platform: empresas e assinaturas | 4, 8, 12 | sim (com 15) | feita |
 | 15 | Frontend: login, escolha de empresa, layout e senha | 2, 7, 10 | sim (com 14) | feita |
 | 16 | Frontend: aceite de convite e termos | 9, 15 | não | feita |
-| 17 | Frontend: área do admin (membros, convites, faixa do teste e avisos) | 11, 13, 16 | não | pendente |
+| 17 | Frontend: área do admin (membros, convites, faixa do teste e avisos) | 11, 13, 16 | não | feita |
 | 18 | Frontend: área da plataforma | 14, 17 | não | pendente |
 | 19 | E2E do fluxo principal | 15, 16, 17, 18 | não | pendente |
 

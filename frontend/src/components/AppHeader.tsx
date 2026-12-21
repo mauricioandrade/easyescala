@@ -3,6 +3,7 @@ import { useAuthenticatedSession } from "@/hooks/useSession";
 import { activeMembership, ROUTES } from "@/utils/sessionRoutes";
 import { AppNav } from "./AppNav";
 import { LogoutButton } from "./LogoutButton";
+import { NotificationBell } from "./NotificationBell";
 
 export function AppHeader() {
   const session = useAuthenticatedSession();
@@ -13,6 +14,7 @@ export function AppHeader() {
         <Link to={ROUTES.home} className="font-semibold tracking-tight">EasyEscala</Link>
         <AppNav session={session} />
         <div className="ml-auto flex items-center gap-3 text-sm">
+          {session.activeCompanyId && <NotificationBell />}
           <span className="text-muted-foreground">
             {session.user.name}
             {companyName && <span> · {companyName}</span>}

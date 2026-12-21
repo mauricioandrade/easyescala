@@ -8,6 +8,7 @@ export const ROUTES = {
   changePassword: "/senha",
   home: "/",
   platform: "/plataforma",
+  adminMembers: "/admin/membros",
   invitation: "/convite",
   terms: "/termos",
   privacy: "/privacidade",

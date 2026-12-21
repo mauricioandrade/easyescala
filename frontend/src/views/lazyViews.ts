@@ -14,6 +14,9 @@ export const ChangePasswordView = lazy(() =>
   import("./ChangePasswordView").then((module) => ({ default: module.ChangePasswordView })),
 );
 export const HomeView = lazy(() => import("./HomeView").then((module) => ({ default: module.HomeView })));
+export const AdminMembersView = lazy(() =>
+  import("./AdminMembersView").then((module) => ({ default: module.AdminMembersView })),
+);
 export const NotFoundView = lazy(() => import("./NotFoundView").then((module) => ({ default: module.NotFoundView })));
 export const AcceptInvitationView = lazy(() =>
   import("./AcceptInvitationView").then((module) => ({ default: module.AcceptInvitationView })),
