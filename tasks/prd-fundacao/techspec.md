@@ -94,26 +94,26 @@ USING (current_setting('app.bypass_rls', true) = 'on'
 WITH CHECK (mesma expressão)
 ```
 
-Papéis do banco (criados pelo script de init do container, fora do Flyway): `easyescala_owner` (dono das tabelas, usado pelo Flyway) e `easyescala_app` (só DML, sem `BYPASSRLS`, usado pela aplicação). A migration `V1` concede os privilégios e `ALTER DEFAULT PRIVILEGES` para o `easyescala_app`.
+Papéis do banco (criados pelo script de init do container, fora do Flyway): `easyescala_owner` (dono das tabelas, usado pelo Flyway) e `easyescala_app` (só DML, sem `BYPASSRLS`, usado pela aplicação). Numeração das migrations segue a ordem de execução das tarefas (V1 grants, V2 auditoria, V3 empresa, V4 avisos, V5 identidade + sessão + eventos, V6 assinatura). A migration `V1` concede os privilégios e `ALTER DEFAULT PRIVILEGES` para o `easyescala_app`.
 
 | Migration | Tabela | Campos principais | Restrições / índices | RLS |
 |---|---|---|---|---|
 | V1 | (grants e funções auxiliares) | — | — | — |
-| V2 | `companies` | `id uuid`, `cnpj varchar(14)`, `legal_name varchar(150)`, `trade_name varchar(150)`, `state char(2)`, `city varchar(120)`, `created_at timestamptz`, `version bigint` | `unique(cnpj)` | sim (por `id`) |
-| V2 | `establishments` | `id`, `company_id`, `name`, `is_default bool`, `created_at` | FK companies; `unique(company_id) where is_default` | sim |
-| V2 | `departments` | `id`, `company_id`, `establishment_id`, `name`, `is_default bool`, `created_at` | FK; `unique(establishment_id) where is_default` | sim |
-| V3 | `users` | `id`, `email varchar(254)`, `name varchar(150)`, `password_hash varchar(100) null`, `platform_admin bool`, `status` (`ACTIVE`/`DISABLED`), `failed_login_attempts int`, `locked_until timestamptz null`, `password_changed_at`, `created_at`, `version` | `unique(lower(email))` | não (global) |
-| V3 | `memberships` | `id`, `company_id`, `user_id`, `role` (`COMPANY_ADMIN`/`MANAGER`/`EMPLOYEE`), `status` (`ACTIVE`/`INACTIVE`), `created_at`, `deactivated_at`, `deactivated_by` | `unique(company_id, user_id)`; índice `(user_id)` | sim |
-| V3 | `invitations` | `id`, `company_id`, `email`, `name`, `role`, `status` (`PENDING`/`ACCEPTED`/`EXPIRED`/`REVOKED`), `token_hash char(64) null`, `token_expires_at`, `invited_by null`, `accepted_user_id null`, `created_at`, `updated_at` | `unique(token_hash)`; `unique(company_id, lower(email)) where status = 'PENDING'` | sim |
-| V3 | `password_reset_tokens` | `id`, `user_id`, `token_hash char(64)`, `expires_at`, `used_at null`, `created_at` | `unique(token_hash)` | não |
-| V3 | `terms_acceptances` | `id`, `user_id`, `terms_version`, `privacy_version`, `accepted_at` | índice `(user_id)` | não |
-| V4 | `subscriptions` | `id`, `company_id`, `plan varchar(50)`, `max_active_employees int`, `status` (`TRIAL`/`ACTIVE`/`PAST_DUE`/`SUSPENDED`/`CANCELLED`), `trial_ends_on date`, `notes text`, `updated_at`, `version` | `unique(company_id)`; `check(max_active_employees > 0)` | sim |
-| V4 | `subscription_history` | `id`, `company_id`, `changed_by uuid null` (null = sistema), `changed_at`, `changes jsonb` (`{campo: {from, to}}`), `note text` | índice `(company_id, changed_at desc)` | sim |
-| V4 | `trial_notifications` | `company_id`, `milestone` (`D7`/`D1`), `sent_at` | `pk(company_id, milestone)` (idempotência) | sim |
-| V5 | `notifications` | `id`, `company_id`, `user_id`, `type`, `title`, `body`, `created_at`, `read_at null` | índice `(user_id, read_at)` | sim |
-| V5 | `audit_events` | `id`, `company_id null`, `actor_user_id null`, `type`, `target_id`, `payload jsonb`, `occurred_at` | append-only (sem UPDATE/DELETE para `easyescala_app`) | sim (com `company_id` nulo visível só no modo sistema) |
-| V6 | `spring_session`, `spring_session_attributes` | schema oficial do Spring Session JDBC para PostgreSQL | índice por `principal_name` | não |
-| V6 | `event_publication` | schema oficial do Spring Modulith JDBC | — | não |
+| V3 | `companies` | `id uuid`, `cnpj varchar(14)`, `legal_name varchar(150)`, `trade_name varchar(150)`, `state char(2)`, `city varchar(120)`, `created_at timestamptz`, `version bigint` | `unique(cnpj)` | sim (por `id`) |
+| V3 | `establishments` | `id`, `company_id`, `name`, `is_default bool`, `created_at` | FK companies; `unique(company_id) where is_default` | sim |
+| V3 | `departments` | `id`, `company_id`, `establishment_id`, `name`, `is_default bool`, `created_at` | FK; `unique(establishment_id) where is_default` | sim |
+| V5 | `users` | `id`, `email varchar(254)`, `name varchar(150)`, `password_hash varchar(100) null`, `platform_admin bool`, `status` (`ACTIVE`/`DISABLED`), `failed_login_attempts int`, `locked_until timestamptz null`, `password_changed_at`, `created_at`, `version` | `unique(lower(email))` | não (global) |
+| V5 | `memberships` | `id`, `company_id`, `user_id`, `role` (`COMPANY_ADMIN`/`MANAGER`/`EMPLOYEE`), `status` (`ACTIVE`/`INACTIVE`), `created_at`, `deactivated_at`, `deactivated_by` | `unique(company_id, user_id)`; índice `(user_id)` | sim |
+| V5 | `invitations` | `id`, `company_id`, `email`, `name`, `role`, `status` (`PENDING`/`ACCEPTED`/`EXPIRED`/`REVOKED`), `token_hash char(64) null`, `token_expires_at`, `invited_by null`, `accepted_user_id null`, `created_at`, `updated_at` | `unique(token_hash)`; `unique(company_id, lower(email)) where status = 'PENDING'` | sim |
+| V5 | `password_reset_tokens` | `id`, `user_id`, `token_hash char(64)`, `expires_at`, `used_at null`, `created_at` | `unique(token_hash)` | não |
+| V5 | `terms_acceptances` | `id`, `user_id`, `terms_version`, `privacy_version`, `accepted_at` | índice `(user_id)` | não |
+| V6 | `subscriptions` | `id`, `company_id`, `plan varchar(50)`, `max_active_employees int`, `status` (`TRIAL`/`ACTIVE`/`PAST_DUE`/`SUSPENDED`/`CANCELLED`), `trial_ends_on date`, `notes text`, `updated_at`, `version` | `unique(company_id)`; `check(max_active_employees > 0)` | sim |
+| V6 | `subscription_history` | `id`, `company_id`, `changed_by uuid null` (null = sistema), `changed_at`, `changes jsonb` (`{campo: {from, to}}`), `note text` | índice `(company_id, changed_at desc)` | sim |
+| V6 | `trial_notifications` | `company_id`, `milestone` (`D7`/`D1`), `sent_at` | `pk(company_id, milestone)` (idempotência) | sim |
+| V4 | `notifications` | `id`, `company_id`, `user_id`, `type`, `title`, `body`, `created_at`, `read_at null` | índice `(user_id, read_at)` | sim |
+| V2 | `audit_events` | `id`, `company_id null`, `actor_user_id null`, `type`, `target_id`, `payload jsonb`, `occurred_at` | append-only (sem UPDATE/DELETE para `easyescala_app`) | sim (com `company_id` nulo visível só no modo sistema) |
+| V5 | `spring_session`, `spring_session_attributes` | schema oficial do Spring Session JDBC para PostgreSQL | índice por `principal_name` | não |
+| V5 | `event_publication` | schema oficial do Spring Modulith JDBC | — | não |
 
 Decisões do modelo:
 - `PLATFORM_ADMIN` é `users.platform_admin`, não uma `membership`: ele não pertence a nenhuma empresa.
