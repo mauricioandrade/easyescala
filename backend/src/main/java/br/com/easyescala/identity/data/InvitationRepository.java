@@ -1,6 +1,8 @@
 package br.com.easyescala.identity.data;
 
 import java.time.Instant;
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
@@ -11,6 +13,13 @@ import org.springframework.data.jpa.repository.Query;
 public interface InvitationRepository extends JpaRepository<Invitation, UUID> {
 
     Optional<Invitation> findByTokenHash(String tokenHash);
+
+    @Query("""
+            select i from Invitation i
+            where i.companyId in :companyIds
+              and i.createdAt = (select min(first.createdAt) from Invitation first where first.companyId = i.companyId)
+            """)
+    List<Invitation> findFirstOfCompanies(Collection<UUID> companyIds);
 
     Optional<Invitation> findByIdAndCompanyId(UUID id, UUID companyId);
 

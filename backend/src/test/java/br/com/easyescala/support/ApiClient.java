@@ -4,6 +4,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 import jakarta.servlet.http.Cookie;
 import java.util.concurrent.ThreadLocalRandom;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.web.servlet.MockMvc;
@@ -39,6 +40,11 @@ public class ApiClient {
 
     public MvcResult patch(String path, String json) throws Exception {
         return perform(MockMvcRequestBuilders.patch(path).contentType(MediaType.APPLICATION_JSON).content(json), true);
+    }
+
+    public MvcResult patch(String path, String json, HttpHeaders headers) throws Exception {
+        return perform(MockMvcRequestBuilders.patch(path).contentType(MediaType.APPLICATION_JSON).headers(headers)
+                .content(json), true);
     }
 
     public MvcResult delete(String path) throws Exception {

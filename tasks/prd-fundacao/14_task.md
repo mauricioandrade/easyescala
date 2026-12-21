@@ -29,17 +29,24 @@ O platform admin cria uma empresa com o primeiro admin numa única transação, 
 
 ## Testes
 
-- [ ] PlatformCompanyIT: cria (empresa TRIAL, unidade/setor padrão, convite enviado); CNPJ inválido 400 e duplicado 409 sem criar nada; lista filtrada por status e por busca; reenvio
-- [ ] SubscriptionAdminIT: PATCH com If-Match certo → 200 + histórico; sem If-Match → 428; velho → 412; sem note → 400
-- [ ] PlatformAccessIT: admin de empresa em qualquer `/platform/**` → 403; sem login → 401
+- [x] PlatformCompanyIT: cria (empresa TRIAL, unidade/setor padrão, convite enviado); CNPJ inválido 400 e duplicado 409 sem criar nada; lista filtrada por status e por busca; reenvio
+- [x] SubscriptionAdminIT: PATCH com If-Match certo → 200 + histórico; sem If-Match → 428; velho → 412; sem note → 400
+- [x] PlatformAccessIT: admin de empresa em qualquer `/platform/**` → 403; sem login → 401
 
 ## Critérios de pronto
 
-- [ ] RF-01, RF-18, RF-19 e RF-20 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-01, RF-18, RF-19 e RF-20 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 É a única orquestração entre módulos com escrita síncrona; tudo ou nada.
+
+- O controller foi dividido em `PlatformCompanyControllerV1` (lista, cria, detalhe) e `PlatformSubscriptionControllerV1` (PATCH, histórico, reenvio) para respeitar o limite de 100 linhas; os testes também: `PlatformCompanyIT`, `PlatformCompanyListIT`, `PlatformAdminInvitationIT`.
+- APIs públicas novas: `company.CompanyDirectory.search` + `CompanySearch`; `billing.SubscriptionDirectory` (lote e filtro por status); `identity.FirstAdminInvitations` + `AdminInvitation` (status como texto, porque `InvitationStatus` fica em `identity.data`) e `identity.UserDirectory` (nome do autor no histórico).
+- "Convite do primeiro admin" = o convite mais antigo da empresa. O reenvio de convite vencido ainda `PENDING` é aceito (gera link novo).
+- `SubscriptionChangeV1` traz `changedByName` além de `changedBy` (campo adicional, para a tela da tarefa 18).
+- Sem nova migration.
+- Fora do escopo, anotado: `SubscriptionService` (128 linhas) já passava de 100 linhas antes desta tarefa; extraí só o `toView` para `SubscriptionViews`. Linhas > 120 caracteres pré-existentes em `SubscriptionService`, `CompanyDirectory.findName` e `InvitationRepository`. As rotas usam `/api/v1/...` fixo como o resto do projeto, não o `/api/{version}` nativo do `api.md` §2.

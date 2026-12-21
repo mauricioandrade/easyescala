@@ -8,7 +8,6 @@ import br.com.easyescala.shared.error.BusinessException;
 import br.com.easyescala.shared.error.NotFoundException;
 import java.time.Clock;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -28,11 +27,14 @@ public class SubscriptionService {
 
     private final SubscriptionRepository subscriptions;
     private final SubscriptionHistoryStore history;
+    private final SubscriptionViews views;
     private final Clock clock;
 
-    SubscriptionService(SubscriptionRepository subscriptions, SubscriptionHistoryStore history, Clock clock) {
+    SubscriptionService(SubscriptionRepository subscriptions, SubscriptionHistoryStore history, SubscriptionViews views,
+            Clock clock) {
         this.subscriptions = subscriptions;
         this.history = history;
+        this.views = views;
         this.clock = clock;
     }
 
@@ -111,13 +113,7 @@ public class SubscriptionService {
     }
 
     private SubscriptionView toView(Subscription subscription) {
-        Integer daysLeft = null;
-        if (subscription.getStatus() == SubscriptionStatus.TRIAL && subscription.getTrialEndsOn() != null) {
-            daysLeft = (int) Math.max(0, ChronoUnit.DAYS.between(today(), subscription.getTrialEndsOn()));
-        }
-        return new SubscriptionView(subscription.getCompanyId(), subscription.getPlan(),
-                subscription.getMaxActiveEmployees(), subscription.getStatus(), subscription.getTrialEndsOn(), daysLeft,
-                subscription.getVersion());
+        return views.toView(subscription);
     }
 
     private LocalDate today() {
