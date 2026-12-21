@@ -52,7 +52,7 @@ public class AuthService {
         return TenantContext.runAsSystem(() -> {
             var user = users.findByEmail(User.normalizeEmail(email)).orElse(null);
             if (user == null) {
-                passwordEncoder.matches(password, dummyHash);
+                matches(password, dummyHash);
                 throw new InvalidCredentialsException();
             }
             authenticate(user, password);
@@ -62,14 +62,18 @@ public class AuthService {
         });
     }
 
+    private boolean matches(String rawPassword, String hash) {
+        return PasswordPolicy.fitsHash(rawPassword) && passwordEncoder.matches(rawPassword, hash);
+    }
+
     private void authenticate(User user, String password) {
         var now = clock.instant();
         if (attemptPolicy.isLocked(user, now)) {
-            passwordEncoder.matches(password, dummyHash);
+            matches(password, dummyHash);
             throw new InvalidCredentialsException();
         }
-        var matches = user.canLogIn() && passwordEncoder.matches(password, user.getPasswordHash());
-        if (!matches) {
+        var valid = user.canLogIn() && matches(password, user.getPasswordHash());
+        if (!valid) {
             attemptPolicy.registerFailure(user, now);
             users.save(user);
             throw new InvalidCredentialsException();
@@ -120,7 +124,7 @@ public class AuthService {
 
     public void changePassword(UUID userId, PasswordChange change) {
         var user = users.findById(userId).orElseThrow(NotFoundException::new);
-        if (!passwordEncoder.matches(change.currentPassword(), user.getPasswordHash())) {
+        if (!matches(change.currentPassword(), user.getPasswordHash())) {
             throw new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "wrong-current-password",
                     "A senha atual está incorreta.");
         }

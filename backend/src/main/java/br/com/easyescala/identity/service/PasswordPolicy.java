@@ -18,6 +18,7 @@ public class PasswordPolicy {
 
     public static final int MIN_LENGTH = 10;
     public static final int MAX_LENGTH = 64;
+    public static final int MAX_HASHABLE_BYTES = 72;
     private static final String COMMON_PASSWORDS = "security/common-passwords.txt";
     private static final String TYPE = "weak-password";
 
@@ -31,12 +32,16 @@ public class PasswordPolicy {
         if (password == null || password.length() < MIN_LENGTH) {
             throw weak("A senha precisa ter pelo menos " + MIN_LENGTH + " caracteres.");
         }
-        if (password.length() > MAX_LENGTH) {
+        if (password.length() > MAX_LENGTH || !fitsHash(password)) {
             throw weak("A senha pode ter no máximo " + MAX_LENGTH + " caracteres.");
         }
         if (commonPasswords.contains(password.toLowerCase(Locale.ROOT))) {
             throw weak("Essa senha é muito comum e fácil de adivinhar. Escolha outra.");
         }
+    }
+
+    public static boolean fitsHash(String password) {
+        return password.getBytes(StandardCharsets.UTF_8).length <= MAX_HASHABLE_BYTES;
     }
 
     private static BusinessException weak(String reason) {

@@ -36,6 +36,11 @@ class PasswordPolicyTest {
         assertWeak("a".repeat(65) , "no máximo 64");
     }
 
+    @Test
+    void shouldRejectPasswordWhenLongerThanSeventyTwoBytes() {
+        assertWeak("ação-ç".repeat(10), "no máximo 64");
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"password123", "PASSWORD123", "PassWord123", "1234567890", "qwertyuiop"})
     void shouldRejectPasswordWhenItIsCommonIgnoringCase(String password) {

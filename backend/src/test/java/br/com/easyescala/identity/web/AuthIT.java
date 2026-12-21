@@ -89,6 +89,19 @@ class AuthIT extends ApiIntegrationTest {
     }
 
     @Test
+    void shouldCountFailedAttemptWhenPasswordIsLongerThanSeventyTwoBytes() throws Exception {
+        var email = IdentityFixture.uniqueEmail();
+        identity.member(email);
+
+        var response = newClient().login(email, "ção".repeat(20));
+
+        assertThat(response.getResponse().getStatus()).isEqualTo(401);
+        assertThat(read(response, "$.type")).isEqualTo("https://easyescala.com.br/problems/invalid-credentials");
+        assertThat(jdbcClient.sql("SELECT failed_login_attempts FROM users WHERE email = ?").param(email)
+                .query(Integer.class).single()).isEqualTo(1);
+    }
+
+    @Test
     void shouldValidateLoginBody() throws Exception {
         var response = newClient().post("/api/v1/auth/login", "{\"email\":\"não-é-email\",\"password\":\"\"}");
 

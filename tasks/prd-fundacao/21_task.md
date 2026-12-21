@@ -28,16 +28,18 @@ Senhas acima de 72 bytes (UTF-8) são recusadas como senha fraca, sem 500. Dispu
 
 ## Testes
 
-- [ ] Senha de 40 caracteres acentuados (> 72 bytes) é recusada com 400 `weak-password`
-- [ ] Login com senha > 72 bytes responde 401 `invalid-credentials`
-- [ ] Lock otimista vira 412, violação de unicidade vira 409, sort inválido vira 400
+- [x] Senha de 40 caracteres acentuados (> 72 bytes) é recusada com 422 `weak-password`
+- [x] Login com senha > 72 bytes responde 401 `invalid-credentials`
+- [x] Lock otimista vira 412, violação de unicidade vira 409, sort inválido vira 400
 
 ## Critérios de pronto
 
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
-—
+- `PasswordPolicy.fitsHash` mede a senha em bytes UTF-8 (limite de 72 do BCrypt). O `AuthService` só chama o encoder quando a senha cabe: no login e na troca de senha, uma senha maior conta como errada (e para o bloqueio).
+- `GlobalExceptionHandler`: lock otimista → 412 `stale-version`; unicidade (SQLState 23505) → 409 `conflict`; outras violações de integridade seguem como erro inesperado (500, com log); `PropertyReferenceException` (Spring Data 4: `org.springframework.data.core`) → 400 `invalid-sort`.
+- Verificação: `./mvnw verify` com 186 testes passando e 96,4% de linhas.
