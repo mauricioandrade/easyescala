@@ -31,17 +31,25 @@ O admin da empresa lista, cria, reenvia e cancela convites de outros admins; cad
 
 ## Testes
 
-- [ ] InvitationAdminIT: cria (201), lista paginada, reenvia (token antigo deixa de valer), cancela (REVOKED), erros 409/422
-- [ ] InvitationMailerIT: o e-mail capturado tem o link; o banco tem só o hash; nova tentativa troca o token
-- [ ] InvitationIsolationIT: admin da empresa A não lista, reenvia nem cancela convite da B (404)
+- [x] InvitationAdminIT: cria (201), lista paginada, reenvia (token antigo deixa de valer), cancela (REVOKED), erros 409/422
+- [x] InvitationMailerIT: o e-mail capturado tem o link; o banco tem só o hash; nova tentativa troca o token
+- [x] InvitationIsolationIT: admin da empresa A não lista, reenvia nem cancela convite da B (404)
 
 ## Critérios de pronto
 
-- [ ] RF-03 e RF-07 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-03 e RF-07 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 O token nunca vai no evento (techspec §3). Use `Clock` para a validade.
+
+**Feito (2026-12-21), notas para as próximas tarefas:**
+- `InvitationService` (pacote raiz do identity): `invite(NewInvitation, invitedBy)`, `list`, `resend`, `revoke`. Recebe o `companyId` explícito; o controller tira da sessão. O platform (tarefa 13) chama `invite` em modo sistema com o id da empresa nova.
+- O ouvinte é `@Async @TransactionalEventListener` (e não `@ApplicationModuleListener`), porque este último abre uma transação, e o `runAsSystem` precisa ser chamado **fora** dela. O registro de eventos do Modulith acompanha o ouvinte do mesmo jeito. `@EnableAsync` foi ligado na aplicação. O token é gerado e gravado (hash, 72 h) no `InvitationTokenIssuer`, numa transação própria, e o e-mail sai depois do commit dela.
+- Convite `PENDING` com validade vencida aparece como `EXPIRED` (calculado). Ao convidar de novo o mesmo e-mail, o vencido passa a `EXPIRED` no banco. Reenviar ou cancelar vale para qualquer convite `PENDING` no banco, vencido ou não.
+- `Invitation.accept(userId, now)` já existe para a tarefa 11.
+- Paginação: `PageResponse` (shared/web) com `content`, `page`, `size`, `totalElements` e `totalPages`; o tamanho máximo é 100 (`spring.data.web.pageable.max-page-size`).
+- Testes: `IdentityFixture.companyAdmin()`, `Json.read(result, path)`, `InvitationTokens` (espera o e-mail assíncrono e lê o token do link), `ApiClient.delete`.

@@ -52,6 +52,44 @@ public class Invitation {
         this.updatedAt = createdAt;
     }
 
+    public boolean isExpired(Instant now) {
+        return status == InvitationStatus.PENDING && tokenExpiresAt != null && !now.isBefore(tokenExpiresAt);
+    }
+
+    public InvitationStatus effectiveStatus(Instant now) {
+        return isExpired(now) ? InvitationStatus.EXPIRED : status;
+    }
+
+    public void issueToken(String hash, Instant expiresAt, Instant now) {
+        this.tokenHash = hash;
+        this.tokenExpiresAt = expiresAt;
+        this.updatedAt = now;
+    }
+
+    public void invalidateToken(Instant now) {
+        issueToken(null, null, now);
+    }
+
+    public void revoke(Instant now) {
+        this.status = InvitationStatus.REVOKED;
+        invalidateToken(now);
+    }
+
+    public void expire(Instant now) {
+        this.status = InvitationStatus.EXPIRED;
+        invalidateToken(now);
+    }
+
+    public void accept(UUID userId, Instant now) {
+        this.status = InvitationStatus.ACCEPTED;
+        this.acceptedUserId = userId;
+        invalidateToken(now);
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
     public UUID getId() {
         return id;
     }

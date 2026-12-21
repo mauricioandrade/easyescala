@@ -37,6 +37,10 @@ public class ApiClient {
         return perform(MockMvcRequestBuilders.post(path).contentType(MediaType.APPLICATION_JSON).content(json), false);
     }
 
+    public MvcResult delete(String path) throws Exception {
+        return perform(MockMvcRequestBuilders.delete(path), true);
+    }
+
     public MvcResult put(String path, String json) throws Exception {
         return perform(MockMvcRequestBuilders.put(path).contentType(MediaType.APPLICATION_JSON).content(json), true);
     }
