@@ -36,18 +36,20 @@ Existe um app Vite + React + TypeScript em `frontend/` com Tailwind, shadcn/ui, 
 
 ## Testes
 
-- [ ] apiClient envia o header CSRF em POST e não envia em GET
-- [ ] apiClient converte Problem Details em ApiError com os campos
-- [ ] apiClient lança ApiError com status em erro sem corpo
-- [ ] NotFoundView renderiza a mensagem e o link para o início
+- [x] apiClient envia o header CSRF em POST e não envia em GET
+- [x] apiClient converte Problem Details em ApiError com os campos
+- [x] apiClient lança ApiError com status em erro sem corpo
+- [x] NotFoundView renderiza a mensagem e o link para o início
 
 ## Critérios de pronto
 
-- [ ] `npm run build` gera o PWA (manifest + service worker)
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] `npm run build` gera o PWA (manifest + service worker)
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Carregue a skill `react-frontend` antes de escrever código. Só npm. Fixe as versões no `package-lock.json`.
+
+**Feito (2026-12-21):** o template do Vite agora traz TypeScript 7 e oxlint. O typescript-eslint suporta só TS < 6.1, então o TypeScript ficou fixo em `~6.0` e o lint é ESLint (`typescript-eslint` strict + `react-hooks`), como manda a regra. O `openapi-typescript` declara peer `typescript@^5`: há um `overrides` no `package.json` apontando para o TS do projeto (validar a geração na tarefa 15). O shadcn atual usa **Base UI** (não Radix), o pacote `cn` (substitui `clsx` + `tailwind-merge`), a fonte Geist e `next-themes` (exigido pelo `sonner`). MSW 3: a opção é `onUnhandledFrame` (regra `tests-frontend.md` corrigida). React Router 8 com `BrowserRouter`/`Routes`. A skill `react-frontend` (regra 16) cita `react-error-boundary`, que não está na lista aprovada: **perguntar antes da tarefa 15**.
