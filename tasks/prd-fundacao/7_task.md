@@ -35,21 +35,31 @@ A API autentica com sessão no servidor e CSRF, monta o `AccessScope` a cada req
 
 ## Testes
 
-- [ ] AuthIT: login certo → 200 com SessionV1 e cookie; logout → sessão inválida; `GET /auth/session` sem login → 401; POST sem CSRF → 403
-- [ ] AuthLockoutIT: 5 erros e a 6ª tentativa com a senha certa → 401; depois de 15 min (Clock) entra; e-mail inexistente → mesma resposta
-- [ ] ActiveCompanyIT: usuário com A e B troca para B; empresa sem membership → 404
-- [ ] ChangePasswordIT: troca encerra a outra sessão; senha fraca → 422
-- [ ] SessionTimeoutIT: sessão expira após o timeout
-- [ ] RateLimitIT: 11º login no minuto → 429
+- [x] AuthIT: login certo → 200 com SessionV1 e cookie; logout → sessão inválida; `GET /auth/session` sem login → 401; POST sem CSRF → 403
+- [x] AuthLockoutIT: 5 erros e a 6ª tentativa com a senha certa → 401; depois de 15 min (Clock) entra; e-mail inexistente → mesma resposta
+- [x] ActiveCompanyIT: usuário com A e B troca para B; empresa sem membership → 404
+- [x] ChangePasswordIT: troca encerra a outra sessão; senha fraca → 422
+- [x] SessionTimeoutIT: sessão expira após o timeout
+- [x] RateLimitIT: 11º login no minuto → 429
 
 ## Critérios de pronto
 
-- [ ] RF-10, RF-12, RF-13, RF-16 atendidos
-- [ ] `SecurityConfig` cobre as rotas das próximas tarefas sem precisar ser alterado
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-10, RF-12, RF-13, RF-16 atendidos
+- [x] `SecurityConfig` cobre as rotas das próximas tarefas sem precisar ser alterado
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Spring Security 7: confira a API do `csrf().spa()` e do `HttpSessionSecurityContextRepository` com Spring Session. A sessão guarda só `userId` e `activeCompanyId`; papel e status vêm do banco a cada requisição.
+
+**Feito (2026-12-21), notas para as próximas tarefas:**
+- A sessão guarda só `userId` e `activeCompanyId` (`SessionAttributes`), mais o índice `PRINCIPAL_NAME` = userId, usado pelo `SessionTerminator` (`terminateAll(userId)` para a desativação da tarefa 9, `terminateAllExcept` na troca e na redefinição de senha).
+- O `SecurityContext` não é salvo na sessão: o `ActiveMembershipFilter` remonta a autenticação a cada requisição. As autoridades são `ROLE_PLATFORM_ADMIN` ou `ROLE_<papel>` da membership **da empresa ativa**; sem empresa ativa, o usuário fica autenticado sem papel.
+- Regras por caminho já prontas no `SecurityConfig`: `/api/v1/public/**` livre; `/api/v1/platform/**` só platform admin; `/api/v1/members/**`, `/invitations/**` e `/subscription/**` só `COMPANY_ADMIN` da empresa ativa; `/api/v1/notifications/**` qualquer papel de tenant; caminho não listado → negado. Rota nova fora desses prefixos exige mexer no `SecurityConfig`.
+- O `csrf().spa()` do Spring Security 7.2 não grava o cookie sozinho: o `CsrfCookieFilter` faz isso. O frontend precisa de uma requisição GET (ex.: `GET /auth/session`) antes do primeiro POST, para receber o `XSRF-TOKEN`.
+- `AuthService` usa `TenantContext.runAsSystem` por dentro: chame-o sem transação aberta.
+- Testes de API: estenda `ApiIntegrationTest` e use `newClient()` (`ApiClient`: guarda o cookie, manda o CSRF e usa um IP aleatório, para o rate limit não vazar entre testes). `IdentityFixture` cria usuário (senha `IdentityFixture.PASSWORD`) e membership; `clock.advance(...)` (`MutableClock`) avança o relógio da aplicação e volta ao normal depois de cada teste.
+- Cookie `Secure` vem de `SESSION_COOKIE_SECURE` (padrão `true`; `.env.example` usa `false` em dev).
+- O timeout da sessão (8 h) é testado de verdade, voltando o `last_access_time` no banco, sem perfil de teste com timeout curto.

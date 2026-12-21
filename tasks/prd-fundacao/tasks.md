@@ -10,7 +10,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 4 | Módulo company: empresa, unidade e setor padrão, e RLS provado | 3 | sim (com 5) | feita |
 | 5 | Módulo notification: envio de e-mail e avisos no app | 3 | sim (com 4 e 6) | feita |
 | 6 | Módulo identity: dados, política de senha e bootstrap do platform admin | 3, 4 | sim (com 5) | feita |
-| 7 | Segurança e sessão: login, logout, sessão, empresa ativa, troca de senha, bloqueio e rate limit | 4, 6 | não | pendente |
+| 7 | Segurança e sessão: login, logout, sessão, empresa ativa, troca de senha, bloqueio e rate limit | 4, 6 | não | feita |
 | 8 | Convites do admin da empresa e envio por e-mail | 5, 7 | sim (com 10 e 12) | pendente |
 | 9 | Aceite público do convite e termos de uso | 8 | sim (com 11 e 13) | pendente |
 | 10 | Esqueci a senha | 5, 7 | sim (com 8 e 12) | pendente |

@@ -7,6 +7,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.UUID;
@@ -63,6 +64,27 @@ public class User {
     public void changePassword(String newHash, Instant when) {
         this.passwordHash = newHash;
         this.passwordChangedAt = when;
+    }
+
+    public boolean isLocked(Instant now) {
+        return lockedUntil != null && now.isBefore(lockedUntil);
+    }
+
+    public void registerFailedLogin(Instant now, int maxAttempts, Duration lockDuration) {
+        failedLoginAttempts++;
+        if (failedLoginAttempts >= maxAttempts) {
+            lockedUntil = now.plus(lockDuration);
+            failedLoginAttempts = 0;
+        }
+    }
+
+    public void registerSuccessfulLogin() {
+        failedLoginAttempts = 0;
+        lockedUntil = null;
+    }
+
+    public boolean canLogIn() {
+        return status == UserStatus.ACTIVE && passwordHash != null;
     }
 
     public UUID getId() {

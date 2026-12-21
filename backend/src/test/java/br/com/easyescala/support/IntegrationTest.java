@@ -7,7 +7,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 @SpringBootTest
-@Import(TestMailConfig.class)
+@Import({TestMailConfig.class, TestClockConfig.class, IdentityFixture.class})
 @ActiveProfiles("test")
 public abstract class IntegrationTest {
 
