@@ -28,7 +28,7 @@ Monolito modular: `identity`, `company`, `workforce`, `scheduling` (hexagonal), 
 - Testes frontend: `cd frontend && npm test`
 - Lint e tipos (frontend): `cd frontend && npm run lint && npm run typecheck`
 - Tipos da API no frontend: `cd frontend && npm run generate:api` (a partir do OpenAPI do backend)
-- Testes E2E: `cd e2e && npx playwright test` (backend e frontend rodando)
+- Testes E2E: `cd e2e && npm install && npx playwright install chromium` (uma vez) e `npx playwright test` (docker-compose, backend e frontend rodando; o login do platform admin vem de `EASYESCALA_BOOTSTRAP_ADMIN_*` no `.env`)
 
 ## Restrições
 - NÃO aplique migrations (Flyway) no banco local nem rode o backend contra ele para isso: crie o arquivo e me peça que eu rodo. Testes com Testcontainers podem. Nunca edite uma migration já aplicada.

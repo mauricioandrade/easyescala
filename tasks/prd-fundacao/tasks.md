@@ -22,7 +22,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 16 | Frontend: aceite de convite e termos | 9, 15 | não | feita |
 | 17 | Frontend: área do admin (membros, convites, faixa do teste e avisos) | 11, 13, 16 | não | feita |
 | 18 | Frontend: área da plataforma | 14, 17 | não | feita |
-| 19 | E2E do fluxo principal | 15, 16, 17, 18 | não | pendente |
+| 19 | E2E do fluxo principal | 15, 16, 17, 18 | não | feita |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 
