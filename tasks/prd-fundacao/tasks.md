@@ -16,7 +16,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 10 | Esqueci a senha | 5, 7 | sim (com 8 e 12) | feita |
 | 11 | Membros: listar, desativar e reativar admins | 8 | sim (com 9 e 13) | feita |
 | 12 | Módulo billing: assinatura, histórico e barreira de somente leitura | 4, 7 | sim (com 8 e 10) | feita |
-| 13 | Job do período de teste e endpoints de avisos | 5, 12 | sim (com 9 e 11) | pendente |
+| 13 | Job do período de teste e endpoints de avisos | 5, 12 | sim (com 9 e 11) | feita |
 | 14 | Módulo platform: empresas e assinaturas | 4, 8, 12 | sim (com 15) | pendente |
 | 15 | Frontend: login, escolha de empresa, layout e senha | 2, 7, 10 | sim (com 14) | pendente |
 | 16 | Frontend: aceite de convite e termos | 9, 15 | não | pendente |

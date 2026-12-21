@@ -29,6 +29,14 @@ public interface MembershipRepository extends JpaRepository<Membership, UUID> {
             """)
     Page<Membership> search(UUID companyId, Role role, MembershipStatus status, Pageable pageable);
 
+    @Query("""
+            select m.userId from Membership m
+            where m.companyId = :companyId
+              and m.role = br.com.easyescala.shared.tenant.Role.COMPANY_ADMIN
+              and m.status = br.com.easyescala.identity.data.MembershipStatus.ACTIVE
+            """)
+    List<UUID> findActiveAdminUserIds(UUID companyId);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
             select m from Membership m

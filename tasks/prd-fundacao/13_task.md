@@ -31,17 +31,25 @@ Um job diário envia os avisos de 7 e 1 dia aos admins (no app e por e-mail) uma
 
 ## Testes
 
-- [ ] TrialScheduleTest: viradas de dia com Clock fixo em São Paulo (23:59/00:00), D7, D1, suspensão no dia seguinte ao fim
-- [ ] TrialLifecycleIT: rodar o job duas vezes gera um aviso só por admin; suspende e grava o histórico; empresa ACTIVE não é tocada
-- [ ] NotificationControllerIT: lista os não lidos, marca como lido; aviso de outro usuário ou empresa → 404
+- [x] TrialScheduleTest: viradas de dia com Clock fixo em São Paulo (23:59/00:00), D7, D1, suspensão no dia seguinte ao fim
+- [x] TrialLifecycleIT: rodar o job duas vezes gera um aviso só por admin; suspende e grava o histórico; empresa ACTIVE não é tocada
+- [x] NotificationControllerIT: lista os não lidos, marca como lido; aviso de outro usuário ou empresa → 404
 
 ## Critérios de pronto
 
-- [ ] RF-21 e RF-22 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-21 e RF-22 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Dependência permitida `billing → identity` (techspec §3) para listar os admins.
+
+**Feito (2026-12-21), notas:**
+- **Desvio do arquivo:** o `TrialMilestoneListener` ficou em `billing/service`, não em `notification`. O `identity` já depende do `notification` (envio de e-mail); um ouvinte no `notification` que lista os admins pelo `identity` criaria o ciclo `identity ↔ notification`. Com o ouvinte no billing: `billing → identity → notification`, sem ciclo.
+- API nova do identity: `CompanyAdminDirectory.activeAdmins(companyId)` → `AdminContact(userId, name, email)`.
+- O job processa cada empresa numa transação própria (`TrialCompanyProcessor`); a falha de uma não para as outras. A idempotência vem do `INSERT ... ON CONFLICT DO NOTHING` em `trial_notifications`: o evento só sai quando a linha é nova.
+- Teste de 3 dias ou menos: só o D1 é enviado (não há D7 atrasado). No dia do fim ainda é D1; no dia seguinte, a suspensão (sem aviso).
+- Os avisos usam o tipo `TRIAL_ENDING`. A mensagem diz "Fale com o suporte do EasyEscala"; o contato do suporte ainda não está definido.
+- `GET /api/v1/notifications?unread=true` e `POST /api/v1/notifications/{id}/read` valem para o usuário da sessão na empresa ativa.
