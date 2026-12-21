@@ -22,6 +22,25 @@ describe("apiClient", () => {
     expect(receivedToken).toBe("csrf-123");
   });
 
+  it("should fetch the CSRF cookie first when the browser has none yet", async () => {
+    document.cookie = "XSRF-TOKEN=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    let receivedToken: string | null = null;
+    server.use(
+      http.get("*/api/v1/auth/session", () => {
+        document.cookie = "XSRF-TOKEN=fresh-456; path=/";
+        return HttpResponse.json({ type: "unauthorized" }, { status: 401 });
+      }),
+      http.post(`*${ORDERS_URL}`, ({ request: received }) => {
+        receivedToken = received.headers.get("X-XSRF-TOKEN");
+        return HttpResponse.json({ id: "1" }, { status: 201 });
+      }),
+    );
+
+    await apiPost(ORDERS_URL, { name: "x" });
+
+    expect(receivedToken).toBe("fresh-456");
+  });
+
   it("should not send the CSRF header when the method is GET", async () => {
     document.cookie = "XSRF-TOKEN=csrf-123; path=/";
     let receivedToken: string | null = "unset";
