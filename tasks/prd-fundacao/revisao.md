@@ -58,9 +58,9 @@ Revisão por área: backend (Java, Spring) e frontend + E2E, mais as migrations 
 | Importante: tela com erro não destrava | Corrigido (tarefa 23) | `0dcc25a` |
 | Importante: erro de campo sem anúncio | Corrigido (tarefa 23) | `0dcc25a` |
 | Importante: trace do setup com a senha | Corrigido (tarefa 23) | `0dcc25a` |
-| Importante: tamanho de classes e linhas | Corrigido, exceto as entidades `Invitation` (123) e `User` (117): decisão pendente | `b8ae7d9` |
+| Importante: tamanho de classes e linhas | Corrigido. As entidades JPA `Invitation` (123) e `User` (117) ficam como exceção aceita pelo usuário em 2026-12-21: só campos e getters em uso, com `@Column` explícito como no resto do projeto | `b8ae7d9` |
 | Sugestão: fuso do `TrialLifecycleJob` | Corrigido (tarefa 24) | `b8ae7d9` |
 
 As outras sugestões continuam abertas. Verificações depois das correções: `./mvnw verify` (188 testes, 96,8% de linhas); frontend com lint, typecheck, 245 testes (97,1%) e build; E2E 3/3.
 
-**Veredito após as correções: pronto para PR**, com a decisão sobre as duas entidades em aberto.
+**Veredito após as correções: pronto para PR.**
