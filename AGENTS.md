@@ -17,10 +17,10 @@
 | E-mail fake (dev) | Mailpit (Docker) | 1025 (SMTP), 8025 (web) |
 | E2E | Playwright (TypeScript) | - |
 
-Monolito modular: `identity`, `company`, `workforce`, `scheduling` (hexagonal), `absence`, `billing`, `shared`. Estrutura de pastas: [.agents/rules/folder-structure.md](.agents/rules/folder-structure.md).
+Monolito modular: `identity`, `company`, `workforce`, `scheduling` (hexagonal), `absence`, `billing`, `notification`, `platform`, `shared`. Estrutura de pastas: [.agents/rules/folder-structure.md](.agents/rules/folder-structure.md).
 
 ## Comandos
-- Subir infraestrutura: `docker compose up -d`
+- Subir infraestrutura: `cp .env.example .env` (uma vez) e `docker compose up -d`
 - Backend: `cd backend && ./mvnw spring-boot:run`
 - Testes backend (unidade + integração + cobertura): `cd backend && ./mvnw verify`
 - Build backend: `cd backend && ./mvnw package`

@@ -39,18 +39,20 @@ Existe um projeto Spring Boot 4.2.1 / Java 25 em `backend/` que sobe contra o Po
 
 ## Testes
 
-- [ ] ModularityTest passa
-- [ ] `ApplicationStartupIT`: o contexto sobe com Testcontainers, o Flyway aplica V1 e `/actuator/health` responde 200
+- [x] ModularityTest passa
+- [x] `ApplicationStartupIT`: o contexto sobe com Testcontainers, o Flyway aplica V1 e `/actuator/health` responde 200
 
 ## Critérios de pronto
 
-- [ ] `docker compose up -d` sobe Postgres e Mailpit
-- [ ] `./mvnw verify` passa (contexto + modularidade)
-- [ ] Nenhum segredo no repositório; `.env` ignorado
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] `docker compose up -d` sobe Postgres e Mailpit
+- [x] `./mvnw verify` passa (contexto + modularidade)
+- [x] Nenhum segredo no repositório; `.env` ignorado
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Não rode o backend contra o banco local para aplicar migrations (AGENTS.md): os ITs usam Testcontainers. Confira a documentação do Boot 4.2 para o nome dos starters (ex.: Flyway virou `spring-boot-starter-flyway`?) antes de fixar o `pom.xml`. O Docker Compose support do Boot não entra (decisão: sem dependência extra).
+
+**Feito (2026-12-21):** o Boot 4.2.1 já traz `spring-boot-starter-flyway`. O registro de eventos usa `spring-modulith-starter-jdbc` (o `-jpa` gerado pelo start.spring.io exigiria a tabela já no `ddl-auto=validate`). O cleanup do Spring Session está desligado (`cleanup-cron: "-"`) até a V5 criar as tabelas: **religar na tarefa 6**. O health do e-mail está desligado (SMTP fora do ar não derruba o app). O usuário do app não lê `flyway_schema_history` (esperado). O backend lê o `.env` nativamente via `spring.config.import`. As funções SQL `current_company_id()` e `rls_bypassed()` (V1) servem para as políticas RLS.

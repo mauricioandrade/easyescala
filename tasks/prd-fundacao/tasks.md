@@ -4,7 +4,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 
 | # | Tarefa | Depende de | Paralelizável | Status |
 |---|---|---|---|---|
-| 1 | Esqueleto do backend e infraestrutura local | — | sim | pendente |
+| 1 | Esqueleto do backend e infraestrutura local | — | sim | feita |
 | 2 | Esqueleto do frontend PWA | — | sim | pendente |
 | 3 | Módulo shared: tenant, RLS na conexão, erros, tempo, CNPJ, tokens e auditoria | 1 | não | pendente |
 | 4 | Módulo company: empresa, unidade e setor padrão, e RLS provado | 3 | sim (com 5) | pendente |

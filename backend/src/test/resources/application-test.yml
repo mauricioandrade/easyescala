@@ -1,0 +1,9 @@
+spring:
+  mail:
+    host: localhost
+    port: 1025
+
+easyescala:
+  frontend-url: http://localhost:5173
+  mail:
+    from: no-reply@easyescala.test

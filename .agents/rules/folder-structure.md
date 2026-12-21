@@ -30,7 +30,7 @@ easyescala/
 ### Architecture
 This project uses: **Modular monolith (Spring Modulith), package by module**.
 - `scheduling` uses **Hexagonal (Ports and Adapters)**: it holds the real business rules (rule engine, generator, publication).
-- Every other module (`identity`, `company`, `workforce`, `absence`, `billing`) uses **Layered, package by feature** (`web` → `service` → `data`).
+- Every other module (`identity`, `company`, `workforce`, `absence`, `billing`, `notification`, `platform`) uses **Layered, package by feature** (`web` → `service` → `data`).
 - Do not use Hexagonal outside `scheduling`, and do not use Layered inside it, unless I approve.
 
 *PT: monolito modular. Só o `scheduling` é hexagonal (domínio rico, muda com a lei, testes pesados); o resto é CRUD em camadas, sem cerimônia.*
@@ -59,6 +59,8 @@ br/com/easyescala/
 ├── scheduling/     shifts, patterns, generator, rule engine, monthly schedule  (HEXAGONAL)
 ├── absence/        absences, medical certificates, vacations                   (layered)
 ├── billing/        subscription, plan, active-employee limit, trial            (layered)
+├── notification/   in-app notifications and e-mail sending (EmailSender port)  (layered)
+├── platform/       PLATFORM_ADMIN use cases: orchestrates company + billing + identity (layered)
 └── shared/         tenant/AccessScope, audit, errors (Problem Details), time utilities, config
 ```
 
@@ -69,7 +71,7 @@ Module rules (checked by a Spring Modulith `ApplicationModules.verify()` test):
 
 *PT: módulo fala com outro só pela API pública (pacote raiz) ou por evento. O teste do Spring Modulith quebra se alguém atravessar a fronteira.*
 
-### Layered module (company, workforce, identity, absence, billing)
+### Layered module (company, workforce, identity, absence, billing, notification, platform)
 ```text
 company/
 ├── CompanyService.java          public API of the module (root package)
