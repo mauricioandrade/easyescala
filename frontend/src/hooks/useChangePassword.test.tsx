@@ -18,7 +18,9 @@ describe("useChangePassword", () => {
   });
 
   it("should expose the error when the current password is wrong", async () => {
-    server.use(http.put("*/api/v1/auth/password", () => problem(422, "wrong-current-password", "Senha atual incorreta.")));
+    server.use(
+      http.put("*/api/v1/auth/password", () => problem(422, "wrong-current-password", "Senha atual incorreta.")),
+    );
     const { result } = renderHook(() => useChangePassword(), { wrapper: createWrapper() });
 
     act(() => result.current.mutate(REQUEST));

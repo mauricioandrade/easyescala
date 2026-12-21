@@ -40,7 +40,9 @@ describe("useRequestPasswordReset", () => {
 
 describe("useResetPassword", () => {
   it("should expose the reason when the password is weak", async () => {
-    server.use(http.post("*/api/v1/public/password-resets/:token", () => problem(422, "weak-password", "Senha comum.")));
+    server.use(
+      http.post("*/api/v1/public/password-resets/:token", () => problem(422, "weak-password", "Senha comum.")),
+    );
     const { result } = renderHook(() => useResetPassword("tok"), { wrapper: createWrapper() });
 
     act(() => result.current.mutate("senha12345"));

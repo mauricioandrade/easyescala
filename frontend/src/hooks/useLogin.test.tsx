@@ -21,7 +21,9 @@ describe("useLogin", () => {
   });
 
   it("should expose the error when the credentials are wrong", async () => {
-    server.use(http.post("*/api/v1/auth/login", () => problem(401, "invalid-credentials", "E-mail ou senha incorretos.")));
+    server.use(
+      http.post("*/api/v1/auth/login", () => problem(401, "invalid-credentials", "E-mail ou senha incorretos.")),
+    );
     const { result } = renderHook(() => useLogin(), { wrapper: createWrapper() });
 
     act(() => result.current.mutate({ email: "x@y.com", password: "x" }));

@@ -12,6 +12,9 @@ export function AppRoutes() {
       <Route path={ROUTES.login} element={<Views.LoginView />} />
       <Route path={ROUTES.forgotPassword} element={<Views.ForgotPasswordView />} />
       <Route path={`${ROUTES.resetPassword}/:token`} element={<Views.ResetPasswordView />} />
+      <Route path={`${ROUTES.invitation}/:token`} element={<Views.AcceptInvitationView />} />
+      <Route path={ROUTES.terms} element={<Views.TermsView />} />
+      <Route path={ROUTES.privacy} element={<Views.PrivacyView />} />
       <Route element={<RequireAuth />}>
         <Route path={ROUTES.selectCompany} element={<Views.SelectCompanyView />} />
         <Route element={<AppShell />}>

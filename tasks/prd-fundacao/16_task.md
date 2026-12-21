@@ -30,16 +30,23 @@ A pessoa abre `/convite/{token}`, confere a empresa e o nome, cria a senha ou en
 
 ## Testes
 
-- [ ] AcceptInvitationView: inválido, expirado, conta nova com sucesso, termos não marcados bloqueiam o envio, senha fraca exibida no campo, conta existente pede login
-- [ ] Hooks e service com MSW
+- [x] AcceptInvitationView: inválido, expirado, conta nova com sucesso, termos não marcados bloqueiam o envio, senha fraca exibida no campo, conta existente pede login
+- [x] Hooks e service com MSW
 
 ## Critérios de pronto
 
-- [ ] RF-04, RF-05 e RF-06 atendidos na interface
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-04, RF-05 e RF-06 atendidos na interface
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 O texto definitivo dos termos é questão em aberto do PRD.
+
+- O `api.ts` não precisou ser regenerado: ele foi gerado na tarefa 15, depois da última mudança no backend, e já traz `termsVersion`/`privacyVersion` no preview do convite.
+- As versões aceitas vêm do backend (preview do convite, que lê `easyescala.legal.*`) e vão no corpo do aceite. As telas `/termos` e `/privacidade` mostram a versão que vem na URL (`?versao=`), porque o link no formulário do convite passa a versão do backend. Abertas sem o parâmetro, mostram só "Versão piloto". Não existe endpoint público com as versões. Se quiser as páginas sempre com a versão da config, sugestão: `GET /api/v1/public/legal-versions` (fora do escopo desta tarefa).
+- Os textos dos termos e da política são provisórios, marcados como "versão piloto", e não são aconselhamento jurídico.
+- Estados do aceite: carregando, inválido (404), expirado (410), falha com "Tentar de novo", conta nova (senha + confirmação + termos), conta existente sem login (link para entrar que volta ao convite), conta existente logada (só os termos) e conta logada diferente da do convite (401 `login-required` pede o login certo). `outdated-terms-version` mostra a mensagem do servidor.
+- As rotas ficaram no `AppRoutes.tsx` (separado do `App.tsx` na tarefa 15).
+- Ajustei de passagem três linhas > 120 caracteres nos testes da tarefa 15.

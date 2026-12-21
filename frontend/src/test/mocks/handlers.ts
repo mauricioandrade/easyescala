@@ -1,4 +1,5 @@
 import { http, HttpResponse, type HttpHandler } from "msw";
+import { invitationPreview } from "@/test/fixtures/invitation";
 import { companyAdminSession } from "@/test/fixtures/session";
 
 export const handlers: HttpHandler[] = [
@@ -10,4 +11,6 @@ export const handlers: HttpHandler[] = [
   http.post("*/api/v1/public/password-resets", () => new HttpResponse(null, { status: 202 })),
   http.get("*/api/v1/public/password-resets/:token", () => new HttpResponse(null, { status: 204 })),
   http.post("*/api/v1/public/password-resets/:token", () => new HttpResponse(null, { status: 204 })),
+  http.get("*/api/v1/public/invitations/:token", () => HttpResponse.json(invitationPreview())),
+  http.post("*/api/v1/public/invitations/:token/accept", () => HttpResponse.json(companyAdminSession())),
 ];

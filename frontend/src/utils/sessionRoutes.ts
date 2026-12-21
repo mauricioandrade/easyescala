@@ -8,6 +8,9 @@ export const ROUTES = {
   changePassword: "/senha",
   home: "/",
   platform: "/plataforma",
+  invitation: "/convite",
+  terms: "/termos",
+  privacy: "/privacidade",
 } as const;
 
 export function homePathFor(session: Session): string {

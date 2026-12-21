@@ -10,18 +10,18 @@ export const newPasswordSchema = z
 
 export const emailSchema = z.email("Informe um e-mail válido.");
 
-const PASSWORDS_MATCH = {
+export const PASSWORDS_MATCH = {
   path: ["confirmPassword"],
   message: "As senhas não conferem.",
 };
 
-function passwordsMatch(values: { newPassword: string; confirmPassword: string }): boolean {
+export function passwordsMatch(values: { newPassword: string; confirmPassword: string }): boolean {
   return values.newPassword === values.confirmPassword;
 }
 
-export const newPasswordFormSchema = z
-  .object({ newPassword: newPasswordSchema, confirmPassword: z.string() })
-  .refine(passwordsMatch, PASSWORDS_MATCH);
+export const newPasswordShape = { newPassword: newPasswordSchema, confirmPassword: z.string() };
+
+export const newPasswordFormSchema = z.object(newPasswordShape).refine(passwordsMatch, PASSWORDS_MATCH);
 
 export const changePasswordFormSchema = z
   .object({
