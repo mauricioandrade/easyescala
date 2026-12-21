@@ -1,7 +1,8 @@
 package br.com.easyescala.identity.web.v1;
 
 import br.com.easyescala.identity.service.AuthService;
-import br.com.easyescala.identity.service.AuthService.PasswordChange;
+import br.com.easyescala.identity.service.PasswordChangeService;
+import br.com.easyescala.identity.service.PasswordChangeService.PasswordChange;
 import br.com.easyescala.identity.web.SessionAttributes;
 import br.com.easyescala.shared.error.NotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -23,9 +24,11 @@ import org.springframework.web.bind.annotation.RestController;
 class AuthControllerV1 {
 
     private final AuthService authService;
+    private final PasswordChangeService passwordChangeService;
 
-    AuthControllerV1(AuthService authService) {
+    AuthControllerV1(AuthService authService, PasswordChangeService passwordChangeService) {
         this.authService = authService;
+        this.passwordChangeService = passwordChangeService;
     }
 
     @GetMapping("/session")
@@ -61,7 +64,7 @@ class AuthControllerV1 {
     @PutMapping("/password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void changePassword(@Valid @RequestBody ChangePasswordRequestV1 body, HttpSession session) {
-        authService.changePassword(userId(session),
+        passwordChangeService.changePassword(userId(session),
                 new PasswordChange(body.currentPassword(), body.newPassword(), session.getId()));
     }
 

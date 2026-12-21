@@ -10,16 +10,18 @@ import org.springframework.stereotype.Service;
 @Service
 public class InvitationAcceptanceService {
 
+    private final InvitationLookup lookup;
     private final InvitationTransactions transactions;
     private final LegalProperties legal;
 
-    InvitationAcceptanceService(InvitationTransactions transactions, LegalProperties legal) {
+    InvitationAcceptanceService(InvitationLookup lookup, InvitationTransactions transactions, LegalProperties legal) {
+        this.lookup = lookup;
         this.transactions = transactions;
         this.legal = legal;
     }
 
     public Preview preview(String rawToken) {
-        var preview = TenantContext.runAsSystem(() -> transactions.preview(rawToken));
+        var preview = TenantContext.runAsSystem(() -> lookup.preview(rawToken));
         return new Preview(preview.companyName(), preview.inviteeName(), preview.existingAccount());
     }
 
@@ -28,7 +30,9 @@ public class InvitationAcceptanceService {
             throw new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "terms-not-accepted",
                     "Para continuar, aceite os termos de uso e a política de privacidade.");
         }
-        if (!legal.termsVersion().equals(command.termsVersion()) || !legal.privacyVersion().equals(command.privacyVersion())) {
+        var acceptedCurrent = legal.termsVersion().equals(command.termsVersion())
+                && legal.privacyVersion().equals(command.privacyVersion());
+        if (!acceptedCurrent) {
             throw new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "outdated-terms-version",
                     "Os termos foram atualizados. Recarregue a página e leia a versão atual.");
         }

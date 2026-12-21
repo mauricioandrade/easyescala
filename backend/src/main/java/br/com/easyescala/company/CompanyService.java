@@ -53,7 +53,8 @@ public class CompanyService {
         }
         var cnpj = CnpjValidator.normalize(rawCnpj);
         if (companies.existsByCnpj(cnpj)) {
-            throw new BusinessException(HttpStatus.CONFLICT, "cnpj-already-registered", "Este CNPJ já está cadastrado.");
+            throw new BusinessException(HttpStatus.CONFLICT, "cnpj-already-registered",
+                    "Este CNPJ já está cadastrado.");
         }
         return cnpj;
     }

@@ -111,14 +111,6 @@ public class User {
         return status;
     }
 
-    public int getFailedLoginAttempts() {
-        return failedLoginAttempts;
-    }
-
-    public Instant getLockedUntil() {
-        return lockedUntil;
-    }
-
     public Instant getPasswordChangedAt() {
         return passwordChangedAt;
     }

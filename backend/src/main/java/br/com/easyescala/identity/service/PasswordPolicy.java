@@ -50,7 +50,8 @@ public class PasswordPolicy {
 
     private static Set<String> loadCommonPasswords() {
         var resource = new ClassPathResource(COMMON_PASSWORDS);
-        try (var reader = new BufferedReader(new InputStreamReader(resource.getInputStream(), StandardCharsets.UTF_8))) {
+        try (var input = resource.getInputStream();
+                var reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
             return reader.lines()
                     .map(String::strip)
                     .filter(line -> !line.isEmpty())

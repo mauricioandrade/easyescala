@@ -1,7 +1,7 @@
 package br.com.easyescala.identity.web;
 
-import br.com.easyescala.identity.service.AuthService;
 import br.com.easyescala.identity.service.RequestIdentity;
+import br.com.easyescala.identity.service.RequestIdentityResolver;
 import br.com.easyescala.shared.error.ProblemResponseWriter;
 import br.com.easyescala.shared.tenant.AccessScope;
 import br.com.easyescala.shared.tenant.TenantContext;
@@ -23,11 +23,11 @@ class ActiveMembershipFilter extends OncePerRequestFilter {
     private static final String SESSION_ENDED_TYPE = "session-ended";
     private static final String SESSION_ENDED_DETAIL = "Sua sessão foi encerrada. Entre de novo.";
 
-    private final AuthService authService;
+    private final RequestIdentityResolver identityResolver;
     private final ProblemResponseWriter problemWriter;
 
-    ActiveMembershipFilter(AuthService authService, ProblemResponseWriter problemWriter) {
-        this.authService = authService;
+    ActiveMembershipFilter(RequestIdentityResolver identityResolver, ProblemResponseWriter problemWriter) {
+        this.identityResolver = identityResolver;
         this.problemWriter = problemWriter;
     }
 
@@ -40,7 +40,7 @@ class ActiveMembershipFilter extends OncePerRequestFilter {
             chain.doFilter(request, response);
             return;
         }
-        var identity = authService.resolve(userId, SessionAttributes.activeCompanyId(session));
+        var identity = identityResolver.resolve(userId, SessionAttributes.activeCompanyId(session));
         if (identity.isEmpty()) {
             session.invalidate();
             problemWriter.write(response, HttpStatus.UNAUTHORIZED, SESSION_ENDED_TYPE, SESSION_ENDED_DETAIL);

@@ -30,7 +30,8 @@ public class AuditLog {
         var companyId = entry.companyId() != null ? entry.companyId() : TenantContext.companyId().orElse(null);
         jdbcClient.sql(INSERT)
                 .params(UUID.randomUUID(), companyId, TenantContext.userId().orElse(null), entry.type(),
-                        entry.targetId(), jsonMapper.writeValueAsString(entry.payload()), Timestamp.from(clock.instant()))
+                        entry.targetId(), jsonMapper.writeValueAsString(entry.payload()),
+                        Timestamp.from(clock.instant()))
                 .update();
     }
 }

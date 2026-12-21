@@ -42,7 +42,9 @@ class SubscriptionWriteGuardFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        var companyId = TenantContext.scope().filter(scope -> !scope.isPlatformAdmin()).flatMap(scope -> TenantContext.companyId());
+        var companyId = TenantContext.scope()
+                .filter(scope -> !scope.isPlatformAdmin())
+                .flatMap(scope -> TenantContext.companyId());
         if (companyId.isPresent() && subscriptionService.isReadOnly(companyId.get())) {
             problemWriter.write(response, HttpStatus.FORBIDDEN, TYPE, DETAIL);
             return;

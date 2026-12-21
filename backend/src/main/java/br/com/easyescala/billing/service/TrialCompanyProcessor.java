@@ -16,7 +16,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 class TrialCompanyProcessor {
 
-    static final String SUSPENSION_NOTE = "Teste grátis encerrado sem mudança de status: empresa suspensa automaticamente.";
+    static final String SUSPENSION_NOTE =
+            "Teste grátis encerrado sem mudança de status: empresa suspensa automaticamente.";
 
     private final SubscriptionService subscriptionService;
     private final TrialNotificationStore trialNotifications;
@@ -42,7 +43,8 @@ class TrialCompanyProcessor {
         var today = LocalDate.now(clock);
         var endsOn = subscription.trialEndsOn();
         if (TrialSchedule.shouldSuspend(today, endsOn)) {
-            subscriptionService.change(companyId, new SubscriptionChange(null, null, null, SubscriptionStatus.SUSPENDED),
+            var suspension = new SubscriptionChange(null, null, null, SubscriptionStatus.SUSPENDED);
+            subscriptionService.change(companyId, suspension,
                     new ChangeContext(null, SUSPENSION_NOTE, null));
             return;
         }

@@ -27,7 +27,8 @@ public class CompanyDirectory {
     }
 
     public Optional<String> findName(UUID companyId) {
-        return findSummary(companyId).map(summary -> summary.tradeName() != null ? summary.tradeName() : summary.legalName());
+        return findSummary(companyId)
+                .map(summary -> summary.tradeName() != null ? summary.tradeName() : summary.legalName());
     }
 
     public Page<CompanySummary> search(CompanySearch search, Pageable pageable) {

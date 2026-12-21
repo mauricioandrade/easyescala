@@ -51,7 +51,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         var login = isLogin(request);
         var key = (login ? "login:" : "public:") + request.getRemoteAddr();
-        var tracked = buckets.computeIfAbsent(key, ignored -> new TrackedBucket(newBucket(login ? LOGIN_PER_MINUTE : PUBLIC_PER_MINUTE)));
+        var perMinute = login ? LOGIN_PER_MINUTE : PUBLIC_PER_MINUTE;
+        var tracked = buckets.computeIfAbsent(key, ignored -> new TrackedBucket(newBucket(perMinute)));
         tracked.touch();
         var probe = tracked.bucket().tryConsumeAndReturnRemaining(1);
         if (probe.isConsumed()) {
@@ -77,27 +78,5 @@ public class RateLimitFilter extends OncePerRequestFilter {
         return Bucket.builder()
                 .addLimit(Bandwidth.builder().capacity(perMinute).refillGreedy(perMinute, WINDOW).build())
                 .build();
-    }
-
-    private static final class TrackedBucket {
-
-        private final Bucket bucket;
-        private volatile long lastAccess = System.nanoTime();
-
-        private TrackedBucket(Bucket bucket) {
-            this.bucket = bucket;
-        }
-
-        Bucket bucket() {
-            return bucket;
-        }
-
-        long lastAccess() {
-            return lastAccess;
-        }
-
-        void touch() {
-            lastAccess = System.nanoTime();
-        }
     }
 }

@@ -35,7 +35,8 @@ class InvitationControllerV1 {
     @GetMapping
     PageResponse<InvitationV1> list(@RequestParam(required = false) InvitationStatus status,
             @PageableDefault(sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
-        return PageResponse.from(invitationService.list(scope().requireCompanyId(), status, pageable), InvitationV1::from);
+        var page = invitationService.list(scope().requireCompanyId(), status, pageable);
+        return PageResponse.from(page, InvitationV1::from);
     }
 
     @PostMapping

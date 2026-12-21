@@ -114,20 +114,8 @@ public class Invitation {
         return status;
     }
 
-    public String getTokenHash() {
-        return tokenHash;
-    }
-
     public Instant getTokenExpiresAt() {
         return tokenExpiresAt;
-    }
-
-    public UUID getInvitedBy() {
-        return invitedBy;
-    }
-
-    public UUID getAcceptedUserId() {
-        return acceptedUserId;
     }
 
     public record Invitee(UUID companyId, String email, String name, Role role) {

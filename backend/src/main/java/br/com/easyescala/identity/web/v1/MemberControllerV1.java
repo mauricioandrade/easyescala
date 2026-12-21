@@ -32,7 +32,8 @@ class MemberControllerV1 {
     PageResponse<MemberV1> list(@RequestParam(required = false) Role role,
             @RequestParam(required = false) MembershipStatus status,
             @PageableDefault(sort = "createdAt") Pageable pageable) {
-        return PageResponse.from(memberService.list(scope().requireCompanyId(), role, status, pageable), MemberV1::from);
+        var page = memberService.list(scope().requireCompanyId(), role, status, pageable);
+        return PageResponse.from(page, MemberV1::from);
     }
 
     @PatchMapping("/{id}")

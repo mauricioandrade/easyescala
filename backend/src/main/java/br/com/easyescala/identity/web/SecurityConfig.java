@@ -1,6 +1,6 @@
 package br.com.easyescala.identity.web;
 
-import br.com.easyescala.identity.service.AuthService;
+import br.com.easyescala.identity.service.RequestIdentityResolver;
 import br.com.easyescala.shared.error.ProblemResponseWriter;
 import br.com.easyescala.shared.tenant.Role;
 import org.springframework.context.annotation.Bean;
@@ -23,18 +23,19 @@ class SecurityConfig {
     private static final String[] TENANT_ROLES = {Role.COMPANY_ADMIN.name(), Role.MANAGER.name(), Role.EMPLOYEE.name()};
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, AuthService authService,
+    SecurityFilterChain securityFilterChain(HttpSecurity http, RequestIdentityResolver identityResolver,
             ProblemResponseWriter problemWriter) throws Exception {
         http
                 .csrf(csrf -> csrf.spa())
-                .securityContext(context -> context.securityContextRepository(new RequestAttributeSecurityContextRepository()))
+                .securityContext(context -> context
+                        .securityContextRepository(new RequestAttributeSecurityContextRepository()))
                 .requestCache(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
                 .anonymous(AbstractHttpConfigurer::disable)
                 .addFilterAfter(new CsrfCookieFilter(), CsrfFilter.class)
-                .addFilterBefore(new ActiveMembershipFilter(authService, problemWriter), AuthorizationFilter.class)
+                .addFilterBefore(new ActiveMembershipFilter(identityResolver, problemWriter), AuthorizationFilter.class)
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, exception) -> problemWriter.write(response,
                                 HttpStatus.UNAUTHORIZED, "unauthenticated", "Entre para continuar."))

@@ -27,7 +27,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 21 | Revisão: senha em bytes e erros de concorrência viram 4xx | 20 | não | feita |
 | 22 | Revisão: reenvio de eventos incompletos e aviso do teste idempotente | 21 | não | feita |
 | 23 | Revisão: tela com erro destrava, erros de campo com foco, trace sem senha | 20 | não | feita |
-| 24 | Revisão: classes e linhas dentro do tamanho das regras | 21, 22 | não | pendente |
+| 24 | Revisão: classes e linhas dentro do tamanho das regras | 21, 22 | não | feita |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 

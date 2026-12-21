@@ -11,7 +11,8 @@ public record SessionV1(UserV1 user, List<MembershipV1> memberships, UUID active
         var user = view.user();
         return new SessionV1(new UserV1(user.id(), user.name(), user.email(), user.platformAdmin()),
                 view.memberships().stream()
-                        .map(membership -> new MembershipV1(membership.companyId(), membership.companyName(), membership.role()))
+                        .map(membership -> new MembershipV1(membership.companyId(), membership.companyName(),
+                                membership.role()))
                         .toList(),
                 view.activeCompanyId());
     }

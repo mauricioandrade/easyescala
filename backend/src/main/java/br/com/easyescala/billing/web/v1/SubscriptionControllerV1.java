@@ -20,6 +20,8 @@ class SubscriptionControllerV1 {
     @GetMapping
     SubscriptionV1 current() {
         var companyId = TenantContext.scope().orElseThrow().requireCompanyId();
-        return subscriptionService.findForCompany(companyId).map(SubscriptionV1::from).orElseThrow(NotFoundException::new);
+        return subscriptionService.findForCompany(companyId)
+                .map(SubscriptionV1::from)
+                .orElseThrow(NotFoundException::new);
     }
 }
