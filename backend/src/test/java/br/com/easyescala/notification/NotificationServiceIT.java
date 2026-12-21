@@ -5,11 +5,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import br.com.easyescala.company.CompanyService;
 import br.com.easyescala.company.CompanySummary;
+import br.com.easyescala.identity.data.UserRepository;
 import br.com.easyescala.shared.error.NotFoundException;
 import br.com.easyescala.shared.tenant.AccessScope;
 import br.com.easyescala.shared.tenant.TenantContext;
 import br.com.easyescala.support.CompanyFixture;
 import br.com.easyescala.support.IntegrationTest;
+import br.com.easyescala.support.UserFixture;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,13 +29,16 @@ class NotificationServiceIT extends IntegrationTest {
     @Autowired
     private CompanyService companyService;
 
+    @Autowired
+    private UserRepository users;
+
     private CompanySummary company;
     private UUID user;
 
     @BeforeEach
     void setUp() {
         company = CompanyFixture.create(companyService);
-        user = UUID.randomUUID();
+        user = UserFixture.createMember(users);
         TenantContext.set(AccessScope.companyAdmin(user, company.id()));
     }
 
@@ -66,7 +71,7 @@ class NotificationServiceIT extends IntegrationTest {
     void shouldNotFindNotificationOfAnotherUser() {
         var created = notificationService.notify(newNotification(user, "Só meu"));
 
-        assertThatThrownBy(() -> notificationService.markRead(created.id(), UUID.randomUUID()))
+        assertThatThrownBy(() -> notificationService.markRead(created.id(), UserFixture.createMember(users)))
                 .isInstanceOf(NotFoundException.class);
     }
 

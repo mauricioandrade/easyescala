@@ -33,16 +33,26 @@ Existem as tabelas e entidades de identidade (usuário, membership, convite, tok
 
 ## Testes
 
-- [ ] PasswordPolicyTest: 9 caracteres recusado; 10 aceito; 65 recusado; senha comum ("password123") recusada mesmo com maiúsculas
-- [ ] PlatformAdminBootstrapIT: cria na primeira subida; não duplica na segunda; sem variáveis não faz nada; senha fraca falha a subida com mensagem clara
+- [x] PasswordPolicyTest: 9 caracteres recusado; 10 aceito; 65 recusado; senha comum ("password123") recusada mesmo com maiúsculas
+- [x] PlatformAdminBootstrapIT: cria na primeira subida; não duplica na segunda; sem variáveis não faz nada; senha fraca falha a subida com mensagem clara
 
 ## Critérios de pronto
 
-- [ ] RF-25 atendido (sem tela pública de cadastro)
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-25 atendido (sem tela pública de cadastro)
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 Depende da 4 porque `memberships`, `invitations` e os outros têm FK para `companies` (V3). Mapeie os enums como `varchar` com `@Enumerated(STRING)`. E-mail sempre comparado em minúsculas.
+
+**Feito (2026-12-21), notas para as próximas tarefas:**
+- Lista de senhas: as 10 mil mais comuns **com 10 a 64 caracteres** (filtradas da `xato-net-10-million-passwords-1000000` do SecLists, MIT). A "10k-most-common" tinha só 51 senhas com 10+ caracteres e nem incluía "password123". Techspec atualizada.
+- Hashes de token e UF usam `varchar(n)`, não `char(n)`: o `ddl validate` do Hibernate não aceita `char` mapeado como `String`.
+- V5 também adiciona a FK `notifications.user_id → users`. Os testes que criam avisos precisam de um usuário real: use `UserFixture.createMember(userRepository)`.
+- `audit_events.company_id` continua **sem FK** de propósito (log append-only; os testes de auditoria usam empresas fictícias).
+- O cleanup do Spring Session foi religado (removido `cleanup-cron: "-"`).
+- `PLATFORM_ADMIN` é `users.platform_admin`; `Membership` recusa esse papel. E-mail sempre normalizado com `User.normalizeEmail` (strip + minúsculas), e a busca é `findByEmail(normalizado)`.
+- Bootstrap: `easyescala.bootstrap.admin-email/admin-password/admin-name` (variáveis `EASYESCALA_BOOTSTRAP_ADMIN_*`). Senha fraca derruba a subida com `IllegalStateException` citando a variável. `PasswordPolicy` lança `BusinessException(422, weak-password)`.
+- **Para você rodar no banco local:** a V5 é nova (crie também as variáveis `EASYESCALA_BOOTSTRAP_ADMIN_*` no `.env`).

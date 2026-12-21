@@ -104,8 +104,8 @@ Papéis do banco (criados pelo script de init do container, fora do Flyway): `ea
 | V3 | `departments` | `id`, `company_id`, `establishment_id`, `name`, `is_default bool`, `created_at` | FK; `unique(establishment_id) where is_default` | sim |
 | V5 | `users` | `id`, `email varchar(254)`, `name varchar(150)`, `password_hash varchar(100) null`, `platform_admin bool`, `status` (`ACTIVE`/`DISABLED`), `failed_login_attempts int`, `locked_until timestamptz null`, `password_changed_at`, `created_at`, `version` | `unique(lower(email))` | não (global) |
 | V5 | `memberships` | `id`, `company_id`, `user_id`, `role` (`COMPANY_ADMIN`/`MANAGER`/`EMPLOYEE`), `status` (`ACTIVE`/`INACTIVE`), `created_at`, `deactivated_at`, `deactivated_by` | `unique(company_id, user_id)`; índice `(user_id)` | sim |
-| V5 | `invitations` | `id`, `company_id`, `email`, `name`, `role`, `status` (`PENDING`/`ACCEPTED`/`EXPIRED`/`REVOKED`), `token_hash char(64) null`, `token_expires_at`, `invited_by null`, `accepted_user_id null`, `created_at`, `updated_at` | `unique(token_hash)`; `unique(company_id, lower(email)) where status = 'PENDING'` | sim |
-| V5 | `password_reset_tokens` | `id`, `user_id`, `token_hash char(64)`, `expires_at`, `used_at null`, `created_at` | `unique(token_hash)` | não |
+| V5 | `invitations` | `id`, `company_id`, `email`, `name`, `role`, `status` (`PENDING`/`ACCEPTED`/`EXPIRED`/`REVOKED`), `token_hash varchar(64) null`, `token_expires_at`, `invited_by null`, `accepted_user_id null`, `created_at`, `updated_at` | `unique(token_hash)`; `unique(company_id, lower(email)) where status = 'PENDING'` | sim |
+| V5 | `password_reset_tokens` | `id`, `user_id`, `token_hash varchar(64)`, `expires_at`, `used_at null`, `created_at` | `unique(token_hash)` | não |
 | V5 | `terms_acceptances` | `id`, `user_id`, `terms_version`, `privacy_version`, `accepted_at` | índice `(user_id)` | não |
 | V6 | `subscriptions` | `id`, `company_id`, `plan varchar(50)`, `max_active_employees int`, `status` (`TRIAL`/`ACTIVE`/`PAST_DUE`/`SUSPENDED`/`CANCELLED`), `trial_ends_on date`, `notes text`, `updated_at`, `version` | `unique(company_id)`; `check(max_active_employees > 0)` | sim |
 | V6 | `subscription_history` | `id`, `company_id`, `changed_by uuid null` (null = sistema), `changed_at`, `changes jsonb` (`{campo: {from, to}}`), `note text` | índice `(company_id, changed_at desc)` | sim |
@@ -251,7 +251,7 @@ Aprovadas pelo usuário em 2026-12-21. As versões vêm dos BOMs (Spring Boot 4.
 
 **Infra (docker-compose):** `postgres:18` (com script de init dos papéis), `axllent/mailpit`. O MinIO só entra no PRD de atestados.
 
-**Dados:** lista das 10 mil senhas mais comuns (SecLists, licença MIT) em `backend/src/main/resources/security/common-passwords.txt`.
+**Dados:** as 10 mil senhas mais comuns **com 10 a 64 caracteres** (filtradas da lista `xato-net-10-million-passwords-1000000` do SecLists, licença MIT) em `backend/src/main/resources/security/common-passwords.txt`. A lista "10k-most-common" tinha só 51 senhas com 10+ caracteres, inútil depois da regra de tamanho.
 
 ## 11. Riscos técnicos
 
