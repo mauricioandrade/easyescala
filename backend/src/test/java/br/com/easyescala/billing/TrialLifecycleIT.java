@@ -3,6 +3,7 @@ package br.com.easyescala.billing;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.easyescala.billing.service.TrialLifecycleJob;
+import br.com.easyescala.shared.events.FailedEventResubmitter;
 import br.com.easyescala.shared.tenant.Role;
 import br.com.easyescala.shared.tenant.TenantContext;
 import br.com.easyescala.support.CapturingEmailSender;
@@ -38,6 +39,9 @@ class TrialLifecycleIT extends IntegrationTest {
     @Autowired
     private MutableClock clock;
 
+    @Autowired
+    private FailedEventResubmitter resubmitter;
+
     @AfterEach
     void resetClock() {
         clock.reset();
@@ -58,6 +62,26 @@ class TrialLifecycleIT extends IntegrationTest {
                 && notificationsOf(admin.userId()) == 1);
         assertThat(mail.sentTo(admin.email())).singleElement()
                 .satisfies(message -> assertThat(message.subject()).isEqualTo("Faltam 7 dias para o fim do teste grátis"));
+        assertThat(mail.sentTo(secondAdminEmail)).hasSize(1);
+    }
+
+    @Test
+    void shouldWarnEachAdminOnceWhenFailedWarningIsResubmitted() {
+        var admin = identity.companyAdmin();
+        var secondAdminEmail = IdentityFixture.uniqueEmail();
+        var secondAdmin = identity.member(secondAdminEmail);
+        identity.grant(admin.companyId(), secondAdmin.getId(), Role.COMPANY_ADMIN);
+        BillingTestSupport.startTrial(subscriptionService, admin.companyId(), 7);
+        mail.failNextTo(secondAdminEmail);
+        job.run();
+        Awaitility.await().atMost(Duration.ofSeconds(10)).until(() -> failedWarnings(admin.companyId()) == 1);
+
+        resubmitter.resubmitOlderThan(Duration.ZERO);
+
+        Awaitility.await().atMost(Duration.ofSeconds(10)).until(() -> notificationsOf(secondAdmin.getId()) == 1
+                && failedWarnings(admin.companyId()) == 0);
+        assertThat(notificationsOf(admin.userId())).isEqualTo(1);
+        assertThat(mail.sentTo(admin.email())).hasSize(1);
         assertThat(mail.sentTo(secondAdminEmail)).hasSize(1);
     }
 
@@ -91,5 +115,12 @@ class TrialLifecycleIT extends IntegrationTest {
     private long notificationsOf(UUID userId) {
         return TenantContext.runAsSystem(() -> jdbcClient.sql("SELECT count(*) FROM notifications WHERE user_id = ?")
                 .param(userId).query(Long.class).single());
+    }
+
+    private int failedWarnings(UUID companyId) {
+        return jdbcClient.sql("""
+                        SELECT count(*) FROM event_publication
+                        WHERE status = 'FAILED' AND completion_date IS NULL AND serialized_event LIKE ?""")
+                .param("%" + companyId + "%").query(Integer.class).single();
     }
 }

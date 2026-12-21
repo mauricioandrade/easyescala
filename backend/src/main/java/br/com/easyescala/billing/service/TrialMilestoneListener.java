@@ -52,7 +52,11 @@ class TrialMilestoneListener {
     }
 
     private void warn(TrialMilestoneReached event, AdminContact admin, String title, String body) {
-        notificationService.notify(new NewNotification(event.companyId(), admin.userId(), TYPE, title, body));
+        var notification = new NewNotification(event.companyId(), admin.userId(), TYPE, title, body);
+        if (notificationService.alreadySent(notification)) {
+            return;
+        }
         emailSender.send(new EmailMessage(admin.email(), title, "Olá, " + admin.name() + "!\n\n" + body + "\n"));
+        notificationService.notify(notification);
     }
 }

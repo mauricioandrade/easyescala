@@ -13,4 +13,6 @@ public interface NotificationRepository extends JpaRepository<Notification, UUID
     Page<Notification> findByUserIdAndReadAtIsNullOrderByCreatedAtDesc(UUID userId, Pageable pageable);
 
     Optional<Notification> findByIdAndUserId(UUID id, UUID userId);
+
+    boolean existsByCompanyIdAndUserIdAndTypeAndTitle(UUID companyId, UUID userId, String type, String title);
 }

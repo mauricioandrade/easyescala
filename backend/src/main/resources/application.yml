@@ -41,6 +41,10 @@ spring:
     port: ${MAIL_PORT}
   modulith:
     events:
+      staleness:
+        published: 15m
+        processing: 15m
+        resubmitted: 15m
       jdbc:
         schema-initialization:
           enabled: false
@@ -71,6 +75,9 @@ easyescala:
   frontend-url: ${FRONTEND_URL}
   mail:
     from: ${MAIL_FROM}
+  events:
+    resubmit-interval: 5m
+    resubmit-min-age: 1m
   legal:
     terms-version: "2026-12"
     privacy-version: "2026-12"

@@ -30,6 +30,12 @@ public class NotificationService {
     }
 
     @Transactional(readOnly = true)
+    public boolean alreadySent(NewNotification notification) {
+        return notifications.existsByCompanyIdAndUserIdAndTypeAndTitle(notification.companyId(), notification.userId(),
+                notification.type(), notification.title());
+    }
+
+    @Transactional(readOnly = true)
     public Page<NotificationView> listFor(UUID userId, boolean unreadOnly, Pageable pageable) {
         var page = unreadOnly
                 ? notifications.findByUserIdAndReadAtIsNullOrderByCreatedAtDesc(userId, pageable)

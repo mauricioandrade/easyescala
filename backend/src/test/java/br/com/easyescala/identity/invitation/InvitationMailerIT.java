@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import br.com.easyescala.identity.InvitationIssued;
 import br.com.easyescala.identity.InvitationService;
 import br.com.easyescala.identity.NewInvitation;
+import br.com.easyescala.shared.events.FailedEventResubmitter;
 import br.com.easyescala.shared.security.TokenGenerator;
 import br.com.easyescala.shared.tenant.Role;
 import br.com.easyescala.shared.tenant.TenantContext;
@@ -16,6 +17,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import org.awaitility.Awaitility;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
@@ -41,6 +43,9 @@ class InvitationMailerIT extends IntegrationTest {
 
     @Autowired
     private TransactionTemplate transactionTemplate;
+
+    @Autowired
+    private FailedEventResubmitter resubmitter;
 
     @Test
     void shouldEmailLinkAndStoreOnlyTheHashValidForSeventyTwoHours() {
@@ -71,6 +76,27 @@ class InvitationMailerIT extends IntegrationTest {
         var secondToken = InvitationTokens.awaitLinkToken(mail, email, 2);
         assertThat(secondToken).isNotEqualTo(firstToken);
         assertThat(InvitationTokens.tokenHash(jdbcClient, invitation)).contains(TokenGenerator.hash(secondToken));
+    }
+
+    @Test
+    void shouldDeliverInvitationWhenFailedDeliveryIsResubmitted() {
+        var email = IdentityFixture.uniqueEmail();
+        mail.failNextTo(email);
+        var invitation = invite(email);
+        Awaitility.await().atMost(Duration.ofSeconds(10)).until(() -> failedPublications(invitation) == 1);
+
+        resubmitter.resubmitOlderThan(Duration.ZERO);
+
+        var token = InvitationTokens.awaitLinkToken(mail, email, 1);
+        assertThat(InvitationTokens.tokenHash(jdbcClient, invitation)).contains(TokenGenerator.hash(token));
+        Awaitility.await().atMost(Duration.ofSeconds(10)).until(() -> failedPublications(invitation) == 0);
+    }
+
+    private int failedPublications(UUID invitation) {
+        return jdbcClient.sql("""
+                        SELECT count(*) FROM event_publication
+                        WHERE status = 'FAILED' AND completion_date IS NULL AND serialized_event LIKE ?""")
+                .param("%" + invitation + "%").query(Integer.class).single();
     }
 
     private UUID invite(String email) {
