@@ -1,6 +1,7 @@
 import { http, HttpResponse, type HttpHandler } from "msw";
 import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
+import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
 import { companyAdminSession } from "@/test/fixtures/session";
 
 export const handlers: HttpHandler[] = [
@@ -23,4 +24,14 @@ export const handlers: HttpHandler[] = [
   http.post("*/api/v1/invitations", () => HttpResponse.json(invitation(), { status: 201 })),
   http.post("*/api/v1/invitations/:id/resend", () => HttpResponse.json(invitation())),
   http.delete("*/api/v1/invitations/:id", () => new HttpResponse(null, { status: 204 })),
+  http.get("*/api/v1/platform/companies", () => HttpResponse.json(page([companySummary()]))),
+  http.post("*/api/v1/platform/companies", () => HttpResponse.json(companyDetail(), { status: 201 })),
+  http.get("*/api/v1/platform/companies/:id", () =>
+    HttpResponse.json(companyDetail(), { headers: { ETag: COMPANY_ETAG } })),
+  http.patch("*/api/v1/platform/companies/:id/subscription", () =>
+    HttpResponse.json(companyDetail({ status: "ACTIVE" }), { headers: { ETag: '"4"' } })),
+  http.get("*/api/v1/platform/companies/:id/subscription-history", () =>
+    HttpResponse.json(page([subscriptionChange()]))),
+  http.post("*/api/v1/platform/companies/:id/admin-invitation/resend", () =>
+    HttpResponse.json(companyDetail().firstAdminInvitation)),
 ];

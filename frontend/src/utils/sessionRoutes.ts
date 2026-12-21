@@ -8,6 +8,8 @@ export const ROUTES = {
   changePassword: "/senha",
   home: "/",
   platform: "/plataforma",
+  platformNewCompany: "/plataforma/empresas/nova",
+  platformCompany: "/plataforma/empresas/:companyId",
   adminMembers: "/admin/membros",
   invitation: "/convite",
   terms: "/termos",
@@ -22,4 +24,8 @@ export function homePathFor(session: Session): string {
 
 export function activeMembership(session: Session): Session["memberships"][number] | undefined {
   return session.memberships.find((membership) => membership.companyId === session.activeCompanyId);
+}
+
+export function platformCompanyPath(id: string): string {
+  return `/plataforma/empresas/${encodeURIComponent(id)}`;
 }

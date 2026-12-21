@@ -27,7 +27,9 @@ export function AppRoutes() {
             </Route>
           </Route>
           <Route element={<RequirePlatformAdmin />}>
-            <Route path={ROUTES.platform} element={<Views.HomeView />} />
+            <Route path={ROUTES.platform} element={<Views.PlatformCompanyListView />} />
+            <Route path={ROUTES.platformNewCompany} element={<Views.PlatformCompanyCreateView />} />
+            <Route path={ROUTES.platformCompany} element={<Views.PlatformCompanyDetailView />} />
           </Route>
         </Route>
       </Route>

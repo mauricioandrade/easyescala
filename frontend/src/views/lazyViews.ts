@@ -17,6 +17,15 @@ export const HomeView = lazy(() => import("./HomeView").then((module) => ({ defa
 export const AdminMembersView = lazy(() =>
   import("./AdminMembersView").then((module) => ({ default: module.AdminMembersView })),
 );
+export const PlatformCompanyListView = lazy(() =>
+  import("./PlatformCompanyListView").then((module) => ({ default: module.PlatformCompanyListView })),
+);
+export const PlatformCompanyCreateView = lazy(() =>
+  import("./PlatformCompanyCreateView").then((module) => ({ default: module.PlatformCompanyCreateView })),
+);
+export const PlatformCompanyDetailView = lazy(() =>
+  import("./PlatformCompanyDetailView").then((module) => ({ default: module.PlatformCompanyDetailView })),
+);
 export const NotFoundView = lazy(() => import("./NotFoundView").then((module) => ({ default: module.NotFoundView })));
 export const AcceptInvitationView = lazy(() =>
   import("./AcceptInvitationView").then((module) => ({ default: module.AcceptInvitationView })),

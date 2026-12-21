@@ -32,18 +32,25 @@ O platform admin lista, busca e filtra empresas, cadastra uma empresa com o prim
 
 ## Testes
 
-- [ ] Lista: 4 estados, filtro e busca
-- [ ] Cadastro: validação, 409 no campo CNPJ, sucesso redireciona ao detalhe
-- [ ] Detalhe: edição com If-Match, 412, histórico
-- [ ] formatCnpj: numérico e alfanumérico
+- [x] Lista: 4 estados, filtro e busca
+- [x] Cadastro: validação, 409 no campo CNPJ, sucesso redireciona ao detalhe
+- [x] Detalhe: edição com If-Match, 412, histórico
+- [x] formatCnpj: numérico e alfanumérico
 
 ## Critérios de pronto
 
-- [ ] RF-01, RF-18, RF-19 e RF-20 atendidos na interface
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-01, RF-18, RF-19 e RF-20 atendidos na interface
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
-—
+- Rotas: `/plataforma` (lista), `/plataforma/empresas/nova` (cadastro) e `/plataforma/empresas/:companyId` (detalhe), todas dentro do `RequirePlatformAdmin`. Ficam no `AppRoutes.tsx`; o `App.tsx` não mudou.
+- `types/api.ts` não precisou ser gerado de novo: o arquivo gerado na tarefa 15 já tinha os endpoints da plataforma (tarefa 14). Os tipos de `types/platform.ts` deixam obrigatórios os campos que o backend sempre devolve.
+- O filtro e a página da lista ficam na URL (`?status=&q=&page=`), então voltar do detalhe mantém o filtro.
+- CNPJ: a máscara aceita letras nas 12 primeiras posições (CNPJ alfanumérico) e manda só os 14 caracteres. O frontend checa só o formato; o dígito verificador fica com o backend (`invalid-cnpj` e `cnpj-already-registered` aparecem no campo). Os erros 400 de validação vão para o campo pelo nome (`admin.email` etc.).
+- A edição da assinatura manda todos os campos com `If-Match`; o backend só grava e registra no histórico o que mudou. Com 412, aparece "os dados mudaram" e o botão "Recarregar"; o formulário é recriado com o novo `ETag`.
+- O plano é texto livre, como no backend (o PRD não traz lista de planos).
+- Novos componentes genéricos: `SelectField` e `TextAreaField`; o `TextField` passou a aceitar `number`/`date` e `inputMode`.
+- Fora do escopo: a busca da lista não é feita a cada tecla (há o botão "Filtrar"), para não disparar uma consulta por letra.
