@@ -30,18 +30,20 @@ O `company` cria uma empresa com 1 unidade e 1 setor padrão numa transação e 
 
 ## Testes
 
-- [ ] CompanyServiceIT: cria empresa com exatamente 1 unidade e 1 setor padrão
-- [ ] CompanyServiceIT: CNPJ duplicado → 409, nada criado
-- [ ] RlsIT: com o contexto da empresa A, SELECT direto não vê a empresa B nem as unidades dela; sem contexto não vê nada; INSERT com company_id de outra empresa falha
+- [x] CompanyServiceIT: cria empresa com exatamente 1 unidade e 1 setor padrão
+- [x] CompanyServiceIT: CNPJ duplicado → 409, nada criado
+- [x] RlsIT: com o contexto da empresa A, SELECT direto não vê a empresa B nem as unidades dela; sem contexto não vê nada; INSERT com company_id de outra empresa falha
 
 ## Critérios de pronto
 
-- [ ] RF-02 atendido
-- [ ] Isolamento no banco provado (RF-17, segunda barreira)
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/fundacao`
+- [x] RF-02 atendido
+- [x] Isolamento no banco provado (RF-17, segunda barreira)
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/fundacao`
 
 ## Notas
 
 O `RlsIT` vira referência para as próximas tabelas com RLS.
+
+**Feito (2026-12-21):** `CompanyService.create` exige modo sistema (`TenantContext.runAsSystem`, que é o caso do platform admin) e lança `IllegalStateException` fora dele. A unidade padrão se chama "Principal" e o setor padrão "Geral". `state` é `varchar(2)` com CHECK de 2 letras maiúsculas (o Hibernate não valida `char(2)` contra `String`). `CompanyDirectory.findName` devolve o nome fantasia ou, sem ele, a razão social, e respeita o RLS (empresa de outro tenant → vazio). Fixtures de teste: `CnpjFixture.random()` (CNPJ alfanumérico válido) e `CompanyFixture.create(companyService)`. Os testes compartilham o banco do Testcontainers: use sempre dados únicos.

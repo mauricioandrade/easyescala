@@ -99,7 +99,7 @@ Papéis do banco (criados pelo script de init do container, fora do Flyway): `ea
 | Migration | Tabela | Campos principais | Restrições / índices | RLS |
 |---|---|---|---|---|
 | V1 | (grants e funções auxiliares) | — | — | — |
-| V3 | `companies` | `id uuid`, `cnpj varchar(14)`, `legal_name varchar(150)`, `trade_name varchar(150)`, `state char(2)`, `city varchar(120)`, `created_at timestamptz`, `version bigint` | `unique(cnpj)` | sim (por `id`) |
+| V3 | `companies` | `id uuid`, `cnpj varchar(14)`, `legal_name varchar(150)`, `trade_name varchar(150)`, `state varchar(2)` (CHECK de 2 letras maiúsculas), `city varchar(120)`, `created_at timestamptz`, `version bigint` | `unique(cnpj)` | sim (por `id`) |
 | V3 | `establishments` | `id`, `company_id`, `name`, `is_default bool`, `created_at` | FK companies; `unique(company_id) where is_default` | sim |
 | V3 | `departments` | `id`, `company_id`, `establishment_id`, `name`, `is_default bool`, `created_at` | FK; `unique(establishment_id) where is_default` | sim |
 | V5 | `users` | `id`, `email varchar(254)`, `name varchar(150)`, `password_hash varchar(100) null`, `platform_admin bool`, `status` (`ACTIVE`/`DISABLED`), `failed_login_attempts int`, `locked_until timestamptz null`, `password_changed_at`, `created_at`, `version` | `unique(lower(email))` | não (global) |
