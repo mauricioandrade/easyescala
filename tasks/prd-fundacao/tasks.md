@@ -24,6 +24,10 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 18 | Frontend: área da plataforma | 14, 17 | não | feita |
 | 19 | E2E do fluxo principal | 15, 16, 17, 18 | não | feita |
 | 20 | Correções do QA: sessão encerrada leva ao login e erros 4xx sem novas tentativas | 19 | não | feita |
+| 21 | Revisão: senha em bytes e erros de concorrência viram 4xx | 20 | não | pendente |
+| 22 | Revisão: reenvio de eventos incompletos e aviso do teste idempotente | 21 | não | pendente |
+| 23 | Revisão: tela com erro destrava, erros de campo com foco, trace sem senha | 20 | não | pendente |
+| 24 | Revisão: classes e linhas dentro do tamanho das regras | 21, 22 | não | pendente |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 
@@ -42,5 +46,6 @@ Status possíveis: pendente · em andamento · feita · bloqueada
 - **Onda 11:** 18
 - **Onda 12:** 19 (E2E do fluxo principal)
 - **Onda 13:** 20 (correções do QA)
+- **Onda 14:** 21, 22, 23, 24 (correções da revisão)
 
 Execução combinada: em sequência, nesta ordem, um commit por tarefa, com pausa para revisão ao fim de cada onda.
