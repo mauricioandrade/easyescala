@@ -1,0 +1,34 @@
+import { lazy } from "react";
+
+export const LoginView = lazy(() => import("./LoginView").then((module) => ({ default: module.LoginView })));
+export const ForgotPasswordView = lazy(() =>
+  import("./ForgotPasswordView").then((module) => ({ default: module.ForgotPasswordView })),
+);
+export const ResetPasswordView = lazy(() =>
+  import("./ResetPasswordView").then((module) => ({ default: module.ResetPasswordView })),
+);
+export const SelectCompanyView = lazy(() =>
+  import("./SelectCompanyView").then((module) => ({ default: module.SelectCompanyView })),
+);
+export const ChangePasswordView = lazy(() =>
+  import("./ChangePasswordView").then((module) => ({ default: module.ChangePasswordView })),
+);
+export const HomeView = lazy(() => import("./HomeView").then((module) => ({ default: module.HomeView })));
+export const AdminMembersView = lazy(() =>
+  import("./AdminMembersView").then((module) => ({ default: module.AdminMembersView })),
+);
+export const PlatformCompanyListView = lazy(() =>
+  import("./PlatformCompanyListView").then((module) => ({ default: module.PlatformCompanyListView })),
+);
+export const PlatformCompanyCreateView = lazy(() =>
+  import("./PlatformCompanyCreateView").then((module) => ({ default: module.PlatformCompanyCreateView })),
+);
+export const PlatformCompanyDetailView = lazy(() =>
+  import("./PlatformCompanyDetailView").then((module) => ({ default: module.PlatformCompanyDetailView })),
+);
+export const NotFoundView = lazy(() => import("./NotFoundView").then((module) => ({ default: module.NotFoundView })));
+export const AcceptInvitationView = lazy(() =>
+  import("./AcceptInvitationView").then((module) => ({ default: module.AcceptInvitationView })),
+);
+export const TermsView = lazy(() => import("./TermsView").then((module) => ({ default: module.TermsView })));
+export const PrivacyView = lazy(() => import("./PrivacyView").then((module) => ({ default: module.PrivacyView })));
