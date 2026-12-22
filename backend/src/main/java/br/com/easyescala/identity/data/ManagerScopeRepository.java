@@ -1,5 +1,6 @@
 package br.com.easyescala.identity.data;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,4 +19,11 @@ public interface ManagerScopeRepository extends JpaRepository<ManagerScope, Mana
     @Modifying
     @Query("delete from ManagerScope s where s.departmentId = :departmentId")
     int deleteByDepartment(@Param("departmentId") UUID departmentId);
+
+    List<ManagerScope> findByMembershipIdIn(Collection<UUID> membershipIds);
+
+    @Modifying
+    @Query("delete from ManagerScope s where s.membershipId = :membershipId and s.departmentId in :departmentIds")
+    int deleteDepartments(@Param("membershipId") UUID membershipId,
+            @Param("departmentIds") Collection<UUID> departmentIds);
 }

@@ -5,8 +5,6 @@ import br.com.easyescala.identity.data.InvitationStatus;
 import br.com.easyescala.identity.data.Membership;
 import br.com.easyescala.identity.data.MembershipRepository;
 import br.com.easyescala.identity.data.MembershipStatus;
-import br.com.easyescala.identity.data.User;
-import br.com.easyescala.identity.data.UserRepository;
 import br.com.easyescala.shared.audit.AuditEntry;
 import br.com.easyescala.shared.audit.AuditLog;
 import br.com.easyescala.shared.error.BusinessException;
@@ -15,8 +13,6 @@ import br.com.easyescala.shared.tenant.Role;
 import java.time.Clock;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -27,16 +23,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class MemberService {
 
     private final MembershipRepository memberships;
-    private final UserRepository users;
+    private final MemberViews views;
     private final InvitationRepository invitations;
     private final SessionTerminator sessionTerminator;
     private final AuditLog auditLog;
     private final Clock clock;
 
-    MemberService(MembershipRepository memberships, UserRepository users, InvitationRepository invitations,
+    MemberService(MembershipRepository memberships, MemberViews views, InvitationRepository invitations,
             SessionTerminator sessionTerminator, AuditLog auditLog, Clock clock) {
         this.memberships = memberships;
-        this.users = users;
+        this.views = views;
         this.invitations = invitations;
         this.sessionTerminator = sessionTerminator;
         this.auditLog = auditLog;
@@ -45,10 +41,7 @@ public class MemberService {
 
     @Transactional(readOnly = true)
     public Page<MemberView> list(UUID companyId, Role role, MembershipStatus status, Pageable pageable) {
-        var page = memberships.search(companyId, role, status, pageable);
-        var userIds = page.getContent().stream().map(Membership::getUserId).toList();
-        var byId = users.findAllById(userIds).stream().collect(Collectors.toMap(User::getId, Function.identity()));
-        return page.map(membership -> toView(membership, byId.get(membership.getUserId())));
+        return views.toViews(companyId, memberships.search(companyId, role, status, pageable));
     }
 
     @Transactional
@@ -60,7 +53,7 @@ public class MemberService {
             membership.reactivate();
             audit(membership, "member.reactivated");
         }
-        return toView(membership, users.findById(membership.getUserId()).orElseThrow(NotFoundException::new));
+        return views.toView(membership);
     }
 
     private void deactivate(Membership membership, UUID actorId) {
@@ -89,10 +82,5 @@ public class MemberService {
     private void audit(Membership membership, String type) {
         auditLog.record(AuditEntry.of(type, membership.getId(), Map.of("userId", membership.getUserId().toString()))
                 .forCompany(membership.getCompanyId()));
-    }
-
-    private static MemberView toView(Membership membership, User user) {
-        return new MemberView(membership.getId(), membership.getUserId(), user.getName(), user.getEmail(),
-                membership.getRole(), membership.getStatus());
     }
 }

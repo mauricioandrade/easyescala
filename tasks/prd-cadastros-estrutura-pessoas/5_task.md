@@ -33,15 +33,20 @@ O admin lista gestores com os seus setores, troca os setores de um gestor e desa
 
 ## Testes
 
-- [ ] ManagerAdminIT: lista com setores; troca de setores vale na próxima requisição do gestor; setor arquivado/de outra empresa → 404; admin como alvo → 422; desativar gestor derruba a sessão
-- [ ] Isolamento: gestor em `/members/**` e `/invitations/**` → 403; admin de outra empresa → 404
+- [x] ManagerAdminIT: lista com setores; troca de setores vale na próxima requisição do gestor; setor arquivado/de outra empresa → 404; admin como alvo → 422; desativar gestor derruba a sessão
+- [x] Isolamento: gestor em `/members/**` e `/invitations/**` → 403; admin de outra empresa → 404
 
 ## Critérios de pronto
 
-- [ ] RF-24 atendido; RF-27 no backend para identity/estrutura
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-24 atendido; RF-27 no backend para identity/estrutura
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Referência: `MemberDeactivationIT`, `MemberIsolationIT`.
+
+**Feito (2026-12-22), notas para as próximas tarefas:**
+- `MemberV1.departments[{id,name}]` (vazio para admin); montado por `identity/service/MemberViews` (usuário + setores ativos do escopo).
+- `PUT /api/v1/members/{id}/departments` → `ManagerScopeService.changeDepartments`; audita `manager.scope-changed` com `from`/`to` (ids).
+- `SecurityConfig` já libera `/api/v1/employees/**` para admin e gestor, `/api/v1/me/**` para os três papéis e `GET /api/v1/subscription` para admin e gestor (o controller da assinatura não foi testado com gestor ainda: tarefa 8).
