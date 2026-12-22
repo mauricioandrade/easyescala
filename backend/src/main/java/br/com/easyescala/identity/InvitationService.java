@@ -5,14 +5,10 @@ import br.com.easyescala.identity.data.Invitation.Invitee;
 import br.com.easyescala.identity.data.InvitationRepository;
 import br.com.easyescala.identity.data.User;
 import br.com.easyescala.identity.service.InvitationGuard;
+import br.com.easyescala.identity.service.InvitationNotifier;
 import br.com.easyescala.identity.service.ManagerDepartments;
-import br.com.easyescala.shared.audit.AuditEntry;
-import br.com.easyescala.shared.audit.AuditLog;
-import br.com.easyescala.shared.privacy.EmailMasker;
 import java.time.Clock;
-import java.util.Map;
 import java.util.UUID;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -24,17 +20,15 @@ public class InvitationService {
     private final InvitationRepository invitations;
     private final InvitationGuard guard;
     private final ManagerDepartments managerDepartments;
-    private final ApplicationEventPublisher events;
-    private final AuditLog auditLog;
+    private final InvitationNotifier notifier;
     private final Clock clock;
 
     InvitationService(InvitationRepository invitations, InvitationGuard guard, ManagerDepartments managerDepartments,
-            ApplicationEventPublisher events, AuditLog auditLog, Clock clock) {
+            InvitationNotifier notifier, Clock clock) {
         this.invitations = invitations;
         this.guard = guard;
         this.managerDepartments = managerDepartments;
-        this.events = events;
-        this.auditLog = auditLog;
+        this.notifier = notifier;
         this.clock = clock;
     }
 
@@ -48,7 +42,7 @@ public class InvitationService {
         var invitation = new Invitation(invitee, invitedBy, now);
         invitation.targetDepartments(departments);
         invitations.save(invitation);
-        issue(invitation, "invitation.created");
+        notifier.issue(invitation, "invitation.created");
         return InvitationView.from(invitation, now);
     }
 
@@ -63,7 +57,7 @@ public class InvitationService {
     public InvitationView resend(UUID companyId, UUID invitationId) {
         var invitation = guard.requirePending(companyId, invitationId);
         invitation.invalidateToken(clock.instant());
-        issue(invitation, "invitation.resent");
+        notifier.issue(invitation, "invitation.resent");
         return InvitationView.from(invitation, clock.instant());
     }
 
@@ -71,16 +65,6 @@ public class InvitationService {
     public void revoke(UUID companyId, UUID invitationId) {
         var invitation = guard.requirePending(companyId, invitationId);
         invitation.revoke(clock.instant());
-        audit(invitation, "invitation.revoked");
-    }
-
-    private void issue(Invitation invitation, String auditType) {
-        audit(invitation, auditType);
-        events.publishEvent(new InvitationIssued(invitation.getId()));
-    }
-
-    private void audit(Invitation invitation, String type) {
-        auditLog.record(AuditEntry.of(type, invitation.getId(), Map.of("email", EmailMasker.mask(invitation.getEmail()),
-                "role", invitation.getRole().name())).forCompany(invitation.getCompanyId()));
+        notifier.audit(invitation, "invitation.revoked");
     }
 }

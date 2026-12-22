@@ -55,6 +55,11 @@ public class Employee {
         this.updatedAt = now;
     }
 
+    public void linkUser(UUID user, Instant now) {
+        this.userId = user;
+        this.updatedAt = now;
+    }
+
     public EmployeeData data() {
         return new EmployeeData(name, cpf, email, jobTitle, weeklyContractMinutes, unhealthy, hypersufficient);
     }

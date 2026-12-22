@@ -35,6 +35,10 @@ public class InvitationGuard {
                     "Funcionários são convidados pela tela do funcionário.");
         }
         rejectExistingMember(companyId, email);
+        ensureNoPendingFor(companyId, email, now);
+    }
+
+    public void ensureNoPendingFor(UUID companyId, String email, Instant now) {
         invitations.findByCompanyIdAndEmailAndStatus(companyId, email, InvitationStatus.PENDING)
                 .ifPresent(pending -> {
                     if (!pending.isExpired(now)) {

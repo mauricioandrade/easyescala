@@ -1,7 +1,6 @@
 package br.com.easyescala.workforce.service;
 
 import br.com.easyescala.shared.audit.AuditEntry;
-import br.com.easyescala.shared.error.NotFoundException;
 import br.com.easyescala.shared.tenant.AccessScope;
 import br.com.easyescala.workforce.data.Actor;
 import br.com.easyescala.workforce.data.DepartmentAssignment;
@@ -11,7 +10,6 @@ import br.com.easyescala.workforce.data.Employee;
 import br.com.easyescala.workforce.data.EmployeeRepository;
 import br.com.easyescala.workforce.data.Employment;
 import br.com.easyescala.workforce.data.EmploymentRepository;
-import br.com.easyescala.workforce.service.EmployeeTimelines.ScopedEmployee;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,26 +22,30 @@ import org.springframework.transaction.annotation.Transactional;
 public class EmployeeService {
 
     private static final String ADMISSION_DATE_FIELD = "admissionDate";
+    private static final String EMAIL_FIELD = "email";
 
     private final EmployeeRepository employees;
     private final EmploymentRepository employments;
     private final DepartmentAssignmentRepository assignments;
     private final EmployeeCollaborators collaborators;
+    private final EmployeeInvitationService invitations;
     private final Clock clock;
 
     EmployeeService(EmployeeRepository employees, EmploymentRepository employments,
-            DepartmentAssignmentRepository assignments, EmployeeCollaborators collaborators, Clock clock) {
+            DepartmentAssignmentRepository assignments, EmployeeCollaborators collaborators,
+            EmployeeInvitationService invitations, Clock clock) {
         this.employees = employees;
         this.employments = employments;
         this.assignments = assignments;
         this.collaborators = collaborators;
+        this.invitations = invitations;
         this.clock = clock;
     }
 
     @Transactional
     public EmployeeDetails create(AccessScope scope, NewEmployee request) {
         var companyId = scope.requireCompanyId();
-        requireWritableDepartment(scope, request.departmentId());
+        collaborators.requireWritableDepartment(scope, request.departmentId());
         collaborators.uniqueness().ensureCpfFree(scope, request.data().cpf(), null);
         collaborators.uniqueness().ensureEmailFree(companyId, request.data().email(), null);
         collaborators.limit().ensureRoomFor(companyId, new EmploymentPeriod(request.admissionDate(), null), null);
@@ -54,6 +56,9 @@ public class EmployeeService {
                 new Placement(request.departmentId(), request.admissionDate()), actor));
         collaborators.auditLog().record(AuditEntry.of("employee.created", employee.getId(),
                 Map.of("departmentId", request.departmentId().toString())).forCompany(companyId));
+        if (request.sendInvitation()) {
+            invitations.send(scope, collaborators.timelines().requireWritable(scope, employee.getId()));
+        }
         return detail(scope, employee.getId());
     }
 
@@ -76,8 +81,7 @@ public class EmployeeService {
 
     @Transactional(readOnly = true)
     public EmployeeDetails detail(AccessScope scope, UUID employeeId) {
-        ScopedEmployee scoped = collaborators.timelines().requireReadable(scope, employeeId);
-        return collaborators.assembler().assemble(scope, scoped);
+        return collaborators.assembler().assemble(scope, collaborators.timelines().requireReadable(scope, employeeId));
     }
 
     private void saveChange(Employee employee, EmployeeChange change, List<String> fields) {
@@ -86,13 +90,10 @@ public class EmployeeService {
             collaborators.versions().increment(employee);
         }
         employees.flush();
+        if (fields.contains(EMAIL_FIELD)) {
+            invitations.emailChanged(employee.getCompanyId(), employee.getId());
+        }
         collaborators.auditLog().record(AuditEntry.of("employee.updated", employee.getId(),
                 Map.of("fields", List.copyOf(fields))).forCompany(employee.getCompanyId()));
-    }
-
-    private void requireWritableDepartment(AccessScope scope, UUID departmentId) {
-        collaborators.departments().findActive(scope.requireCompanyId(), departmentId)
-                .filter(department -> scope.canAccessDepartment(department.id()))
-                .orElseThrow(NotFoundException::new);
     }
 }

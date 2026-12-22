@@ -23,6 +23,6 @@ public record CreateEmployeeRequestV1(@NotBlank @Size(max = 150) String name, @N
     NewEmployee toNewEmployee() {
         var data = new EmployeeData(name, CpfValidator.normalize(cpf), ContractHours.blankToNull(email), jobTitle,
                 ContractHours.toMinutes(weeklyContractHours), unhealthy, hypersufficient);
-        return new NewEmployee(data, admissionDate, departmentId);
+        return new NewEmployee(data, admissionDate, departmentId, Boolean.TRUE.equals(sendInvitation));
     }
 }

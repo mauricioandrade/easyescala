@@ -22,7 +22,7 @@ public record EmployeeDetailV1(UUID id, String name, String cpf, String email, S
                 data.jobTitle(), ContractHours.toHours(data.weeklyContractMinutes()), data.unhealthy(),
                 data.hypersufficient(), timeline.status(), timeline.lastEmployment().admissionDate(),
                 timeline.scheduledDismissalDate().orElse(null), DepartmentRefV1.from(details.currentDepartment()),
-                pending.orElse(null), AppAccess.of(details.employee()),
+                pending.orElse(null), details.appAccess().name(),
                 details.readOnly(), EmployeeHistoryV1.from(details),
                 details.warnings().stream().map(WarningV1::from).toList());
     }

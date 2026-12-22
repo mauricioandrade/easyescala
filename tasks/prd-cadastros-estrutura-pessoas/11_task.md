@@ -38,16 +38,24 @@ Admin e gestor convidam funcionários; o aceite liga o cadastro ao usuário (inc
 
 ## Testes
 
-- [ ] EmployeeInvitationIT: convite → aceite (conta nova) → login → `me/employee` 200; gestor que é funcionário aceita sem nova membership e acessa as duas coisas; funcionário sem e-mail 422; desligado 422; troca de e-mail revoga; admissão futura pode ser convidado
-- [ ] MyEmployeeIT: funcionário vê só os próprios dados; admin sem cadastro → 404; funcionário em `/employees/**` → 403 e em outro id → 404
-- [ ] Isolamento: gestor de A convidando funcionário de B → 404
+- [x] EmployeeInvitationIT: convite → aceite (conta nova) → login → `me/employee` 200; gestor que é funcionário aceita sem nova membership e acessa as duas coisas; funcionário sem e-mail 422; desligado 422; troca de e-mail revoga; admissão futura pode ser convidado
+- [x] MyEmployeeIT: funcionário vê só os próprios dados; admin sem cadastro → 404; funcionário em `/employees/**` → 403 e em outro id → 404
+- [x] Isolamento: gestor de A convidando funcionário de B → 404
 
 ## Critérios de pronto
 
-- [ ] RF-28 a RF-31 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-28 a RF-31 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 O `identity` não importa nada do `workforce`: só publica o evento com ids. O token continua nascendo no `InvitationMailer`.
+
+- Para respeitar o limite de 100 linhas, a API pública do `identity` ganhou classes próprias em vez de crescer o `InvitationService`: `EmployeeInvitations` (convidar/reenviar, revogar, revogar silenciosamente na troca de e-mail), `EmployeeAppAccess` (status em lote) e `AppAccessStatus`. Auditoria e evento de convite foram extraídos para `InvitationNotifier`; a criação da membership no aceite, para `InvitationMemberships`.
+- Aceite `EMPLOYEE` por quem já é admin/gestor: não cria membership nova (o papel continua o mesmo) e publica `EmployeeInvitationAccepted`. O listener do `workforce` recusa com `409 already-linked` se o usuário já está ligado a outro funcionário da empresa (o aceite inteiro volta atrás).
+- Convite de quem já tem convite pendente para o mesmo e-mail = reenvio com token novo. Convite pendente de admin/gestor para o mesmo e-mail → `409 invitation-pending` (índice único de convite pendente por e-mail).
+- `appAccess`: `ACTIVE`/`INACTIVE` pela membership do usuário ligado; sem usuário, `INVITED` se houver convite pendente não expirado, senão `NONE`.
+- O e-mail de convite muda o texto pelo papel ("consultar a sua escala" para funcionário).
+- RF-30: as rotas `/api/v1/employees/**` respondem `403` ao funcionário (regra do `SecurityConfig`, como na techspec); o PRD fala em "não encontrado". Não há rota por id acessível ao funcionário; `GET /me/employee` só devolve o próprio cadastro.
+- Passo 6: os testes do job (tarefa 10) continuam ligando o usuário por SQL; o fluxo real de aceite está coberto aqui, e desligamento com convite pendente invalida o link (`EmployeeInvitationRevocationIT`).

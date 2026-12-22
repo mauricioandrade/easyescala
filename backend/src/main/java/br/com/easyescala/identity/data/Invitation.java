@@ -43,6 +43,8 @@ public class Invitation {
     @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "department_ids")
     private List<UUID> departmentIds = List.of();
+    @Column(name = "employee_id")
+    private UUID employeeId;
 
     protected Invitation() {
     }
@@ -95,6 +97,14 @@ public class Invitation {
 
     public void targetDepartments(Set<UUID> departments) {
         this.departmentIds = List.copyOf(departments);
+    }
+
+    public void targetEmployee(UUID employee) {
+        this.employeeId = employee;
+    }
+
+    public UUID getEmployeeId() {
+        return employeeId;
     }
 
     public UUID getInvitedBy() {

@@ -4,6 +4,7 @@ import br.com.easyescala.company.CompanyDirectory;
 import br.com.easyescala.identity.data.InvitationRepository;
 import br.com.easyescala.identity.data.InvitationStatus;
 import br.com.easyescala.shared.security.TokenGenerator;
+import br.com.easyescala.shared.tenant.Role;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Optional;
@@ -38,10 +39,11 @@ class InvitationTokenIssuer {
                     var now = clock.instant();
                     invitation.issueToken(token.hash(), now.plus(VALIDITY), now);
                     var companyName = companyDirectory.findName(invitation.getCompanyId()).orElse("");
-                    return new IssuedInvitation(invitation.getEmail(), invitation.getName(), companyName, token.raw());
+                    return new IssuedInvitation(invitation.getEmail(), invitation.getName(), companyName, token.raw(),
+                            invitation.getRole());
                 });
     }
 
-    record IssuedInvitation(String email, String name, String companyName, String rawToken) {
+    record IssuedInvitation(String email, String name, String companyName, String rawToken, Role role) {
     }
 }

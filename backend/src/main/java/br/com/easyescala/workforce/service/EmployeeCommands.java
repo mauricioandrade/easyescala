@@ -1,7 +1,6 @@
 package br.com.easyescala.workforce.service;
 
 import br.com.easyescala.shared.audit.AuditEntry;
-import br.com.easyescala.shared.error.NotFoundException;
 import br.com.easyescala.shared.tenant.AccessScope;
 import br.com.easyescala.workforce.data.Actor;
 import br.com.easyescala.workforce.data.DepartmentAssignmentRepository;
@@ -38,9 +37,7 @@ class EmployeeCommands {
     }
 
     void requireWritableDepartment(AccessScope scope, UUID departmentId) {
-        collaborators.departments().findActive(scope.requireCompanyId(), departmentId)
-                .filter(department -> scope.canAccessDepartment(department.id()))
-                .orElseThrow(NotFoundException::new);
+        collaborators.requireWritableDepartment(scope, departmentId);
     }
 
     void record(ScopedEmployee scoped, String type, Map<String, Object> payload) {

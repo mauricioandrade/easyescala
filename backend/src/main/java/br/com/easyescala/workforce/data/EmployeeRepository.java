@@ -12,6 +12,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, UUID> {
 
     Optional<Employee> findByIdAndCompanyId(UUID id, UUID companyId);
 
+    Optional<Employee> findByCompanyIdAndUserId(UUID companyId, UUID userId);
+
     Optional<Employee> findByCompanyIdAndCpf(UUID companyId, String cpf);
 
     @Query("select e from Employee e where e.companyId = :companyId and lower(e.email) = lower(:email)")

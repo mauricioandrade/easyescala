@@ -17,7 +17,7 @@ public record EmployeeSummaryV1(UUID id, String name, String maskedCpf, String j
         return new EmployeeSummaryV1(summary.employee().getId(), data.name(), CpfMasker.mask(data.cpf()),
                 data.jobTitle(), department == null ? null : new RefV1(department.id(), department.name()),
                 establishment(department), timeline.status(), timeline.scheduledDismissalDate().orElse(null),
-                AppAccess.of(summary.employee()));
+                summary.appAccess().name());
     }
 
     private static RefV1 establishment(DepartmentView department) {

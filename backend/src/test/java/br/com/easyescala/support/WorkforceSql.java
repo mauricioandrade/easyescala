@@ -86,6 +86,12 @@ public final class WorkforceSql {
                 .params(companyId, userId).query(String.class).single());
     }
 
+    public String membershipRole(UUID companyId, UUID userId) {
+        return TenantContext.runAsSystem(() -> jdbcClient
+                .sql("SELECT role FROM memberships WHERE company_id = ? AND user_id = ?")
+                .params(companyId, userId).query(String.class).single());
+    }
+
     public record Posting(UUID departmentId, LocalDate startDate) {
     }
 }
