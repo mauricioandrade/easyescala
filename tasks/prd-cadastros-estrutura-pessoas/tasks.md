@@ -4,7 +4,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 
 | # | Tarefa | Depende de | Paralelizável | Status |
 |---|---|---|---|---|
-| 1 | shared: CPF e AccessScope com setores | — | sim (com 2) | pendente |
+| 1 | shared: CPF e AccessScope com setores | — | sim (com 2) | feita |
 | 2 | company: V7, LaborPolicyProvider, DepartmentDirectory e porta DepartmentUsage | — | sim (com 1) | pendente |
 | 3 | company: CRUD e arquivamento de unidades e setores | 2 | sim (com 4) | pendente |
 | 4 | identity: V8, convite de gestor, escopo na requisição e limpeza ao arquivar setor | 1, 2 | sim (com 3) | pendente |

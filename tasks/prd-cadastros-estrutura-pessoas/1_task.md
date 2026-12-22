@@ -34,16 +34,16 @@ Existe validação e máscara de CPF reutilizável e o `AccessScope` sabe dizer 
 
 ## Testes
 
-- [ ] CpfValidatorTest: válidos com e sem máscara, DV inválido, tamanho errado, sequência repetida, nulo/vazio
-- [ ] CpfMaskerTest: máscara correta, entrada com pontuação, entrada inválida não vaza dígitos
-- [ ] AccessScopeTest: admin acessa qualquer setor; gestor só os seus; funcionário nenhum
+- [x] CpfValidatorTest: válidos com e sem máscara, DV inválido, tamanho errado, sequência repetida, nulo/vazio
+- [x] CpfMaskerTest: máscara correta, entrada com pontuação, entrada inválida não vaza dígitos
+- [x] AccessScopeTest: admin acessa qualquer setor; gestor só os seus; funcionário nenhum
 
 ## Critérios de pronto
 
-- [ ] RF-07 (parte de validação) pronto para o workforce
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-07 (parte de validação) pronto para o workforce
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Cobertura ≥ 80% e regras de `.agents/rules/` seguidas
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
