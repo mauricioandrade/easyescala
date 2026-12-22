@@ -43,17 +43,26 @@ Admin e gestor listam, buscam, cadastram e editam funcionários, com o aviso de 
 
 ## Testes
 
-- [ ] EmployeeListView: 4 estados, busca e filtros mudam a consulta
-- [ ] EmployeeForm: validação de formato; erro do servidor no campo; setor único pré-selecionado
-- [ ] CpfField: máscara, valor sem pontuação, leitor de tela
-- [ ] EmployeeWarnings: mensagem e fonte
+- [x] EmployeeListView: 4 estados, busca e filtros mudam a consulta
+- [x] EmployeeForm: validação de formato; erro do servidor no campo; setor único pré-selecionado
+- [x] CpfField: máscara, valor sem pontuação, leitor de tela
+- [x] EmployeeWarnings: mensagem e fonte
 
 ## Critérios de pronto
 
-- [ ] RF-06 a RF-11 na tela
-- [ ] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-06 a RF-11 na tela
+- [x] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Zod valida só formato; dígito do CPF, duplicidade, limite e aviso vêm do backend (AGENTS.md).
+
+- Rotas: `/funcionarios`, `/funcionarios/novo`, `/funcionarios/:id/editar` e, **provisoriamente**, `/funcionarios/:id` também abre a edição (com os avisos do backend no topo). A tarefa 16 troca essa rota pelo `EmployeeDetailView`.
+- Depois de salvar (cadastro ou edição) vai para `/funcionarios/:id`; os avisos (`warnings[]`) aparecem lá, recalculados pelo backend a cada leitura.
+- `ApiError.properties` guarda o Problem Details inteiro, para ler `employeeId` de `cpf-belongs-to-dismissed-employee` (link para o funcionário desligado).
+- `useEmployee(id)` (usado pela edição) já existe em `hooks/useEmployees.ts`; a tarefa 16 reaproveita.
+- `SelectField` ganhou `error`; novo `CheckboxField`. "Enviar convite" fica desabilitado sem e-mail; o backend já recebe `sendInvitation`, que passa a valer na tarefa 11.
+- Os filtros ficam na URL (`q`, `unidade`, `setor`, `situacao`, `pagina`). As opções de unidade e setor vêm de `GET /departments`, que já respeita o escopo do gestor.
+- Funcionário `readOnly` (transferência pendente para o setor do gestor) mostra só o aviso, sem formulário.
+- Após salvar, invalida `employees` e `subscription` (indicador de limite).

@@ -13,6 +13,9 @@ export const ROUTES = {
   adminMembers: "/admin/membros",
   structure: "/estrutura",
   employees: "/funcionarios",
+  employeeNew: "/funcionarios/novo",
+  employee: "/funcionarios/:employeeId",
+  employeeEdit: "/funcionarios/:employeeId/editar",
   managers: "/gestores",
   myEmployee: "/meus-dados",
   invitation: "/convite",
@@ -39,4 +42,12 @@ export function activeMembership(session: Session): Session["memberships"][numbe
 
 export function platformCompanyPath(id: string): string {
   return `/plataforma/empresas/${encodeURIComponent(id)}`;
+}
+
+export function employeePath(id: string): string {
+  return `${ROUTES.employees}/${encodeURIComponent(id)}`;
+}
+
+export function employeeEditPath(id: string): string {
+  return `${employeePath(id)}/editar`;
 }

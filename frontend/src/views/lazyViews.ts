@@ -40,3 +40,12 @@ export const StructureView = lazy(() =>
 export const ManagersView = lazy(() =>
   import("./ManagersView").then((module) => ({ default: module.ManagersView })),
 );
+export const EmployeeListView = lazy(() =>
+  import("./EmployeeListView").then((module) => ({ default: module.EmployeeListView })),
+);
+export const EmployeeCreateView = lazy(() =>
+  import("./EmployeeCreateView").then((module) => ({ default: module.EmployeeCreateView })),
+);
+export const EmployeeEditView = lazy(() =>
+  import("./EmployeeEditView").then((module) => ({ default: module.EmployeeEditView })),
+);

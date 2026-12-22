@@ -2,6 +2,7 @@ import { http, HttpResponse, type HttpHandler } from "msw";
 import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
 import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
+import { EMPLOYEE_ETAG, employeeDetail, employeeSummary } from "@/test/fixtures/employee";
 import { companyAdminSession } from "@/test/fixtures/session";
 import { department, departmentOption, establishment } from "@/test/fixtures/structure";
 
@@ -45,4 +46,10 @@ export const handlers: HttpHandler[] = [
   http.put("*/api/v1/departments/:id", () => HttpResponse.json(department())),
   http.post("*/api/v1/departments/:id/archive", () => HttpResponse.json(department({ archived: true }))),
   http.post("*/api/v1/departments/:id/reactivate", () => HttpResponse.json(department())),
+  http.get("*/api/v1/employees", () => HttpResponse.json(page([employeeSummary()]))),
+  http.get("*/api/v1/employees/job-titles", () => HttpResponse.json(["Frentista", "Caixa"])),
+  http.post("*/api/v1/employees", () =>
+    HttpResponse.json(employeeDetail(), { status: 201, headers: { ETag: EMPLOYEE_ETAG } })),
+  http.get("*/api/v1/employees/:id", () => HttpResponse.json(employeeDetail(), { headers: { ETag: EMPLOYEE_ETAG } })),
+  http.put("*/api/v1/employees/:id", () => HttpResponse.json(employeeDetail(), { headers: { ETag: '"4"' } })),
 ];
