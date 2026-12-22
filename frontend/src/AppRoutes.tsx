@@ -41,7 +41,7 @@ function companyRoutes() {
       <Route path={ROUTES.home} element={<HomeRedirect />} />
       <Route element={<RequireRole roles={ADMIN_ONLY} />}>
         <Route path={ROUTES.adminMembers} element={<Views.AdminMembersView />} />
-        <Route path={ROUTES.structure} element={<Views.UpcomingView title="Estrutura" />} />
+        <Route path={ROUTES.structure} element={<Views.StructureView />} />
         <Route path={ROUTES.managers} element={<Views.UpcomingView title="Gestores" />} />
       </Route>
       <Route element={<RequireRole roles={MANAGEMENT_ROLES} />}>

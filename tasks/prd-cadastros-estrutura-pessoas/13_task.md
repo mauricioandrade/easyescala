@@ -39,16 +39,21 @@ O admin gerencia unidades e setores numa tela, com arquivar/reativar e mensagens
 
 ## Testes
 
-- [ ] StructureView: 4 estados; criar unidade e setor; erro de nome repetido no campo; arquivar recusado mostra o motivo
-- [ ] services com MSW
+- [x] StructureView: 4 estados; criar unidade e setor; erro de nome repetido no campo; arquivar recusado mostra o motivo
+- [x] services com MSW
 
 ## Critérios de pronto
 
-- [ ] Critérios de aceitação RF-01 a RF-04 visíveis na tela
-- [ ] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
-- [ ] Revisão com `web-design-guidelines` sem problema grave
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] Critérios de aceitação RF-01 a RF-04 visíveis na tela
+- [x] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
+- [x] Revisão com `web-design-guidelines` sem problema grave
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Acessibilidade: foco no diálogo, rótulos, erros ligados ao campo (PRD §9).
+
+- `DepartmentV1` do OpenAPI está errado em `types/api.ts`: o record aninhado `MemberV1.DepartmentV1` (identity) tem o mesmo nome do `DepartmentV1` de company, e o springdoc juntou os dois. Os tipos da tela estão escritos à mão em `types/structure.ts`. Corrigir no backend (renomear um dos records) numa tarefa futura.
+- Arquivar pede confirmação; reativar é direto. Unidade arquivada mostra só "Reativar" e a lista de setores, sem edição.
+- Os diálogos limpam o formulário ao abrir, para editar sempre com os dados atuais.
+- Novo utilitário de teste `test/mocks/capture.ts` (`captureRequests`), reaproveitável pelas próximas telas.

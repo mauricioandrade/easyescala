@@ -34,3 +34,6 @@ export const AcceptInvitationView = lazy(() =>
 );
 export const TermsView = lazy(() => import("./TermsView").then((module) => ({ default: module.TermsView })));
 export const PrivacyView = lazy(() => import("./PrivacyView").then((module) => ({ default: module.PrivacyView })));
+export const StructureView = lazy(() =>
+  import("./StructureView").then((module) => ({ default: module.StructureView })),
+);

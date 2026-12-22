@@ -3,6 +3,7 @@ import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
 import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
 import { companyAdminSession } from "@/test/fixtures/session";
+import { department, departmentOption, establishment } from "@/test/fixtures/structure";
 
 export const handlers: HttpHandler[] = [
   http.get("*/api/v1/auth/session", () => HttpResponse.json(companyAdminSession())),
@@ -34,4 +35,14 @@ export const handlers: HttpHandler[] = [
     HttpResponse.json(page([subscriptionChange()]))),
   http.post("*/api/v1/platform/companies/:id/admin-invitation/resend", () =>
     HttpResponse.json(companyDetail().firstAdminInvitation)),
+  http.get("*/api/v1/establishments", () => HttpResponse.json(page([establishment()]))),
+  http.post("*/api/v1/establishments", () => HttpResponse.json(establishment(), { status: 201 })),
+  http.put("*/api/v1/establishments/:id", () => HttpResponse.json(establishment())),
+  http.post("*/api/v1/establishments/:id/archive", () => HttpResponse.json(establishment({ archived: true }))),
+  http.post("*/api/v1/establishments/:id/reactivate", () => HttpResponse.json(establishment())),
+  http.get("*/api/v1/departments", () => HttpResponse.json([departmentOption()])),
+  http.post("*/api/v1/departments", () => HttpResponse.json(department(), { status: 201 })),
+  http.put("*/api/v1/departments/:id", () => HttpResponse.json(department())),
+  http.post("*/api/v1/departments/:id/archive", () => HttpResponse.json(department({ archived: true }))),
+  http.post("*/api/v1/departments/:id/reactivate", () => HttpResponse.json(department())),
 ];
