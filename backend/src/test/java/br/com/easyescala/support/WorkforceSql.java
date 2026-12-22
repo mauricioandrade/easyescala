@@ -58,6 +58,22 @@ public final class WorkforceSql {
         });
     }
 
+    public void dismissSome(UUID companyId, int count) {
+        TenantContext.runAsSystem(() -> {
+            jdbcClient.sql("""
+                    UPDATE employments SET admission_date = CAST(:today AS date) - 30,
+                                           dismissal_date = CAST(:today AS date) - 1
+                    WHERE employee_id IN (SELECT id FROM employees WHERE company_id = :company ORDER BY id LIMIT :count)
+                    """).param("company", companyId).param("count", count)
+                    .param("today", LocalDate.now(SAO_PAULO)).update();
+        });
+    }
+
+    public UUID anyDepartmentOf(UUID companyId) {
+        return TenantContext.runAsSystem(() -> jdbcClient.sql("SELECT id FROM departments WHERE company_id = ? LIMIT 1")
+                .param(companyId).query(UUID.class).single());
+    }
+
     public record Posting(UUID departmentId, LocalDate startDate) {
     }
 }

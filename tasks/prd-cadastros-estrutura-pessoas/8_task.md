@@ -37,18 +37,24 @@ Cadastro (e, depois, readmissão) respeita o limite do plano com trava; a contag
 
 ## Testes
 
-- [ ] EmployeeLimitPeakTest: limite exato, admissão futura que estoura depois, desligamento futuro que libera vaga
-- [ ] EmployeeLimitIT: 10/10 bloqueia cadastro; edição continua; limite reduzido pelo platform admin não afeta edição; duas criações simultâneas na última vaga → só uma passa
-- [ ] SubscriptionControllerIT: 9 de 10 → `nearEmployeeLimit` true; 8 → false; gestor consegue ler
-- [ ] PlatformCompanyListIT: 7 ativos e 2 desligados → 7
-- [ ] StructureArchiveIT: setor com funcionário ativo → 422 com a contagem real
+- [x] EmployeeLimitPeakTest: limite exato, admissão futura que estoura depois, desligamento futuro que libera vaga
+- [x] EmployeeLimitIT: 10/10 bloqueia cadastro; edição continua; limite reduzido pelo platform admin não afeta edição; duas criações simultâneas na última vaga → só uma passa
+- [x] SubscriptionControllerIT: 9 de 10 → `nearEmployeeLimit` true; 8 → false; gestor consegue ler
+- [x] PlatformCompanyListIT: 7 ativos e 2 desligados → 7
+- [x] StructureArchiveIT: setor com funcionário ativo → 422 com a contagem real
 
 ## Critérios de pronto
 
-- [ ] RF-19 a RF-22 atendidos; RF-04 completo
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-19 a RF-22 atendidos; RF-04 completo
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 `workforce → billing` é permitido (techspec §3). Para a concorrência, use duas threads com `CountDownLatch` no IT.
+
+- A trava ficou em `billing.EmployeeLimitLock.lockEmployeeLimit` (não no `SubscriptionService`, que passaria de 100 linhas). Exige transação aberta (`Propagation.MANDATORY`).
+- Empresa sem assinatura não tem limite checado (nos testes as empresas nascem sem assinatura; em produção toda empresa tem). Revisar se o produto quiser outra regra.
+- `EmployeeLimit.ensureRoomFor(companyId, períodoCandidato, funcionárioExcluído)`: o candidato é um período (admissão, desligamento), então quem já tem desligamento marcado não conta depois dele. A tarefa 10 (readmissão) deve chamar o mesmo método.
+- A contagem de ativos é hoje (`WorkforceActiveEmployeeCounter`); `DepartmentUsage` conta não desligados com setor atual ou transferência futura para o setor (`DepartmentHeadcountRepository`). O SQL do setor atual ficou em `workforce/data/EmployeeSql`, compartilhado com a busca.
+- O teste de concorrência ficou em `EmployeeLimitConcurrencyIT`.

@@ -8,5 +8,5 @@ import org.springframework.stereotype.Component;
 @Component
 record EmployeeCollaborators(EmployeeTimelines timelines, EmployeeUniqueness uniqueness,
         EmployeeDetailsAssembler assembler, DepartmentDirectory departments, AuditLog auditLog,
-        EmployeeVersions versions, AdmissionDateEditor admissions) {
+        EmployeeVersions versions, AdmissionDateEditor admissions, EmployeeLimit limit) {
 }

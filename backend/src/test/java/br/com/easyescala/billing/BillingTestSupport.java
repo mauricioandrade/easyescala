@@ -14,6 +14,12 @@ public final class BillingTestSupport {
         TenantContext.runAsSystem(() -> service.startTrial(companyId, new TrialRequest("Básico", 25, days), null));
     }
 
+    public static void changeLimit(SubscriptionService service, UUID companyId, int maxActiveEmployees) {
+        TenantContext.runAsSystem(() -> service.change(companyId,
+                new SubscriptionChange(null, maxActiveEmployees, null, null),
+                new ChangeContext(null, "Mudança de limite no teste", null)));
+    }
+
     public static void changeStatus(SubscriptionService service, UUID companyId, SubscriptionStatus status) {
         TenantContext.runAsSystem(() -> service.change(companyId, new SubscriptionChange(null, null, null, status),
                 new ChangeContext(null, "Mudança de status no teste", null)));

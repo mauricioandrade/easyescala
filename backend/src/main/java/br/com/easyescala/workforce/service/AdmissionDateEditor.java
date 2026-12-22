@@ -11,10 +11,13 @@ class AdmissionDateEditor {
 
     private final EmploymentRepository employments;
     private final DepartmentAssignmentRepository assignments;
+    private final EmployeeLimit limit;
 
-    AdmissionDateEditor(EmploymentRepository employments, DepartmentAssignmentRepository assignments) {
+    AdmissionDateEditor(EmploymentRepository employments, DepartmentAssignmentRepository assignments,
+            EmployeeLimit limit) {
         this.employments = employments;
         this.assignments = assignments;
+        this.limit = limit;
     }
 
     boolean move(ScopedEmployee scoped, LocalDate newDate) {
@@ -25,6 +28,10 @@ class AdmissionDateEditor {
         }
         ensureValid(timeline, newDate);
         var employeeId = scoped.employee().getId();
+        if (newDate.isBefore(currentDate)) {
+            var candidate = new EmploymentPeriod(newDate, timeline.lastEmployment().dismissalDate());
+            limit.ensureRoomFor(scoped.employee().getCompanyId(), candidate, employeeId);
+        }
         employments.findFirstByEmployeeIdOrderByAdmissionDateDesc(employeeId).orElseThrow()
                 .changeAdmissionDate(newDate);
         timeline.postings().stream().filter(posting -> posting.startDate().equals(currentDate)).findFirst()

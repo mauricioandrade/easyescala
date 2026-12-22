@@ -46,6 +46,7 @@ public class EmployeeService {
         requireWritableDepartment(scope, request.departmentId());
         collaborators.uniqueness().ensureCpfFree(scope, request.data().cpf(), null);
         collaborators.uniqueness().ensureEmailFree(companyId, request.data().email(), null);
+        collaborators.limit().ensureRoomFor(companyId, new EmploymentPeriod(request.admissionDate(), null), null);
         var actor = new Actor(scope.userId(), clock.instant());
         var employee = employees.saveAndFlush(new Employee(companyId, request.data(), actor.at()));
         employments.save(new Employment(employee, request.admissionDate(), actor));

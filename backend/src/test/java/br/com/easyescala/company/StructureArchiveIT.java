@@ -1,12 +1,10 @@
 package br.com.easyescala.company;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.BDDMockito.given;
 
 import br.com.easyescala.support.ApiClient;
 import br.com.easyescala.support.ApiIntegrationTest;
+import br.com.easyescala.support.EmployeeApi;
 import br.com.easyescala.support.IdentityFixture;
 import br.com.easyescala.support.Json;
 import br.com.easyescala.support.StructureApi;
@@ -14,20 +12,16 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 class StructureArchiveIT extends ApiIntegrationTest {
 
     @Autowired
     private IdentityFixture identity;
-    @MockitoBean
-    private DepartmentUsage usage;
 
     private ApiClient admin;
 
     @BeforeEach
     void setUp() throws Exception {
-        given(usage.countBlockingEmployees(any())).willReturn(0L);
         admin = newClient();
         admin.login(identity.companyAdmin().email(), IdentityFixture.PASSWORD);
     }
@@ -54,7 +48,8 @@ class StructureArchiveIT extends ApiIntegrationTest {
     @Test
     void shouldReportBlockingEmployeesWhenArchivingDepartment() throws Exception {
         var caixa = StructureApi.departmentId(admin, StructureApi.establishmentId(admin, "Centro"), "Caixa");
-        given(usage.countBlockingEmployees(eq(caixa))).willReturn(2L);
+        EmployeeApi.createId(admin, caixa);
+        EmployeeApi.createId(admin, caixa);
 
         var response = admin.post("/api/v1/departments/" + caixa + "/archive", "");
 
