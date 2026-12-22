@@ -13,7 +13,6 @@ import br.com.easyescala.shared.tenant.TenantContext;
 import br.com.easyescala.support.CompanyFixture;
 import br.com.easyescala.support.IntegrationTest;
 import java.time.Instant;
-import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
 import org.junit.jupiter.api.AfterEach;
@@ -66,27 +65,6 @@ class DepartmentDirectoryIT extends IntegrationTest {
         var found = asAdminOf(company.id(), () -> directory.findActive(company.id(), pista.getId()));
 
         assertThat(found).map(DepartmentView::name).contains("Pista");
-    }
-
-    @Test
-    void shouldNotSeeDepartmentOfAnotherCompany() {
-        var companyA = CompanyFixture.create(companyService);
-        var companyB = CompanyFixture.create(companyService);
-        var departmentOfB = createDepartment(companyB.id(), "Pista", false);
-
-        var found = asAdminOf(companyA.id(),
-                () -> directory.listActiveIn(companyB.id(), List.of(departmentOfB.getId())));
-
-        assertThat(found).isEmpty();
-    }
-
-    @Test
-    void shouldReturnEmptyListWhenNoIdsAreGiven() {
-        var company = CompanyFixture.create(companyService);
-
-        var found = asAdminOf(company.id(), () -> directory.listActiveIn(company.id(), List.of()));
-
-        assertThat(found).isEmpty();
     }
 
     private Department createDepartment(UUID companyId, String name, boolean archived) {

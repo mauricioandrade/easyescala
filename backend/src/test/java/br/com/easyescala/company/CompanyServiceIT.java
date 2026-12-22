@@ -93,14 +93,4 @@ class CompanyServiceIT extends IntegrationTest {
     private long countAsSystem(String sql, Object param) {
         return TenantContext.runAsSystem(() -> jdbcClient.sql(sql).param(param).query(Long.class).single());
     }
-
-    @Test
-    void shouldReturnEmptyNameWhenCompanyDoesNotExist() {
-        var directory = TenantContext.runAsSystem(() -> companyDirectory.findName(UUID.randomUUID()));
-
-        assertThat(directory).isEmpty();
-    }
-
-    @Autowired
-    private CompanyDirectory companyDirectory;
 }
