@@ -36,4 +36,11 @@ public class DepartmentDirectory {
         }
         return departments.findActiveViewsIn(companyId, departmentIds);
     }
+
+    public List<DepartmentView> findAnyIn(UUID companyId, Collection<UUID> departmentIds) {
+        if (departmentIds.isEmpty()) {
+            return List.of();
+        }
+        return departments.findViewsIn(companyId, departmentIds);
+    }
 }

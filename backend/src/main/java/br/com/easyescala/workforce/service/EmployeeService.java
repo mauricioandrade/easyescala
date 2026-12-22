@@ -1,0 +1,66 @@
+package br.com.easyescala.workforce.service;
+
+import br.com.easyescala.shared.audit.AuditEntry;
+import br.com.easyescala.shared.error.NotFoundException;
+import br.com.easyescala.shared.tenant.AccessScope;
+import br.com.easyescala.workforce.data.Actor;
+import br.com.easyescala.workforce.data.DepartmentAssignment;
+import br.com.easyescala.workforce.data.DepartmentAssignment.Placement;
+import br.com.easyescala.workforce.data.DepartmentAssignmentRepository;
+import br.com.easyescala.workforce.data.Employee;
+import br.com.easyescala.workforce.data.EmployeeRepository;
+import br.com.easyescala.workforce.data.Employment;
+import br.com.easyescala.workforce.data.EmploymentRepository;
+import br.com.easyescala.workforce.service.EmployeeTimelines.ScopedEmployee;
+import java.time.Clock;
+import java.util.Map;
+import java.util.UUID;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class EmployeeService {
+
+    private final EmployeeRepository employees;
+    private final EmploymentRepository employments;
+    private final DepartmentAssignmentRepository assignments;
+    private final EmployeeCollaborators collaborators;
+    private final Clock clock;
+
+    EmployeeService(EmployeeRepository employees, EmploymentRepository employments,
+            DepartmentAssignmentRepository assignments, EmployeeCollaborators collaborators, Clock clock) {
+        this.employees = employees;
+        this.employments = employments;
+        this.assignments = assignments;
+        this.collaborators = collaborators;
+        this.clock = clock;
+    }
+
+    @Transactional
+    public EmployeeDetails create(AccessScope scope, NewEmployee request) {
+        var companyId = scope.requireCompanyId();
+        requireWritableDepartment(scope, request.departmentId());
+        collaborators.uniqueness().ensureCpfFree(scope, request.data().cpf(), null);
+        collaborators.uniqueness().ensureEmailFree(companyId, request.data().email(), null);
+        var actor = new Actor(scope.userId(), clock.instant());
+        var employee = employees.saveAndFlush(new Employee(companyId, request.data(), actor.at()));
+        employments.save(new Employment(employee, request.admissionDate(), actor));
+        assignments.save(new DepartmentAssignment(employee,
+                new Placement(request.departmentId(), request.admissionDate()), actor));
+        collaborators.auditLog().record(AuditEntry.of("employee.created", employee.getId(),
+                Map.of("departmentId", request.departmentId().toString())).forCompany(companyId));
+        return detail(scope, employee.getId());
+    }
+
+    @Transactional(readOnly = true)
+    public EmployeeDetails detail(AccessScope scope, UUID employeeId) {
+        ScopedEmployee scoped = collaborators.timelines().requireReadable(scope, employeeId);
+        return collaborators.assembler().assemble(scope, scoped);
+    }
+
+    private void requireWritableDepartment(AccessScope scope, UUID departmentId) {
+        collaborators.departments().findActive(scope.requireCompanyId(), departmentId)
+                .filter(department -> scope.canAccessDepartment(department.id()))
+                .orElseThrow(NotFoundException::new);
+    }
+}

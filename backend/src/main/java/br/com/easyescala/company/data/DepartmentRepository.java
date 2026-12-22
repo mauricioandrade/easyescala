@@ -18,6 +18,13 @@ public interface DepartmentRepository extends JpaRepository<Department, UUID> {
               and d.archivedAt is null and e.archivedAt is null
             """;
 
+    @Query("""
+            select new br.com.easyescala.company.DepartmentView(d.id, d.name, e.id, e.name)
+            from Department d, Establishment e
+            where e.id = d.establishmentId and d.companyId = :companyId and d.id in :ids
+            """)
+    List<DepartmentView> findViewsIn(@Param("companyId") UUID companyId, @Param("ids") Collection<UUID> ids);
+
     @Query(ACTIVE_VIEWS + " order by e.name, d.name")
     List<DepartmentView> findActiveViews(@Param("companyId") UUID companyId);
 

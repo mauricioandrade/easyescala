@@ -1,6 +1,5 @@
 package br.com.easyescala.shared.error;
 
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -37,11 +36,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             "Outra alteração acabou de usar estes dados. Recarregue e tente de novo.";
     private static final String SORT_TYPE = "invalid-sort";
     private static final String SORT_DETAIL = "Não é possível ordenar por esse campo.";
-    private static final String UNIQUE_VIOLATION = "23505";
 
     @ExceptionHandler(BusinessException.class)
     ProblemDetail handleBusiness(BusinessException exception) {
-        return problem(exception.status(), exception.type(), exception.getMessage());
+        var problem = problem(exception.status(), exception.type(), exception.getMessage());
+        exception.properties().forEach(problem::setProperty);
+        return problem;
     }
 
     @ExceptionHandler(OptimisticLockingFailureException.class)
@@ -51,7 +51,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     ProblemDetail handleIntegrity(DataIntegrityViolationException exception) {
-        if (isUniqueViolation(exception)) {
+        if (SqlStates.isUniqueViolation(exception)) {
             return problem(HttpStatus.CONFLICT, CONFLICT_TYPE, CONFLICT_DETAIL);
         }
         return handleUnexpected(exception);
@@ -80,15 +80,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return errors.stream()
                 .map(error -> Map.of("field", error.getField(), "message", String.valueOf(error.getDefaultMessage())))
                 .toList();
-    }
-
-    private static boolean isUniqueViolation(Throwable exception) {
-        for (var cause = exception; cause != null; cause = cause.getCause()) {
-            if (cause instanceof SQLException sql && UNIQUE_VIOLATION.equals(sql.getSQLState())) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static ProblemDetail problem(HttpStatus status, String type, String detail) {

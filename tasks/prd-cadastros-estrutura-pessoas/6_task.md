@@ -38,20 +38,32 @@ O módulo `workforce` existe: admin e gestor cadastram e consultam funcionários
 
 ## Testes
 
-- [ ] EmployeeTimelineTest: viradas de dia (admissão hoje/amanhã, desligamento hoje/ontem), transferência futura, readmissão
-- [ ] ContractHoursWarningTest: 43 h hoje avisa, 42 h não; admissão em 2028-01-10 com 42 h avisa (40 h)
-- [ ] EmployeeControllerIT: criar (ativo e admissão futura), CPF inválido 400, CPF duplicado 409, CPF de desligado 409 com id, e-mail em uso 409, setor arquivado 404, detalhe com ETag e warnings
-- [ ] EmployeeScopeIsolationIT (começa aqui, cresce nas tarefas 7–11): gestor de A criando em B → 404; lendo funcionário de B → 404; admin da empresa B → 404; funcionário (EMPLOYEE) → 403
-- [ ] RlsIT estendido: contexto de A não vê `employees` de B
-- [ ] ModularityTest passa com o módulo novo
+- [x] EmployeeTimelineTest: viradas de dia (admissão hoje/amanhã, desligamento hoje/ontem), transferência futura, readmissão
+- [x] ContractHoursWarningTest: 43 h hoje avisa, 42 h não; admissão em 2028-01-10 com 42 h avisa (40 h)
+- [x] EmployeeControllerIT: criar (ativo e admissão futura), CPF inválido 400, CPF duplicado 409, CPF de desligado 409 com id, e-mail em uso 409, setor arquivado 404, detalhe com ETag e warnings
+- [x] EmployeeScopeIsolationIT (começa aqui, cresce nas tarefas 7–11): gestor de A criando em B → 404; lendo funcionário de B → 404; admin da empresa B → 404; funcionário (EMPLOYEE) → 403
+- [x] RlsIT estendido: contexto de A não vê `employees` de B
+- [x] ModularityTest passa com o módulo novo
 
 ## Critérios de pronto
 
-- [ ] Migration criada como arquivo novo e **não** aplicada no banco local (pedir ao usuário que rode); Testcontainers pode
-- [ ] RF-06 a RF-09 atendidos; nenhum CPF em log
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] Migration criada como arquivo novo e **não** aplicada no banco local (pedir ao usuário que rode); Testcontainers pode
+- [x] RF-06 a RF-09 atendidos; nenhum CPF em log
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Datas sempre pelo `Clock` em `America/Sao_Paulo`. API em horas decimais, banco em minutos. `Employee` com `@Version` (api.md §7). Ainda sem limite do plano (tarefa 8).
+
+**Feito (2026-12-22), notas para as próximas tarefas:**
+- `employees.cpf` é `varchar(11)` com check de 11 dígitos, como o `cnpj` da empresa (o Hibernate valida `char` como `bpchar` e recusa). Techspec §4 atualizada.
+- O teste do aviso de jornada virou `ContractHoursWarningIT`, porque usa as vigências reais da V7 e não um stub.
+- `workforce.service.EmployeeTimelines` (público): `today()`, `of(ids)`, `requireReadable(scope, id)` → `ScopedEmployee(employee, timeline)`. As tarefas 7–10 devem criar um `requireWritable` ao lado dele.
+- `EmployeeTimeline` é Java puro (`status`, `currentPosting`, `pendingPosting`, `scheduledDismissalDate`, `isActiveOn`, `isReadableBy`/`isWritableBy`).
+- `BusinessException` aceita `properties` (vão no Problem Details, ex.: `employeeId`). `shared.web.EntityTag` é o `ETag`/`If-Match` genérico para as rotas de funcionário.
+- `appAccess` no detalhe ainda é só `NONE`/`ACTIVE` (pelo `user_id`); a tarefa 11 completa com `INVITED`/`INACTIVE`.
+- `sendInvitation` é aceito e ignorado (tarefa 11). Ainda não há limite do plano (tarefa 8).
+- `DepartmentDirectory.findAnyIn` devolve setores arquivados também (histórico).
+- Suporte de teste: `support/CpfFixture`, `support/EmployeeApi` (`NewEmployeeJson` com `with*`).
+- Migration V9 criada e **não** aplicada no banco local.
