@@ -51,7 +51,7 @@ function companyRoutes() {
         <Route path={ROUTES.employeeEdit} element={<Views.EmployeeEditView />} />
       </Route>
       <Route element={<RequireRole roles={ALL_COMPANY_ROLES} />}>
-        <Route path={ROUTES.myEmployee} element={<Views.UpcomingView title="Meus dados" />} />
+        <Route path={ROUTES.myEmployee} element={<Views.MyEmployeeView />} />
       </Route>
     </Route>
   );

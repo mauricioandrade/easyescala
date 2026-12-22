@@ -1,4 +1,5 @@
 import { http, HttpResponse, type HttpHandler } from "msw";
+import { problem } from "./problem";
 import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
 import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
@@ -17,6 +18,7 @@ export const handlers: HttpHandler[] = [
   http.post("*/api/v1/public/password-resets/:token", () => new HttpResponse(null, { status: 204 })),
   http.get("*/api/v1/public/invitations/:token", () => HttpResponse.json(invitationPreview())),
   http.post("*/api/v1/public/invitations/:token/accept", () => HttpResponse.json(companyAdminSession())),
+  http.get("*/api/v1/me/employee", () => problem(404, "not-found", "Não encontrado.")),
   http.get("*/api/v1/subscription", () => HttpResponse.json(subscription())),
   http.get("*/api/v1/notifications", () => HttpResponse.json(page([]))),
   http.post("*/api/v1/notifications/:id/read", () => new HttpResponse(null, { status: 204 })),

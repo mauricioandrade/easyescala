@@ -13,9 +13,6 @@ export const SelectCompanyView = lazy(() =>
 export const ChangePasswordView = lazy(() =>
   import("./ChangePasswordView").then((module) => ({ default: module.ChangePasswordView })),
 );
-export const UpcomingView = lazy(() =>
-  import("./UpcomingView").then((module) => ({ default: module.UpcomingView })),
-);
 export const AdminMembersView = lazy(() =>
   import("./AdminMembersView").then((module) => ({ default: module.AdminMembersView })),
 );
@@ -48,4 +45,7 @@ export const EmployeeCreateView = lazy(() =>
 );
 export const EmployeeEditView = lazy(() =>
   import("./EmployeeEditView").then((module) => ({ default: module.EmployeeEditView })),
+);
+export const MyEmployeeView = lazy(() =>
+  import("./MyEmployeeView").then((module) => ({ default: module.MyEmployeeView })),
 );

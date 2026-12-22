@@ -1,17 +1,18 @@
 import { NavLink } from "react-router";
 import { cn } from "@/lib/utils";
 import type { Session } from "@/types/session";
-import { navItemsFor } from "@/utils/navItems";
+import { useNavItems } from "@/hooks/useNavItems";
 
 type AppNavProps = {
   session: Session;
 };
 
 export function AppNav({ session }: AppNavProps) {
+  const items = useNavItems(session);
   return (
     <nav aria-label="Principal">
       <ul className="flex flex-wrap gap-1 text-sm">
-        {navItemsFor(session).map((item) => (
+        {items.map((item) => (
           <li key={item.to}>
             <NavLink to={item.to} end
               className={({ isActive }) =>

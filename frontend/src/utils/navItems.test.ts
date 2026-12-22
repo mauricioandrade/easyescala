@@ -30,4 +30,12 @@ describe("navItemsFor", () => {
   it("should offer the company switch when the user has several companies", () => {
     expect(labels(navItemsFor(multiCompanySession()))).toContain("Trocar empresa");
   });
+
+  it("should add my data for a manager linked to an employee record", () => {
+    expect(labels(navItemsFor(sessionWithRole("MANAGER"), true))).toEqual(["Funcionários", "Meus dados", "Trocar senha"]);
+  });
+
+  it("should not repeat my data for an employee", () => {
+    expect(labels(navItemsFor(sessionWithRole("EMPLOYEE"), true))).toEqual(["Meus dados", "Trocar senha"]);
+  });
 });

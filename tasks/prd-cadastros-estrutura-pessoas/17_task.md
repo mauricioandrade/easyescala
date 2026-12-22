@@ -32,15 +32,19 @@ O funcionário entra e vê os próprios dados com o aviso de escala não publica
 
 ## Testes
 
-- [ ] MyEmployeeView: carregando, 404 (vazio), erro, sucesso
-- [ ] AppNav: item aparece só com cadastro
+- [x] MyEmployeeView: carregando, 404 (vazio), erro, sucesso
+- [x] AppNav: item aparece só com cadastro
 
 ## Critérios de pronto
 
-- [ ] RF-30 e RF-31 na tela
-- [ ] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-30 e RF-31 na tela
+- [x] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Sem edição dos próprios dados (fora do escopo).
+
+- O menu usa o hook `useNavItems`: para admin/gestor consulta `GET /me/employee` (chave inclui a empresa ativa) e só adiciona "Meus dados" com resposta 200. O handler padrão do MSW responde 404.
+- `UpcomingView` (placeholder) foi removida: era usada só nesta rota.
+- Helper de teste `renderAuthenticated` (tela dentro do `RequireAuth`).
