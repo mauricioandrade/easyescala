@@ -29,15 +29,19 @@ Um teste Playwright prova o fluxo principal de ponta a ponta.
 
 ## Testes
 
-- [ ] cadastros.spec.ts passa com docker-compose, backend e frontend rodando
+- [x] cadastros.spec.ts passa com docker-compose, backend e frontend rodando
 
 ## Critérios de pronto
 
-- [ ] Fluxo principal do PRD verde no Playwright
-- [ ] Comando: `cd e2e && npx playwright test`
-- [ ] Testes do backend e do frontend continuam passando
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] Fluxo principal do PRD verde no Playwright
+- [x] Comando: `cd e2e && npx playwright test`
+- [x] Testes do backend e do frontend continuam passando
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Precisa das migrations V7–V9 aplicadas no banco local: pedir ao usuário antes de rodar. Login do platform admin vem de `EASYESCALA_BOOTSTRAP_ADMIN_*` no `.env`.
+
+- Spec em `e2e/tests/cadastros.spec.ts`, helpers de tela em `e2e/support/cadastros.ts` e gerador de CPF válido em `support/uniqueData.ts`. A empresa nasce pela API (helper da Fundação); o resto do fluxo é pela interface, com o Mailpit para os links.
+- Seletores com `exact: true`: sem isso, `getByLabel("Nome")` casava com "Buscar por nome ou CPF" da lista enquanto a tela de cadastro carregava.
+- Rodado duas vezes seguidas com os 4 testes E2E verdes. Backend sem mudança desde o último `./mvnw verify` verde; frontend com 335 testes, lint e typecheck limpos, já com o `types/api.ts` regenerado (commit separado). O `DepartmentV1` do OpenAPI continua colidindo (ver tarefa 13).

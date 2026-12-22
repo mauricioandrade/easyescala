@@ -21,7 +21,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 15 | Frontend: lista, cadastro e edição de funcionário | 7, 12 | sim (com 13 e 14) | feita |
 | 16 | Frontend: detalhe do funcionário | 11, 15 | não | feita |
 | 17 | Frontend: Meus dados | 11, 12 | sim (com 16) | feita |
-| 18 | E2E do fluxo principal | 13, 14, 15, 16, 17 | não | pendente |
+| 18 | E2E do fluxo principal | 13, 14, 15, 16, 17 | não | feita |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 
