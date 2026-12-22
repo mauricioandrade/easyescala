@@ -8,17 +8,17 @@ import java.util.List;
 import java.util.UUID;
 
 public record MemberV1(UUID id, UUID userId, String name, String email, Role role, MembershipStatus status,
-        List<DepartmentV1> departments) {
+        List<MemberDepartmentV1> departments) {
 
     static MemberV1 from(MemberView view) {
         return new MemberV1(view.id(), view.userId(), view.name(), view.email(), view.role(), view.status(),
-                view.departments().stream().map(DepartmentV1::from).toList());
+                view.departments().stream().map(MemberDepartmentV1::from).toList());
     }
 
-    public record DepartmentV1(UUID id, String name) {
+    public record MemberDepartmentV1(UUID id, String name) {
 
-        static DepartmentV1 from(DepartmentRef ref) {
-            return new DepartmentV1(ref.id(), ref.name());
+        static MemberDepartmentV1 from(DepartmentRef ref) {
+            return new MemberDepartmentV1(ref.id(), ref.name());
         }
     }
 }

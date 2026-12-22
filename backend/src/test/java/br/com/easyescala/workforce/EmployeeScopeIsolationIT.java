@@ -82,7 +82,7 @@ class EmployeeScopeIsolationIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldForbidEmployeeRoleOnEmployeeRoutes() throws Exception {
+    void shouldHideEmployeeRoutesFromEmployeeRole() throws Exception {
         var email = IdentityFixture.uniqueEmail();
         identity.grant(adminAccount.companyId(), identity.member(email).getId(), Role.EMPLOYEE);
         var employee = newClient();
@@ -91,7 +91,7 @@ class EmployeeScopeIsolationIT extends ApiIntegrationTest {
         var read = employee.get("/api/v1/employees/" + EmployeeApi.createId(admin, pista));
         var create = EmployeeApi.create(employee, NewEmployeeJson.valid(pista));
 
-        assertThat(read.getResponse().getStatus()).isEqualTo(403);
-        assertThat(create.getResponse().getStatus()).isEqualTo(403);
+        assertThat(read.getResponse().getStatus()).isEqualTo(404);
+        assertThat(create.getResponse().getStatus()).isEqualTo(404);
     }
 }

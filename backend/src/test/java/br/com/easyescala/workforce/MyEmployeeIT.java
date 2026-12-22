@@ -63,13 +63,13 @@ class MyEmployeeIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldForbidEmployeeOnCompanyEmployeeRoutes() throws Exception {
+    void shouldHideCompanyEmployeeRoutesFromEmployee() throws Exception {
         var otherId = EmployeeApi.createId(admin, departmentId);
 
         var list = employee.get("/api/v1/employees");
         var other = employee.get("/api/v1/employees/" + otherId);
 
-        assertThat(list.getResponse().getStatus()).isEqualTo(403);
-        assertThat(other.getResponse().getStatus()).isEqualTo(403);
+        assertThat(list.getResponse().getStatus()).isEqualTo(404);
+        assertThat(other.getResponse().getStatus()).isEqualTo(404);
     }
 }

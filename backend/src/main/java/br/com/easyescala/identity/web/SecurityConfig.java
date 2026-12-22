@@ -40,8 +40,7 @@ class SecurityConfig {
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, exception) -> problemWriter.write(response,
                                 HttpStatus.UNAUTHORIZED, "unauthenticated", "Entre para continuar."))
-                        .accessDeniedHandler((request, response, exception) -> problemWriter.write(response,
-                                HttpStatus.FORBIDDEN, "forbidden", "Você não tem permissão para esta ação.")))
+                        .accessDeniedHandler(new HidingAccessDeniedHandler(problemWriter)))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error", "/actuator/health", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/v1/public/**").permitAll()

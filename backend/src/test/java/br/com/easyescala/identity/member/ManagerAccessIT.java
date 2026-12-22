@@ -50,13 +50,14 @@ class ManagerAccessIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldForbidManagerFromAdministrationRoutes() throws Exception {
+    void shouldHideAdministrationRoutesFromManager() throws Exception {
         var members = manager.get("/api/v1/members");
         var invite = manager.post("/api/v1/invitations",
-                "{\"name\":\"X\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}".formatted(IdentityFixture.uniqueEmail()));
+                "{\"name\":\"X\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}"
+                        .formatted(IdentityFixture.uniqueEmail()));
 
-        assertThat(members.getResponse().getStatus()).isEqualTo(403);
-        assertThat(invite.getResponse().getStatus()).isEqualTo(403);
+        assertThat(members.getResponse().getStatus()).isEqualTo(404);
+        assertThat(invite.getResponse().getStatus()).isEqualTo(404);
     }
 
     @Test

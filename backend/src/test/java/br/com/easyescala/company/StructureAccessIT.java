@@ -42,7 +42,7 @@ class StructureAccessIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldForbidStructureWritesButAllowDepartmentOptionsForManager() throws Exception {
+    void shouldHideStructureWritesButAllowDepartmentOptionsForManager() throws Exception {
         var admin = identity.companyAdmin();
         var email = IdentityFixture.uniqueEmail();
         identity.grant(admin.companyId(), identity.member(email).getId(), Role.MANAGER);
@@ -52,7 +52,7 @@ class StructureAccessIT extends ApiIntegrationTest {
         var create = StructureApi.createEstablishment(manager, "Centro");
         var options = manager.get("/api/v1/departments");
 
-        assertThat(create.getResponse().getStatus()).isEqualTo(403);
+        assertThat(create.getResponse().getStatus()).isEqualTo(404);
         assertThat(options.getResponse().getStatus()).isEqualTo(200);
     }
 
