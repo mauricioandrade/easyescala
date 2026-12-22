@@ -43,6 +43,10 @@ public class Employment {
         this.admittedAt = admittedBy.at();
     }
 
+    public void changeAdmissionDate(LocalDate date) {
+        this.admissionDate = date;
+    }
+
     public UUID getEmployeeId() {
         return employeeId;
     }

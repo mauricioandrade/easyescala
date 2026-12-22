@@ -44,6 +44,10 @@ public class DepartmentAssignment {
         this.createdAt = createdBy.at();
     }
 
+    public void moveStart(LocalDate date) {
+        this.startDate = date;
+    }
+
     public UUID getId() {
         return id;
     }

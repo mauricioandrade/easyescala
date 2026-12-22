@@ -21,6 +21,12 @@ final class EmployeeErrors {
                 Map.of("employeeId", employeeId.toString()));
     }
 
+    static BusinessException invalidAdmissionDate() {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "invalid-admission-date",
+                "A data de admissão precisa ficar depois do desligamento anterior, antes do desligamento "
+                        + "deste vínculo e antes de qualquer transferência.");
+    }
+
     static BusinessException emailInUse() {
         return new BusinessException(HttpStatus.CONFLICT, "email-in-use",
                 "Este e-mail já está em uso por outro funcionário ativo.");

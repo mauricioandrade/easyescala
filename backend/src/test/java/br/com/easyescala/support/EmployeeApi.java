@@ -2,50 +2,75 @@ package br.com.easyescala.support;
 
 import java.time.LocalDate;
 import java.util.UUID;
+import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MvcResult;
 
 public final class EmployeeApi {
+
+    private static final String BASE_PATH = "/api/v1/employees";
 
     private EmployeeApi() {
     }
 
     public static MvcResult create(ApiClient client, NewEmployeeJson employee) throws Exception {
-        return client.post("/api/v1/employees", employee.toJson());
+        return client.post(BASE_PATH, employee.toJson());
     }
 
     public static UUID createId(ApiClient client, UUID departmentId) throws Exception {
-        return UUID.fromString(Json.read(create(client, NewEmployeeJson.valid(departmentId)), "$.id"));
+        return createId(client, NewEmployeeJson.valid(departmentId));
     }
 
-    public record NewEmployeeJson(String cpf, String email, LocalDate admissionDate, UUID departmentId,
-            String weeklyHours) {
+    public static UUID createId(ApiClient client, NewEmployeeJson employee) throws Exception {
+        return UUID.fromString(Json.read(create(client, employee), "$.id"));
+    }
+
+    public static MvcResult update(ApiClient client, UUID id, NewEmployeeJson employee, String etag)
+            throws Exception {
+        var headers = new HttpHeaders();
+        if (etag != null) {
+            headers.setIfMatch(etag);
+        }
+        return client.put(BASE_PATH + "/" + id, employee.toJson(), headers);
+    }
+
+    public record NewEmployeeJson(String name, String cpf, String email, String jobTitle, LocalDate admissionDate,
+            UUID departmentId, String weeklyHours) {
 
         public static NewEmployeeJson valid(UUID departmentId) {
-            return new NewEmployeeJson(CpfFixture.random(), null, LocalDate.now(), departmentId, "42");
+            return new NewEmployeeJson("Ana Souza", CpfFixture.random(), null, "Frentista", LocalDate.now(),
+                    departmentId, "42");
+        }
+
+        public NewEmployeeJson withName(String value) {
+            return new NewEmployeeJson(value, cpf, email, jobTitle, admissionDate, departmentId, weeklyHours);
         }
 
         public NewEmployeeJson withCpf(String value) {
-            return new NewEmployeeJson(value, email, admissionDate, departmentId, weeklyHours);
+            return new NewEmployeeJson(name, value, email, jobTitle, admissionDate, departmentId, weeklyHours);
         }
 
         public NewEmployeeJson withEmail(String value) {
-            return new NewEmployeeJson(cpf, value, admissionDate, departmentId, weeklyHours);
+            return new NewEmployeeJson(name, cpf, value, jobTitle, admissionDate, departmentId, weeklyHours);
         }
 
         public NewEmployeeJson withAdmission(LocalDate value) {
-            return new NewEmployeeJson(cpf, email, value, departmentId, weeklyHours);
+            return new NewEmployeeJson(name, cpf, email, jobTitle, value, departmentId, weeklyHours);
         }
 
         public NewEmployeeJson withWeeklyHours(String value) {
-            return new NewEmployeeJson(cpf, email, admissionDate, departmentId, value);
+            return new NewEmployeeJson(name, cpf, email, jobTitle, admissionDate, departmentId, value);
+        }
+
+        public NewEmployeeJson withJobTitle(String value) {
+            return new NewEmployeeJson(name, cpf, email, value, admissionDate, departmentId, weeklyHours);
         }
 
         String toJson() {
             var emailJson = email == null ? "null" : "\"" + email + "\"";
             return """
-                    {"name":"Ana Souza","cpf":"%s","email":%s,"jobTitle":"Frentista","admissionDate":"%s",
+                    {"name":"%s","cpf":"%s","email":%s,"jobTitle":"%s","admissionDate":"%s",
                     "departmentId":"%s","weeklyContractHours":%s,"unhealthy":false,"hypersufficient":false}
-                    """.formatted(cpf, emailJson, admissionDate, departmentId, weeklyHours);
+                    """.formatted(name, cpf, emailJson, jobTitle, admissionDate, departmentId, weeklyHours);
         }
     }
 }

@@ -10,7 +10,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 4 | identity: V8, convite de gestor, escopo na requisição e limpeza ao arquivar setor | 1, 2 | sim (com 3) | feita |
 | 5 | identity: gestores (lista com setores, editar setores) e regras por papel | 4 | sim (com 6) | feita |
 | 6 | workforce: V9, entidades, estado derivado, cadastro e consulta com escopo, aviso de jornada | 1, 2, 4 | sim (com 5) | feita |
-| 7 | workforce: lista, busca, edição com ETag e sugestão de cargos | 6 | sim (com 8) | pendente |
+| 7 | workforce: lista, busca, edição com ETag e sugestão de cargos | 6 | sim (com 8) | feita |
 | 8 | workforce: limite do plano, contador real e contagem na assinatura | 6 | sim (com 7) | pendente |
 | 9 | workforce: transferências | 7 | sim (com 12) | pendente |
 | 10 | workforce + identity: desligamento, readmissão e job de acesso | 8, 9 | não | pendente |

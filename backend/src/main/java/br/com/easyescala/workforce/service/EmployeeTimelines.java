@@ -63,6 +63,14 @@ public class EmployeeTimelines {
         return new ScopedEmployee(employee, timeline);
     }
 
+    public ScopedEmployee requireWritable(AccessScope scope, UUID employeeId) {
+        var scoped = requireReadable(scope, employeeId);
+        if (!scoped.timeline().isWritableBy(scope)) {
+            throw new NotFoundException();
+        }
+        return scoped;
+    }
+
     public record ScopedEmployee(Employee employee, EmployeeTimeline timeline) {
     }
 }

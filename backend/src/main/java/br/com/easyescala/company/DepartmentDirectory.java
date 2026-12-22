@@ -1,11 +1,13 @@
 package br.com.easyescala.company;
 
+import br.com.easyescala.company.data.Department;
 import br.com.easyescala.company.data.DepartmentRepository;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +37,13 @@ public class DepartmentDirectory {
             return List.of();
         }
         return departments.findActiveViewsIn(companyId, departmentIds);
+    }
+
+    public Set<UUID> departmentIdsOf(UUID companyId, UUID establishmentId) {
+        return departments.findByEstablishmentIdInOrderByName(Set.of(establishmentId)).stream()
+                .filter(department -> department.getCompanyId().equals(companyId))
+                .map(Department::getId)
+                .collect(Collectors.toSet());
     }
 
     public List<DepartmentView> findAnyIn(UUID companyId, Collection<UUID> departmentIds) {

@@ -13,6 +13,8 @@ import br.com.easyescala.workforce.data.Employment;
 import br.com.easyescala.workforce.data.EmploymentRepository;
 import br.com.easyescala.workforce.service.EmployeeTimelines.ScopedEmployee;
 import java.time.Clock;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
@@ -20,6 +22,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EmployeeService {
+
+    private static final String ADMISSION_DATE_FIELD = "admissionDate";
 
     private final EmployeeRepository employees;
     private final EmploymentRepository employments;
@@ -52,10 +56,37 @@ public class EmployeeService {
         return detail(scope, employee.getId());
     }
 
+    @Transactional
+    public EmployeeDetails update(AccessScope scope, UUID employeeId, EmployeeChange change) {
+        var scoped = collaborators.timelines().requireWritable(scope, employeeId);
+        var employee = scoped.employee();
+        collaborators.versions().requireVersion(employee, change.expectedVersion());
+        collaborators.uniqueness().ensureCpfFree(scope, change.data().cpf(), employeeId);
+        collaborators.uniqueness().ensureEmailFree(scope.requireCompanyId(), change.data().email(), employeeId);
+        var fields = new ArrayList<>(ChangedFields.between(employee.data(), change.data()));
+        if (collaborators.admissions().move(scoped, change.admissionDate())) {
+            fields.add(ADMISSION_DATE_FIELD);
+        }
+        if (!fields.isEmpty()) {
+            saveChange(employee, change, fields);
+        }
+        return detail(scope, employeeId);
+    }
+
     @Transactional(readOnly = true)
     public EmployeeDetails detail(AccessScope scope, UUID employeeId) {
         ScopedEmployee scoped = collaborators.timelines().requireReadable(scope, employeeId);
         return collaborators.assembler().assemble(scope, scoped);
+    }
+
+    private void saveChange(Employee employee, EmployeeChange change, List<String> fields) {
+        employee.update(change.data(), clock.instant());
+        if (fields.equals(List.of(ADMISSION_DATE_FIELD))) {
+            collaborators.versions().increment(employee);
+        }
+        employees.flush();
+        collaborators.auditLog().record(AuditEntry.of("employee.updated", employee.getId(),
+                Map.of("fields", List.copyOf(fields))).forCompany(employee.getCompanyId()));
     }
 
     private void requireWritableDepartment(AccessScope scope, UUID departmentId) {

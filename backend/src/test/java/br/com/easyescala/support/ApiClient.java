@@ -55,6 +55,11 @@ public class ApiClient {
         return perform(MockMvcRequestBuilders.put(path).contentType(MediaType.APPLICATION_JSON).content(json), true);
     }
 
+    public MvcResult put(String path, String json, HttpHeaders headers) throws Exception {
+        return perform(MockMvcRequestBuilders.put(path).contentType(MediaType.APPLICATION_JSON).headers(headers)
+                .content(json), true);
+    }
+
     public MvcResult login(String email, String password) throws Exception {
         return post("/api/v1/auth/login", "{\"email\":\"%s\",\"password\":\"%s\"}".formatted(email, password));
     }
