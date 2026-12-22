@@ -31,6 +31,8 @@ export type Subscription = {
   maxActiveEmployees: number;
   trialEndsOn?: string;
   trialDaysLeft?: number;
+  activeEmployees: number;
+  nearEmployeeLimit: boolean;
 };
 
 export type AppNotification = {

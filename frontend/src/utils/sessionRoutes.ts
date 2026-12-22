@@ -1,4 +1,4 @@
-import type { Session } from "@/types/session";
+import type { CompanyRole, Session } from "@/types/session";
 
 export const ROUTES = {
   login: "/entrar",
@@ -11,14 +11,25 @@ export const ROUTES = {
   platformNewCompany: "/plataforma/empresas/nova",
   platformCompany: "/plataforma/empresas/:companyId",
   adminMembers: "/admin/membros",
+  structure: "/estrutura",
+  employees: "/funcionarios",
+  managers: "/gestores",
+  myEmployee: "/meus-dados",
   invitation: "/convite",
   terms: "/termos",
   privacy: "/privacidade",
 } as const;
 
+const ROLE_HOME: Record<CompanyRole, string> = {
+  COMPANY_ADMIN: ROUTES.employees,
+  MANAGER: ROUTES.employees,
+  EMPLOYEE: ROUTES.myEmployee,
+};
+
 export function homePathFor(session: Session): string {
   if (session.user.platformAdmin) return ROUTES.platform;
-  if (session.activeCompanyId) return ROUTES.home;
+  const membership = activeMembership(session);
+  if (membership) return ROLE_HOME[membership.role];
   return ROUTES.selectCompany;
 }
 

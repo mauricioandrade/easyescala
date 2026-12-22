@@ -39,17 +39,24 @@ O frontend sabe trabalhar com os três papéis da empresa (menu, rotas e tela in
 
 ## Testes
 
-- [ ] RequireRole: papel permitido vê, outro é redirecionado
-- [ ] AppNav: itens por papel
-- [ ] EmployeeLimitIndicator: 9/10 com aviso, 8/10 sem aviso, carregando e erro
-- [ ] apiClient: envia If-Match e trata 412
+- [x] RequireRole: papel permitido vê, outro é redirecionado
+- [x] AppNav: itens por papel
+- [x] EmployeeLimitIndicator: 9/10 com aviso, 8/10 sem aviso, carregando e erro
+- [x] apiClient: envia If-Match e trata 412
 
 ## Critérios de pronto
 
-- [ ] RF-21 e RF-27 no frontend
-- [ ] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-21 e RF-27 no frontend
+- [x] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Seguir os componentes que já existem (`QueryState`, `ProblemAlert`). Nada de regra trabalhista no frontend.
+
+- Tipos regenerados sem subir o backend contra o banco local (o que aplicaria V7–V9): o OpenAPI foi exportado por um teste temporário com Testcontainers (apagado depois) e passado ao `openapi-typescript`. Antes do E2E, rode `npm run generate:api` com o backend no ar para confirmar que não há diferença.
+- Tela inicial por papel: `/` virou `HomeRedirect` (admin e gestor → `/funcionarios`; funcionário → `/meus-dados`); a `HomeView` ("Olá, ...") saiu. O item "Início" saiu do menu das empresas.
+- Telas provisórias: `UpcomingView` (título + "chega nas próximas etapas") em `/estrutura`, `/gestores`, `/funcionarios` e `/meus-dados`; as tarefas 13 a 17 trocam por telas reais.
+- `apiClient`: `ifMatch` em `RequestOptions` e `requestVersioned` (devolve `{ data, etag }`). `errorMessage` devolve `STALE_DATA` para 412. A tela de assinatura do platform admin manteve a mensagem dela.
+- Papéis em `utils/roles.ts`: `ADMIN_ONLY`, `MANAGEMENT_ROLES`, `ALL_COMPANY_ROLES`.
+- "Meus dados" no menu de admin/gestor quando `GET /me/employee` responder 200 fica para a tarefa 17.

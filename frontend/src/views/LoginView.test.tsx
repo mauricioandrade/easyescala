@@ -26,12 +26,12 @@ async function submit(email = "maria@posto.com", password = "girassol-na-janela"
 }
 
 describe("LoginView", () => {
-  it("should go to the start page when a single-company admin logs in", async () => {
+  it("should go to the employees page when a single-company admin logs in", async () => {
     renderLogin();
 
     await submit();
 
-    expect(await screen.findByText("Página /")).toBeVisible();
+    expect(await screen.findByText("Página /funcionarios")).toBeVisible();
   });
 
   it("should go to the company choice when the user has several companies", async () => {

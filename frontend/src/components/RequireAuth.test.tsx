@@ -53,7 +53,7 @@ describe("route guards", () => {
   it("should keep a company admin out of the platform area", async () => {
     renderGuarded("/plataforma");
 
-    expect(await screen.findByText("Início protegido")).toBeVisible();
+    expect(await screen.findByText("Página /funcionarios")).toBeVisible();
   });
 
   it("should let the platform admin into the platform area", async () => {

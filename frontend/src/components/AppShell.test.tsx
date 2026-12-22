@@ -33,7 +33,7 @@ describe("AppShell", () => {
     renderShell();
 
     expect(await screen.findByText(/Maria Souza/)).toHaveTextContent("Posto Itobi");
-    expect(screen.getByRole("navigation", { name: "Principal" })).toHaveTextContent("Início");
+    expect(screen.getByRole("navigation", { name: "Principal" })).toHaveTextContent("Funcionários");
     expect(screen.getByText("Conteúdo")).toBeVisible();
   });
 
@@ -64,7 +64,7 @@ describe("AppShell", () => {
     renderShell(<p>Conteúdo</p>, "/quebrada");
     await screen.findByRole("alert");
 
-    await userEvent.click(screen.getByRole("link", { name: "Início" }));
+    await userEvent.click(screen.getByRole("link", { name: "EasyEscala" }));
 
     expect(await screen.findByText("Conteúdo")).toBeVisible();
   });

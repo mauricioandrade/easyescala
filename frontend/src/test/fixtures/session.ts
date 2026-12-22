@@ -1,4 +1,4 @@
-import type { Session } from "@/types/session";
+import type { CompanyRole, Session } from "@/types/session";
 
 export const COMPANY_A = "11111111-1111-4111-8111-111111111111";
 export const COMPANY_B = "22222222-2222-4222-8222-222222222222";
@@ -10,6 +10,10 @@ export function companyAdminSession(overrides: Partial<Session> = {}): Session {
     activeCompanyId: COMPANY_A,
     ...overrides,
   };
+}
+
+export function sessionWithRole(role: CompanyRole): Session {
+  return companyAdminSession({ memberships: [{ companyId: COMPANY_A, companyName: "Posto Itobi", role }] });
 }
 
 export function multiCompanySession(): Session {

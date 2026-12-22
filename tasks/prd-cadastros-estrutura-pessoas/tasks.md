@@ -15,7 +15,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 9 | workforce: transferências | 7 | sim (com 12) | feita |
 | 10 | workforce + identity: desligamento, readmissão e job de acesso | 8, 9 | não | pendente |
 | 11 | workforce + identity: convite de funcionário, aceite e Meus dados | 10 | não | pendente |
-| 12 | Frontend: base de papéis, ETag, limite e tipos da API | 5, 8 | sim (com 9) | pendente |
+| 12 | Frontend: base de papéis, ETag, limite e tipos da API | 5, 8 | sim (com 9) | feita |
 | 13 | Frontend: tela de Estrutura | 3, 12 | sim (com 14 e 15) | pendente |
 | 14 | Frontend: tela de Gestores | 5, 12 | sim (com 13 e 15) | pendente |
 | 15 | Frontend: lista, cadastro e edição de funcionário | 7, 12 | sim (com 13 e 14) | pendente |

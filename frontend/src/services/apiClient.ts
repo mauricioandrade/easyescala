@@ -5,9 +5,12 @@ type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 export type RequestOptions = {
   body?: unknown;
   headers?: Record<string, string>;
+  ifMatch?: string;
 };
 
 export type ApiResponse<T> = { data: T; headers: Headers };
+
+export type Versioned<T> = { data: T; etag: string | null };
 
 const CSRF_COOKIE = "XSRF-TOKEN";
 const CSRF_HEADER = "X-XSRF-TOKEN";
@@ -29,6 +32,7 @@ async function csrfToken(): Promise<string | undefined> {
 async function buildHeaders(method: HttpMethod, options: RequestOptions): Promise<Headers> {
   const headers = new Headers({ Accept: "application/json", ...options.headers });
   if (options.body !== undefined) headers.set("Content-Type", "application/json");
+  if (options.ifMatch !== undefined) headers.set("If-Match", options.ifMatch);
   if (SAFE_METHODS.has(method)) return headers;
   const token = await csrfToken();
   if (token) headers.set(CSRF_HEADER, token);
@@ -56,6 +60,15 @@ export async function request<T>(
   const text = await response.text();
   const data: unknown = text === "" ? undefined : JSON.parse(text);
   return { data: data as T, headers: response.headers };
+}
+
+export async function requestVersioned<T>(
+  method: HttpMethod,
+  path: string,
+  options: RequestOptions = {},
+): Promise<Versioned<T>> {
+  const response = await request<T>(method, path, options);
+  return { data: response.data, etag: response.headers.get("ETag") };
 }
 
 export async function apiGet<T>(path: string, options?: RequestOptions): Promise<T> {

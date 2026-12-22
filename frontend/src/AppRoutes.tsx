@@ -1,9 +1,11 @@
 import { Route, Routes } from "react-router";
 import { AppShell } from "@/components/AppShell";
+import { HomeRedirect } from "@/components/HomeRedirect";
 import { RequireActiveCompany } from "@/components/RequireActiveCompany";
 import { RequireAuth } from "@/components/RequireAuth";
-import { RequireCompanyAdmin } from "@/components/RequireCompanyAdmin";
 import { RequirePlatformAdmin } from "@/components/RequirePlatformAdmin";
+import { RequireRole } from "@/components/RequireRole";
+import { ADMIN_ONLY, ALL_COMPANY_ROLES, MANAGEMENT_ROLES } from "@/utils/roles";
 import { ROUTES } from "@/utils/sessionRoutes";
 import * as Views from "@/views/lazyViews";
 
@@ -20,12 +22,7 @@ export function AppRoutes() {
         <Route path={ROUTES.selectCompany} element={<Views.SelectCompanyView />} />
         <Route element={<AppShell />}>
           <Route path={ROUTES.changePassword} element={<Views.ChangePasswordView />} />
-          <Route element={<RequireActiveCompany />}>
-            <Route path={ROUTES.home} element={<Views.HomeView />} />
-            <Route element={<RequireCompanyAdmin />}>
-              <Route path={ROUTES.adminMembers} element={<Views.AdminMembersView />} />
-            </Route>
-          </Route>
+          {companyRoutes()}
           <Route element={<RequirePlatformAdmin />}>
             <Route path={ROUTES.platform} element={<Views.PlatformCompanyListView />} />
             <Route path={ROUTES.platformNewCompany} element={<Views.PlatformCompanyCreateView />} />
@@ -35,5 +32,24 @@ export function AppRoutes() {
       </Route>
       <Route path="*" element={<Views.NotFoundView />} />
     </Routes>
+  );
+}
+
+function companyRoutes() {
+  return (
+    <Route element={<RequireActiveCompany />}>
+      <Route path={ROUTES.home} element={<HomeRedirect />} />
+      <Route element={<RequireRole roles={ADMIN_ONLY} />}>
+        <Route path={ROUTES.adminMembers} element={<Views.AdminMembersView />} />
+        <Route path={ROUTES.structure} element={<Views.UpcomingView title="Estrutura" />} />
+        <Route path={ROUTES.managers} element={<Views.UpcomingView title="Gestores" />} />
+      </Route>
+      <Route element={<RequireRole roles={MANAGEMENT_ROLES} />}>
+        <Route path={ROUTES.employees} element={<Views.UpcomingView title="Funcionários" />} />
+      </Route>
+      <Route element={<RequireRole roles={ALL_COMPANY_ROLES} />}>
+        <Route path={ROUTES.myEmployee} element={<Views.UpcomingView title="Meus dados" />} />
+      </Route>
+    </Route>
   );
 }
