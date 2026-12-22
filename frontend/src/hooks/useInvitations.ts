@@ -1,17 +1,20 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UseMutationResult, UseQueryResult } from "@tanstack/react-query";
 import {
-  createInvitation, listInvitations, type NewInvitation, resendInvitation, revokeInvitation,
+  createInvitation, type InvitedRole, listInvitations, type NewInvitation, resendInvitation, revokeInvitation,
 } from "@/services/invitationService";
 import type { Invitation } from "@/types/admin";
 import type { Page } from "@/types/page";
 
 export const INVITATIONS_KEY = ["invitations"] as const;
 
-export function useInvitations(page: number): UseQueryResult<Page<Invitation>> {
+export function useInvitations(
+  page: number,
+  role: InvitedRole = "COMPANY_ADMIN",
+): UseQueryResult<Page<Invitation>> {
   return useQuery({
-    queryKey: [...INVITATIONS_KEY, page],
-    queryFn: () => listInvitations(page),
+    queryKey: [...INVITATIONS_KEY, role, page],
+    queryFn: () => listInvitations(role, page),
     placeholderData: keepPreviousData,
   });
 }

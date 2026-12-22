@@ -39,7 +39,7 @@ describe("useInvitations", () => {
     const resend = renderHook(() => useResendInvitation(), { wrapper });
     const revoke = renderHook(() => useRevokeInvitation(), { wrapper });
 
-    act(() => create.result.current.mutate({ name: "Ana", email: "ana@posto.com" }));
+    act(() => create.result.current.mutate({ name: "Ana", email: "ana@posto.com", role: "COMPANY_ADMIN" }));
     act(() => resend.result.current.mutate("i-1"));
     act(() => revoke.result.current.mutate("i-1"));
 

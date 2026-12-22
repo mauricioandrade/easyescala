@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UseMutationResult, UseQueryResult } from "@tanstack/react-query";
-import { listAdmins, updateMemberStatus } from "@/services/memberService";
+import { listMembers, type MemberRole, updateMemberStatus } from "@/services/memberService";
 import type { Member, MemberStatus } from "@/types/admin";
 import type { Page } from "@/types/page";
 import { INVITATIONS_KEY } from "./useInvitations";
@@ -9,10 +9,10 @@ export const MEMBERS_KEY = ["members"] as const;
 
 export type MemberStatusChange = { id: string; status: MemberStatus };
 
-export function useMembers(page: number): UseQueryResult<Page<Member>> {
+export function useMembers(page: number, role: MemberRole = "COMPANY_ADMIN"): UseQueryResult<Page<Member>> {
   return useQuery({
-    queryKey: [...MEMBERS_KEY, page],
-    queryFn: () => listAdmins(page),
+    queryKey: [...MEMBERS_KEY, role, page],
+    queryFn: () => listMembers(role, page),
     placeholderData: keepPreviousData,
   });
 }

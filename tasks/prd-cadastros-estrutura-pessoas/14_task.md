@@ -39,15 +39,21 @@ O admin convida gestores escolhendo setores, edita os setores, reenvia/cancela c
 
 ## Testes
 
-- [ ] ManagersView: 4 estados; convite sem setor bloqueado pelo formulário; `409 already-member` exibido; editar setores
-- [ ] Tela de administradores continua passando nos testes existentes
+- [x] ManagersView: 4 estados; convite sem setor bloqueado pelo formulário; `409 already-member` exibido; editar setores
+- [x] Tela de administradores continua passando nos testes existentes
 
 ## Critérios de pronto
 
-- [ ] RF-23 a RF-25 na tela
-- [ ] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-23 a RF-25 na tela
+- [x] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Referência: `components/admin/*`.
+
+- `listMembers(role, page)` e `listInvitations(role, page)` passaram a receber o papel; a tela de administradores pede `role=COMPANY_ADMIN` (convites também) e a de gestores `role=MANAGER`. As chaves do TanStack Query incluem o papel.
+- `createInvitation` recebe o papel e os setores no corpo; o convite de admin manda `role: COMPANY_ADMIN`.
+- Erros do convite no campo: `already-member` e `invitation-pending` no e-mail, `manager-without-departments` nos setores.
+- Desativar/reativar e reenviar/cancelar reaproveitam `useAdminStatusActions`, `useInvitationActions` e `ConfirmDialog`. `FormDialog` (de `components/structure`) é usado pelos diálogos das duas telas.
+- A aba de convites de gestor mostra todos os status (como a de admins), não só os pendentes.

@@ -23,20 +23,20 @@ export function acceptInvitation(token: string, request: AcceptInvitationRequest
 }
 
 const INVITATIONS_URL = "/api/v1/invitations";
-const ADMIN_ROLE = "COMPANY_ADMIN";
+export type InvitedRole = "COMPANY_ADMIN" | "MANAGER";
 
-export type NewInvitation = { name: string; email: string };
+export type NewInvitation = { name: string; email: string; role: InvitedRole; departmentIds?: string[] };
 
 function adminInvitationUrl(id: string): string {
   return `${INVITATIONS_URL}/${encodeURIComponent(id)}`;
 }
 
-export function listInvitations(page: number): Promise<Page<Invitation>> {
-  return apiGet<Page<Invitation>>(withQuery(INVITATIONS_URL, { page }));
+export function listInvitations(role: InvitedRole, page: number): Promise<Page<Invitation>> {
+  return apiGet<Page<Invitation>>(withQuery(INVITATIONS_URL, { role, page }));
 }
 
 export function createInvitation(invitation: NewInvitation): Promise<Invitation> {
-  return apiPost<Invitation>(INVITATIONS_URL, { ...invitation, role: ADMIN_ROLE });
+  return apiPost<Invitation>(INVITATIONS_URL, invitation);
 }
 
 export function resendInvitation(id: string): Promise<Invitation> {

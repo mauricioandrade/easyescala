@@ -37,3 +37,6 @@ export const PrivacyView = lazy(() => import("./PrivacyView").then((module) => (
 export const StructureView = lazy(() =>
   import("./StructureView").then((module) => ({ default: module.StructureView })),
 );
+export const ManagersView = lazy(() =>
+  import("./ManagersView").then((module) => ({ default: module.ManagersView })),
+);
