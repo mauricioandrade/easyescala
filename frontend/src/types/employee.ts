@@ -1,5 +1,5 @@
 export type EmployeeStatus = "ACTIVE" | "FUTURE_ADMISSION" | "DISMISSED";
-export type AppAccess = "NONE" | "INVITED" | "ACTIVE";
+export type AppAccess = "NONE" | "INVITED" | "ACTIVE" | "INACTIVE";
 export type EmployeeListStatus = "CURRENT" | "DISMISSED";
 
 export type Ref = { id: string; name: string };
@@ -57,3 +57,7 @@ export type EmployeeFilter = {
   status: EmployeeListStatus;
   page: number;
 };
+
+export type TransferInput = { departmentId: string; startDate: string };
+export type DismissalInput = { dismissalDate: string };
+export type ReadmissionInput = { admissionDate: string; departmentId: string };

@@ -39,17 +39,23 @@ O detalhe mostra dados, avisos, histórico e acesso ao app, com as ações de tr
 
 ## Testes
 
-- [ ] EmployeeDetailView: 4 estados; readOnly sem ações; ações chamam os services certos
-- [ ] Diálogos: validação de formato e erro do servidor
-- [ ] AppAccessCard: estados NONE/INVITED/ACTIVE/INACTIVE e botão indisponível sem e-mail
+- [x] EmployeeDetailView: 4 estados; readOnly sem ações; ações chamam os services certos
+- [x] Diálogos: validação de formato e erro do servidor
+- [x] AppAccessCard: estados NONE/INVITED/ACTIVE/INACTIVE e botão indisponível sem e-mail
 
 ## Critérios de pronto
 
-- [ ] RF-12 a RF-18, RF-28 e RF-29 na tela
-- [ ] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
-- [ ] Revisão com `web-design-guidelines` sem problema grave
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-12 a RF-18, RF-28 e RF-29 na tela
+- [x] Comando de verificação passa: `cd frontend && npm test && npm run lint && npm run typecheck`
+- [x] Revisão com `web-design-guidelines` sem problema grave
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Arquivo grande: dividir em componentes pequenos (regras da skill `react-frontend`).
+
+- Comandos com `If-Match` em `services/employeeCommandService.ts`; formulários dos diálogos via o hook genérico `useEmployeeCommandForm` (erros do servidor, inclusive 412, aparecem no alerta do diálogo). Cancelar transferência/desligamento e cancelar convite pedem confirmação.
+- `AppAccess` ganhou `INACTIVE`; rótulos em `utils/appAccessLabels.ts`. `departmentSelectOptions` virou util compartilhado com o cadastro.
+- `MyEmployeeField` virou `components/DetailField.tsx` (usado também no detalhe).
+- Revisão `web-design-guidelines`: corrigidos confirmação no cancelar convite e quebra de texto longo nos campos; sem outros problemas graves. Títulos e botões seguem o padrão do projeto (português, sem Title Case).
+- Corrigido teste instável de `EmployeeListView` (esperava a última requisição sem `waitFor`).

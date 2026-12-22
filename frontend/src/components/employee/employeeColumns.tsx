@@ -1,10 +1,9 @@
 import { Link } from "react-router";
-import type { AppAccess, EmployeeSummary } from "@/types/employee";
+import type { EmployeeSummary } from "@/types/employee";
+import { APP_ACCESS_LABELS } from "@/utils/appAccessLabels";
 import { employeePath } from "@/utils/sessionRoutes";
 import type { Column } from "../DataTable";
 import { EmployeeStatusBadge } from "./EmployeeStatusBadge";
-
-const APP_ACCESS_LABELS: Record<AppAccess, string> = { NONE: "Sem convite", INVITED: "Convidado", ACTIVE: "Ativo" };
 
 function postingOf(employee: EmployeeSummary): string {
   if (!employee.department) return "—";

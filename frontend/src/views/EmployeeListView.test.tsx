@@ -1,7 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { page } from "@/test/fixtures/admin";
 import { employeeSummary } from "@/test/fixtures/employee";
 import { captureRequests } from "@/test/mocks/capture";
@@ -64,7 +64,7 @@ describe("EmployeeListView", () => {
     await userEvent.click(screen.getByRole("button", { name: "Filtrar" }));
 
     expect(await screen.findByText("Nenhum funcionário encontrado com esses filtros.")).toBeVisible();
-    expect(calls.at(-1)?.url.searchParams.toString())
-      .toBe("q=jo%C3%A3o&establishmentId=e-1&departmentId=d-1&status=DISMISSED&page=0");
+    await vi.waitFor(() => expect(calls.at(-1)?.url.searchParams.toString())
+      .toBe("q=jo%C3%A3o&establishmentId=e-1&departmentId=d-1&status=DISMISSED&page=0"));
   });
 });

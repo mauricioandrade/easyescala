@@ -49,3 +49,6 @@ export const EmployeeEditView = lazy(() =>
 export const MyEmployeeView = lazy(() =>
   import("./MyEmployeeView").then((module) => ({ default: module.MyEmployeeView })),
 );
+export const EmployeeDetailView = lazy(() =>
+  import("./EmployeeDetailView").then((module) => ({ default: module.EmployeeDetailView })),
+);

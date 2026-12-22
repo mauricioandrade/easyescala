@@ -28,7 +28,7 @@ export function useJobTitles(): UseQueryResult<string[]> {
   return useQuery({ queryKey: [...EMPLOYEES_KEY, "job-titles"], queryFn: listJobTitles });
 }
 
-function useEmployeeMutation<TVariables>(
+export function useEmployeeMutation<TVariables>(
   mutationFn: (variables: TVariables) => Promise<Versioned<EmployeeDetail>>,
 ): UseMutationResult<Versioned<EmployeeDetail>, Error, TVariables> {
   const queryClient = useQueryClient();

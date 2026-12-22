@@ -19,7 +19,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 13 | Frontend: tela de Estrutura | 3, 12 | sim (com 14 e 15) | feita |
 | 14 | Frontend: tela de Gestores | 5, 12 | sim (com 13 e 15) | feita |
 | 15 | Frontend: lista, cadastro e edição de funcionário | 7, 12 | sim (com 13 e 14) | feita |
-| 16 | Frontend: detalhe do funcionário | 11, 15 | não | pendente |
+| 16 | Frontend: detalhe do funcionário | 11, 15 | não | feita |
 | 17 | Frontend: Meus dados | 11, 12 | sim (com 16) | feita |
 | 18 | E2E do fluxo principal | 13, 14, 15, 16, 17 | não | pendente |
 
