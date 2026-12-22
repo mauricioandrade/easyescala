@@ -32,7 +32,8 @@ describe("navItemsFor", () => {
   });
 
   it("should add my data for a manager linked to an employee record", () => {
-    expect(labels(navItemsFor(sessionWithRole("MANAGER"), true))).toEqual(["Funcionários", "Meus dados", "Trocar senha"]);
+    expect(labels(navItemsFor(sessionWithRole("MANAGER"), true)))
+      .toEqual(["Funcionários", "Meus dados", "Trocar senha"]);
   });
 
   it("should not repeat my data for an employee", () => {

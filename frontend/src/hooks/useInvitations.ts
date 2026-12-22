@@ -5,6 +5,7 @@ import {
 } from "@/services/invitationService";
 import type { Invitation } from "@/types/admin";
 import type { Page } from "@/types/page";
+import { SHARED_DATA_STALE_TIME_MS } from "@/utils/queryClient";
 
 export const INVITATIONS_KEY = ["invitations"] as const;
 
@@ -14,6 +15,7 @@ export function useInvitations(
 ): UseQueryResult<Page<Invitation>> {
   return useQuery({
     queryKey: [...INVITATIONS_KEY, role, page],
+    staleTime: SHARED_DATA_STALE_TIME_MS,
     queryFn: () => listInvitations(role, page),
     placeholderData: keepPreviousData,
   });

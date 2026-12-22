@@ -4,6 +4,7 @@ import { listMembers, type MemberRole, updateMemberStatus } from "@/services/mem
 import type { Member, MemberStatus } from "@/types/admin";
 import type { Page } from "@/types/page";
 import { INVITATIONS_KEY } from "./useInvitations";
+import { SHARED_DATA_STALE_TIME_MS } from "@/utils/queryClient";
 
 export const MEMBERS_KEY = ["members"] as const;
 
@@ -13,6 +14,7 @@ export function useMembers(page: number, role: MemberRole = "COMPANY_ADMIN"): Us
   return useQuery({
     queryKey: [...MEMBERS_KEY, role, page],
     queryFn: () => listMembers(role, page),
+    staleTime: SHARED_DATA_STALE_TIME_MS,
     placeholderData: keepPreviousData,
   });
 }

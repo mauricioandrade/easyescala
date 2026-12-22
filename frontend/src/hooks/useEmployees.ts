@@ -6,6 +6,7 @@ import {
 } from "@/services/employeeService";
 import type { EmployeeDetail, EmployeeFilter, EmployeeInput, EmployeeSummary, NewEmployee } from "@/types/employee";
 import type { Page } from "@/types/page";
+import { SHARED_DATA_STALE_TIME_MS } from "@/utils/queryClient";
 import { SUBSCRIPTION_KEY } from "./useSubscription";
 
 export const EMPLOYEES_KEY = ["employees"] as const;
@@ -16,12 +17,17 @@ export function useEmployees(filter: EmployeeFilter): UseQueryResult<Page<Employ
   return useQuery({
     queryKey: [...EMPLOYEES_KEY, "list", filter],
     queryFn: () => listEmployees(filter),
+    staleTime: SHARED_DATA_STALE_TIME_MS,
     placeholderData: keepPreviousData,
   });
 }
 
 export function useEmployee(id: string): UseQueryResult<Versioned<EmployeeDetail>> {
-  return useQuery({ queryKey: [...EMPLOYEES_KEY, "detail", id], queryFn: () => getEmployee(id) });
+  return useQuery({
+    queryKey: [...EMPLOYEES_KEY, "detail", id],
+    queryFn: () => getEmployee(id),
+    staleTime: SHARED_DATA_STALE_TIME_MS,
+  });
 }
 
 export function useJobTitles(): UseQueryResult<string[]> {
