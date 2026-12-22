@@ -49,6 +49,13 @@ public interface InvitationRepository extends JpaRepository<Invitation, UUID> {
             """)
     Page<Invitation> search(UUID companyId, InvitationStatus status, Role role, Instant now, Pageable pageable);
 
+    @Query(value = """
+            SELECT * FROM invitations
+            WHERE company_id = :companyId AND employee_id = :employeeId AND status = 'PENDING'
+            """, nativeQuery = true)
+    List<Invitation> findPendingForEmployee(@Param("companyId") UUID companyId,
+            @Param("employeeId") UUID employeeId);
+
     @Modifying
     @Query(value = """
             UPDATE invitations SET department_ids = array_remove(department_ids, :departmentId)

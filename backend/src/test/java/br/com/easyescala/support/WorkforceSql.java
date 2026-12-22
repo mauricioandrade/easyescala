@@ -74,6 +74,18 @@ public final class WorkforceSql {
                 .param(companyId).query(UUID.class).single());
     }
 
+    public void linkUser(UUID employeeId, UUID userId) {
+        TenantContext.runAsSystem(() -> {
+            jdbcClient.sql("UPDATE employees SET user_id = ? WHERE id = ?").params(userId, employeeId).update();
+        });
+    }
+
+    public String membershipStatus(UUID companyId, UUID userId) {
+        return TenantContext.runAsSystem(() -> jdbcClient
+                .sql("SELECT status FROM memberships WHERE company_id = ? AND user_id = ?")
+                .params(companyId, userId).query(String.class).single());
+    }
+
     public record Posting(UUID departmentId, LocalDate startDate) {
     }
 }

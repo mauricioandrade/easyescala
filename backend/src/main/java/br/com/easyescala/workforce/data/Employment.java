@@ -43,6 +43,18 @@ public class Employment {
         this.admittedAt = admittedBy.at();
     }
 
+    public void dismiss(LocalDate date, Actor actor) {
+        this.dismissalDate = date;
+        this.dismissedBy = actor.userId();
+        this.dismissedAt = actor.at();
+    }
+
+    public void cancelDismissal() {
+        this.dismissalDate = null;
+        this.dismissedBy = null;
+        this.dismissedAt = null;
+    }
+
     public void changeAdmissionDate(LocalDate date) {
         this.admissionDate = date;
     }
