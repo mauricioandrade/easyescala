@@ -9,12 +9,15 @@ import br.com.easyescala.shared.error.BusinessException;
 import br.com.easyescala.shared.error.NotFoundException;
 import br.com.easyescala.shared.tenant.Role;
 import java.time.Instant;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 @Component
 public class InvitationGuard {
+
+    private static final Set<Role> INVITABLE_HERE = Set.of(Role.COMPANY_ADMIN, Role.MANAGER);
 
     private final InvitationRepository invitations;
     private final UserRepository users;
@@ -27,9 +30,9 @@ public class InvitationGuard {
     }
 
     public void ensureCanInvite(UUID companyId, Role role, String email, Instant now) {
-        if (role != Role.COMPANY_ADMIN) {
+        if (!INVITABLE_HERE.contains(role)) {
             throw new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "role-not-allowed",
-                    "Por enquanto só é possível convidar administradores da empresa.");
+                    "Funcionários são convidados pela tela do funcionário.");
         }
         rejectExistingMember(companyId, email);
         invitations.findByCompanyIdAndEmailAndStatus(companyId, email, InvitationStatus.PENDING)

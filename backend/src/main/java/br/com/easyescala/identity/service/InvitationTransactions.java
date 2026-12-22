@@ -27,6 +27,7 @@ class InvitationTransactions {
     private final InvitationLookup lookup;
     private final UserRepository users;
     private final MembershipRepository memberships;
+    private final ManagerScopeWriter scopeWriter;
     private final TermsAcceptanceRepository termsAcceptances;
     private final PasswordPolicy passwordPolicy;
     private final PasswordEncoder passwordEncoder;
@@ -34,11 +35,12 @@ class InvitationTransactions {
     private final Clock clock;
 
     InvitationTransactions(InvitationLookup lookup, UserRepository users, MembershipRepository memberships,
-            TermsAcceptanceRepository termsAcceptances, PasswordPolicy passwordPolicy, PasswordEncoder passwordEncoder,
-            AuditLog auditLog, Clock clock) {
+            ManagerScopeWriter scopeWriter, TermsAcceptanceRepository termsAcceptances,
+            PasswordPolicy passwordPolicy, PasswordEncoder passwordEncoder, AuditLog auditLog, Clock clock) {
         this.lookup = lookup;
         this.users = users;
         this.memberships = memberships;
+        this.scopeWriter = scopeWriter;
         this.termsAcceptances = termsAcceptances;
         this.passwordPolicy = passwordPolicy;
         this.passwordEncoder = passwordEncoder;
@@ -56,7 +58,9 @@ class InvitationTransactions {
             throw new BusinessException(HttpStatus.CONFLICT, "already-member", "Esta pessoa já tem acesso à empresa.");
         }
         var now = clock.instant();
-        memberships.save(new Membership(invitation.getCompanyId(), user.getId(), invitation.getRole(), now));
+        var membership = memberships.save(new Membership(invitation.getCompanyId(), user.getId(), invitation.getRole(),
+                now));
+        scopeWriter.grant(membership, invitation.getDepartmentIds(), invitation.getInvitedBy());
         termsAcceptances.save(new TermsAcceptance(user.getId(), acceptance.termsVersion(), acceptance.privacyVersion(),
                 now));
         invitation.accept(user.getId(), now);

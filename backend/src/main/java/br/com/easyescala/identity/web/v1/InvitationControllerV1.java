@@ -1,9 +1,11 @@
 package br.com.easyescala.identity.web.v1;
 
+import br.com.easyescala.identity.InvitationFilter;
 import br.com.easyescala.identity.InvitationService;
 import br.com.easyescala.identity.NewInvitation;
 import br.com.easyescala.identity.data.InvitationStatus;
 import br.com.easyescala.shared.tenant.AccessScope;
+import br.com.easyescala.shared.tenant.Role;
 import br.com.easyescala.shared.tenant.TenantContext;
 import br.com.easyescala.shared.web.PageResponse;
 import jakarta.validation.Valid;
@@ -34,8 +36,9 @@ class InvitationControllerV1 {
 
     @GetMapping
     PageResponse<InvitationV1> list(@RequestParam(required = false) InvitationStatus status,
+            @RequestParam(required = false) Role role,
             @PageableDefault(sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
-        var page = invitationService.list(scope().requireCompanyId(), status, pageable);
+        var page = invitationService.list(scope().requireCompanyId(), new InvitationFilter(status, role), pageable);
         return PageResponse.from(page, InvitationV1::from);
     }
 
@@ -43,7 +46,8 @@ class InvitationControllerV1 {
     @ResponseStatus(HttpStatus.CREATED)
     InvitationV1 create(@Valid @RequestBody CreateInvitationRequestV1 body) {
         var scope = scope();
-        var request = new NewInvitation(scope.requireCompanyId(), body.name(), body.email(), body.role());
+        var request = new NewInvitation(scope.requireCompanyId(), body.name(), body.email(), body.role(),
+                body.departmentIds());
         return InvitationV1.from(invitationService.invite(request, scope.userId()));
     }
 

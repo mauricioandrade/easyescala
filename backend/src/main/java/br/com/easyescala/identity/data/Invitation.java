@@ -8,7 +8,11 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "invitations")
@@ -36,6 +40,9 @@ public class Invitation {
     private Instant createdAt;
     @Column(name = "updated_at")
     private Instant updatedAt;
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "department_ids")
+    private List<UUID> departmentIds = List.of();
 
     protected Invitation() {
     }
@@ -84,6 +91,18 @@ public class Invitation {
         this.status = InvitationStatus.ACCEPTED;
         this.acceptedUserId = userId;
         invalidateToken(now);
+    }
+
+    public void targetDepartments(Set<UUID> departments) {
+        this.departmentIds = List.copyOf(departments);
+    }
+
+    public UUID getInvitedBy() {
+        return invitedBy;
+    }
+
+    public Set<UUID> getDepartmentIds() {
+        return Set.copyOf(departmentIds);
     }
 
     public Instant getCreatedAt() {

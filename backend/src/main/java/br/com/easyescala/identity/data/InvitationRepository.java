@@ -1,5 +1,6 @@
 package br.com.easyescala.identity.data;
 
+import br.com.easyescala.shared.tenant.Role;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
@@ -8,7 +9,9 @@ import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface InvitationRepository extends JpaRepository<Invitation, UUID> {
 
@@ -25,27 +28,31 @@ public interface InvitationRepository extends JpaRepository<Invitation, UUID> {
 
     Optional<Invitation> findByCompanyIdAndEmailAndStatus(UUID companyId, String email, InvitationStatus status);
 
-    Page<Invitation> findByCompanyId(UUID companyId, Pageable pageable);
-
-    java.util.List<Invitation> findByCompanyIdAndInvitedByAndStatus(UUID companyId, UUID invitedBy,
+    List<Invitation> findByCompanyIdAndInvitedByAndStatus(UUID companyId, UUID invitedBy,
             InvitationStatus status);
 
-    Page<Invitation> findByCompanyIdAndStatus(UUID companyId, InvitationStatus status, Pageable pageable);
-
     @Query("""
             select i from Invitation i
             where i.companyId = :companyId
-              and i.status = br.com.easyescala.identity.data.InvitationStatus.PENDING
-              and (i.tokenExpiresAt is null or i.tokenExpiresAt > :now)
+              and (:role is null or i.role = :role)
+              and (:status is null
+                   or (:status = br.com.easyescala.identity.data.InvitationStatus.PENDING
+                       and i.status = br.com.easyescala.identity.data.InvitationStatus.PENDING
+                       and (i.tokenExpiresAt is null or i.tokenExpiresAt > :now))
+                   or (:status = br.com.easyescala.identity.data.InvitationStatus.EXPIRED
+                       and (i.status = br.com.easyescala.identity.data.InvitationStatus.EXPIRED
+                            or (i.status = br.com.easyescala.identity.data.InvitationStatus.PENDING
+                                and i.tokenExpiresAt <= :now)))
+                   or (:status <> br.com.easyescala.identity.data.InvitationStatus.PENDING
+                       and :status <> br.com.easyescala.identity.data.InvitationStatus.EXPIRED
+                       and i.status = :status))
             """)
-    Page<Invitation> findPending(UUID companyId, Instant now, Pageable pageable);
+    Page<Invitation> search(UUID companyId, InvitationStatus status, Role role, Instant now, Pageable pageable);
 
-    @Query("""
-            select i from Invitation i
-            where i.companyId = :companyId
-              and (i.status = br.com.easyescala.identity.data.InvitationStatus.EXPIRED
-                   or (i.status = br.com.easyescala.identity.data.InvitationStatus.PENDING
-                       and i.tokenExpiresAt <= :now))
-            """)
-    Page<Invitation> findExpired(UUID companyId, Instant now, Pageable pageable);
+    @Modifying
+    @Query(value = """
+            UPDATE invitations SET department_ids = array_remove(department_ids, :departmentId)
+            WHERE status = 'PENDING' AND :departmentId = ANY (department_ids)
+            """, nativeQuery = true)
+    int removeDepartmentFromPending(@Param("departmentId") UUID departmentId);
 }

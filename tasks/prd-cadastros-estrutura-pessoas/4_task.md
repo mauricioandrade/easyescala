@@ -40,17 +40,27 @@ O admin convida gestores com setores; ao aceitar, o gestor tem os setores no `Ac
 
 ## Testes
 
-- [ ] ManagerInvitationIT: convite com setores → aceite (conta nova e existente) → `GET /departments` do gestor mostra só os setores dele; sem setor → 400; setor de outra empresa → 404; e-mail já admin → 409 already-member; `EMPLOYEE` → 422
-- [ ] ManagerScopeArchiveIT: gestor com A e B, arquivar B → próxima requisição só vê A; convite pendente perde B
-- [ ] MembershipTest/AccessScopeTest atualizados; InvitationIsolationIT continua passando
+- [x] ManagerInvitationIT: convite com setores → aceite (conta nova e existente) → `GET /departments` do gestor mostra só os setores dele; sem setor → 400; setor de outra empresa → 404; e-mail já admin → 409 already-member; `EMPLOYEE` → 422
+- [x] ManagerScopeArchiveIT: gestor com A e B, arquivar B → próxima requisição só vê A; convite pendente perde B
+- [x] MembershipTest/AccessScopeTest atualizados; InvitationIsolationIT continua passando
 
 ## Critérios de pronto
 
-- [ ] Migration criada como arquivo novo e **não** aplicada no banco local (pedir ao usuário que rode); Testcontainers pode
-- [ ] RF-05, RF-23, RF-25 atendidos; escopo do gestor pronto para o workforce
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] Migration criada como arquivo novo e **não** aplicada no banco local (pedir ao usuário que rode); Testcontainers pode
+- [x] RF-05, RF-23, RF-25 atendidos; escopo do gestor pronto para o workforce
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 `identity → company` já é permitido. O token continua nascendo no ouvinte (techspec da Fundação). Não criar FK de `invitations.employee_id` para `employees` (a tabela ainda nem existe, e o identity não conhece o workforce).
+
+**Feito (2026-12-22), notas para as próximas tarefas:**
+- **Desvio da techspec:** os setores do convite de gestor ficam numa coluna `invitations.department_ids uuid[]`, e não na tabela `invitation_departments`. Motivo: a tabela precisaria de `company_id` para a RLS, e a coluna já fica protegida pela RLS de `invitations`. Ao arquivar um setor, `array_remove` tira o setor dos convites pendentes. A techspec §4 foi atualizada.
+- `InvitationV1`/`InvitationView` devolvem `departmentIds` (só ids; o frontend tem os nomes por `GET /departments`).
+- `GET /api/v1/invitations?role=` filtra por papel; `InvitationService.list` recebe `InvitationFilter(status, role)` e usa a consulta única `InvitationRepository.search`.
+- `POST /api/v1/invitations` com `MANAGER` sem setores → `400 manager-without-departments`; setor inativo ou de outra empresa → 404; `EMPLOYEE` → `422 role-not-allowed`.
+- Aceite cria os `manager_scopes` por `ManagerScopeWriter.grant(membership, departmentIds, grantedBy)`; a tarefa 5 pode reaproveitar para trocar setores.
+- `RequestIdentityResolver` monta `AccessScope` com os setores do gestor a cada requisição.
+- `invitations.employee_id` foi criada na V8, mas ainda não está mapeada na entidade (fica para a tarefa 11).
+- Suporte de teste: `support/ManagerInvitations` (convidar gestor e aceitar como conta nova).

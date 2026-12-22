@@ -7,7 +7,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 1 | shared: CPF e AccessScope com setores | — | sim (com 2) | feita |
 | 2 | company: V7, LaborPolicyProvider, DepartmentDirectory e porta DepartmentUsage | — | sim (com 1) | feita |
 | 3 | company: CRUD e arquivamento de unidades e setores | 2 | sim (com 4) | feita |
-| 4 | identity: V8, convite de gestor, escopo na requisição e limpeza ao arquivar setor | 1, 2 | sim (com 3) | pendente |
+| 4 | identity: V8, convite de gestor, escopo na requisição e limpeza ao arquivar setor | 1, 2 | sim (com 3) | feita |
 | 5 | identity: gestores (lista com setores, editar setores) e regras por papel | 4 | sim (com 6) | pendente |
 | 6 | workforce: V9, entidades, estado derivado, cadastro e consulta com escopo, aviso de jornada | 1, 2, 4 | sim (com 5) | pendente |
 | 7 | workforce: lista, busca, edição com ETag e sugestão de cargos | 6 | sim (com 8) | pendente |
