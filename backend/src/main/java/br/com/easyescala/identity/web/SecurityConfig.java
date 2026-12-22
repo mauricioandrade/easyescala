@@ -20,6 +20,7 @@ import org.springframework.security.web.csrf.CsrfFilter;
 class SecurityConfig {
 
     private static final String COMPANY_ADMIN = Role.COMPANY_ADMIN.name();
+    private static final String MANAGER = Role.MANAGER.name();
     private static final String[] TENANT_ROLES = {Role.COMPANY_ADMIN.name(), Role.MANAGER.name(), Role.EMPLOYEE.name()};
 
     @Bean
@@ -48,6 +49,9 @@ class SecurityConfig {
                         .requestMatchers("/api/v1/auth/**").authenticated()
                         .requestMatchers("/api/v1/platform/**").hasRole(Role.PLATFORM_ADMIN.name())
                         .requestMatchers("/api/v1/members/**", "/api/v1/invitations/**", "/api/v1/subscription/**")
+                        .hasRole(COMPANY_ADMIN)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasAnyRole(COMPANY_ADMIN, MANAGER)
+                        .requestMatchers("/api/v1/establishments/**", "/api/v1/departments/**")
                         .hasRole(COMPANY_ADMIN)
                         .requestMatchers("/api/v1/notifications/**").hasAnyRole(TENANT_ROLES)
                         .anyRequest().denyAll());

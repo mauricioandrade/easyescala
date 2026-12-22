@@ -37,18 +37,25 @@ O admin cria, edita, arquiva e reativa unidades e setores pela API; arquivar um 
 
 ## Testes
 
-- [ ] EstablishmentControllerIT: criar, editar, nome repetido (maiúsculas diferentes), UF inválida, lista ativos/arquivados com setores
-- [ ] DepartmentControllerIT: criar, nome repetido na mesma unidade (outra unidade aceita), unidade arquivada
-- [ ] StructureArchiveIT: último setor/unidade ativo recusado; arquivar unidade arquiva setores; reativar; `DepartmentUsage` falso > 0 recusa com a contagem
-- [ ] Isolamento: admin da empresa A em unidade/setor de B → 404; gestor (membership MANAGER) em escrita de estrutura → 403
-- [ ] Empresa `SUSPENDED`: POST de unidade → 403 `subscription-suspended`
+- [x] EstablishmentControllerIT: criar, editar, nome repetido (maiúsculas diferentes), UF inválida, lista ativos/arquivados com setores
+- [x] DepartmentControllerIT: criar, nome repetido na mesma unidade (outra unidade aceita), unidade arquivada
+- [x] StructureArchiveIT: último setor/unidade ativo recusado; arquivar unidade arquiva setores; reativar; `DepartmentUsage` falso > 0 recusa com a contagem
+- [x] Isolamento: admin da empresa A em unidade/setor de B → 404; gestor (membership MANAGER) em escrita de estrutura → 403
+- [x] Empresa `SUSPENDED`: POST de unidade → 403 `subscription-suspended`
 
 ## Critérios de pronto
 
-- [ ] RF-01 a RF-04 atendidos (critérios de aceitação do PRD)
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-01 a RF-04 atendidos (critérios de aceitação do PRD)
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Referência de controller/DTO: `identity/web/v1/InvitationControllerV1`. Sem `ETag` aqui (techspec §7): `@Version` + 409 em conflito.
+
+**Feito (2026-12-22), notas para as próximas tarefas:**
+- Serviços públicos em `company/service`: `EstablishmentService` (list/create/update), `DepartmentService` (create/rename), `StructureArchiver` (archive/reactivate de unidade e setor). Arquivar/reativar algo que já está no estado pedido é idempotente (200).
+- `DepartmentArchived(companyId, departmentId)` é publicado por `StructureArchiveSupport.archive` (um por setor, inclusive quando a unidade é arquivada). A tarefa 4 ouve com `@EventListener` síncrono.
+- Arquivar unidade também é recusado com `last-active-department` se os setores dela forem os últimos ativos da empresa.
+- `GET /api/v1/departments` já filtra pelo `AccessScope` (`allDepartments()` ou `departmentIds`). Até a tarefa 4, o gestor recebe lista vazia.
+- Suporte de teste novo: `support/StructureApi` (criar unidade/setor e achar os padrão pela API). `BillingTestSupport` agora é público.
