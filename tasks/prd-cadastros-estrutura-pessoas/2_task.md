@@ -41,17 +41,24 @@ Unidades têm UF, município e arquivamento no banco; o limite semanal da lei é
 
 ## Testes
 
-- [ ] LaborPolicyProviderIT: 2026-12-15 → 44; 2026-12-16 → 42; 2027-12-15 → 42; 2027-12-16 → 40; data muito antiga sem regra
-- [ ] DepartmentDirectoryIT: setor arquivado não aparece em `findActive`; setor de outra empresa não aparece (RLS)
-- [ ] RlsIT/CompanyServiceIT continuam passando; unidade padrão nasce com a UF/município da empresa
+- [x] LaborPolicyProviderIT: 2026-12-15 → 44; 2026-12-16 → 42; 2027-12-15 → 42; 2027-12-16 → 40; data muito antiga sem regra
+- [x] DepartmentDirectoryIT: setor arquivado não aparece em `findActive`; setor de outra empresa não aparece (RLS)
+- [x] RlsIT/CompanyServiceIT continuam passando; unidade padrão nasce com a UF/município da empresa
 
 ## Critérios de pronto
 
-- [ ] Migration criada como arquivo novo e **não** aplicada no banco local (pedir ao usuário que rode); Testcontainers pode
-- [ ] Nenhum valor de limite legal no código Java (só na migration)
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] Migration criada como arquivo novo e **não** aplicada no banco local (pedir ao usuário que rode); Testcontainers pode
+- [x] Nenhum valor de limite legal no código Java (só na migration)
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 domain §3: limite legal é dado com vigência, nunca constante. `labor_policies` é global: não tem `company_id` nem RLS. A convenção coletiva (`LaborAgreement`) não entra agora.
+
+**Feito (2026-12-22), notas para as próximas tarefas:**
+- `Establishment(companyId, EstablishmentData(name, state, city), now)` cria unidade **não** padrão; `Establishment.createDefault(...)` e `Department.createDefault(...)` criam as padrão. `Department(establishment, name, now)` cria setor não padrão. Ambos com `@Version`, `archive(by, now)`, `reactivate()`, `isArchived()` (superclasse `ArchivableEntity`).
+- V7 liga `app.bypass_rls` só dentro da própria transação para preencher UF/município das unidades existentes (o dono das tabelas também passa pela RLS, por causa do `FORCE`).
+- `labor_policies` sem RLS e só com `SELECT` para o app (o `REVOKE` está na V7, porque os privilégios padrão da V1 dão DML em toda tabela nova).
+- `DepartmentDirectory` só enxerga setores **e unidades** ativos. Para o histórico de setor do funcionário (tarefa 9), que pode citar setor arquivado, falta um método que devolva nomes inclusive de arquivados.
+- `DepartmentUsage` tem a implementação provisória `company/service/NoEmployeesYetDepartmentUsage` (a tarefa 8 remove).

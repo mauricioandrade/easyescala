@@ -40,6 +40,17 @@ class CompanyServiceIT extends IntegrationTest {
     }
 
     @Test
+    void shouldCopyCompanyLocationToDefaultEstablishment() {
+        var company = CompanyFixture.create(companyService);
+
+        var location = TenantContext.runAsSystem(() -> jdbcClient
+                .sql("SELECT state || '/' || city FROM establishments WHERE company_id = ?").param(company.id())
+                .query(String.class).single());
+
+        assertThat(location).isEqualTo("PE/Recife");
+    }
+
+    @Test
     void shouldStoreNormalizedCnpjWhenInputIsMasked() {
         var cnpj = CnpjFixture.random();
         var masked = cnpj.substring(0, 2) + "." + cnpj.substring(2, 5).toLowerCase() + "." + cnpj.substring(5, 8) + "/"
