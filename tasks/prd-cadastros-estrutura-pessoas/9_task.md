@@ -32,15 +32,23 @@ Admin e gestor transferem funcionários de setor com data de início, cancelam a
 
 ## Testes
 
-- [ ] EmployeeTransferIT: transferência para amanhã (hoje em A, amanhã em B, com MutableClock); data no passado 422; cancelar futura; transferência hoje muda na hora; histórico
-- [ ] Isolamento: gestor de A e B transferindo para C → 404; gestor do destino com transferência futura lê com `readOnly: true` e recebe 404 ao editar/transferir; gestor de C sem relação → 404
+- [x] EmployeeTransferIT: transferência para amanhã (hoje em A, amanhã em B, com MutableClock); data no passado 422; cancelar futura; transferência hoje muda na hora; histórico
+- [x] Isolamento: gestor de A e B transferindo para C → 404; gestor do destino com transferência futura lê com `readOnly: true` e recebe 404 ao editar/transferir; gestor de C sem relação → 404
 
 ## Critérios de pronto
 
-- [ ] RF-12 a RF-14 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
+- [x] RF-12 a RF-14 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/cadastros-estrutura-pessoas` (Conventional Commits)
 
 ## Notas
 
 Classes com mais de ~100 linhas: dividir (o review da Fundação cobrou isso).
+
+- Serviço novo `EmployeeTransferService` e controller `EmployeeTransferControllerV1` (o `EmployeeControllerV1` e o `EmployeeService` ficariam grandes). Regras puras em `TransferRules`.
+- Transferência com início igual ao do setor atual (admissão futura, ou admitido hoje e transferido hoje) cancela a atribuição atual (`cancelled_at`) e cria a nova na mesma data, para o histórico de auditoria não se perder.
+- Erro extra `422 transfer-before-admission`: início entre hoje e uma admissão futura. Não estava na techspec; avisar o usuário.
+- Transferência depois de um desligamento marcado → `422 employee-dismissed`; no próprio dia do desligamento é aceita.
+- `DELETE /transfers/pending` sem transferência pendente → 404.
+- `AssignmentV1`/`EmploymentV1` já existiam dentro de `EmployeeHistoryV1` (tarefa 6); não foram criados à parte.
+- Isolamento em `EmployeeTransferScopeIT` (o `EmployeeScopeIsolationIT` já estava perto de 100 linhas).

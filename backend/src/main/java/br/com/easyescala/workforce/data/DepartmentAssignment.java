@@ -44,6 +44,11 @@ public class DepartmentAssignment {
         this.createdAt = createdBy.at();
     }
 
+    public void cancel(Actor actor) {
+        this.cancelledAt = actor.at();
+        this.cancelledBy = actor.userId();
+    }
+
     public void moveStart(LocalDate date) {
         this.startDate = date;
     }

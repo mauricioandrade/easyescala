@@ -12,7 +12,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 6 | workforce: V9, entidades, estado derivado, cadastro e consulta com escopo, aviso de jornada | 1, 2, 4 | sim (com 5) | feita |
 | 7 | workforce: lista, busca, edição com ETag e sugestão de cargos | 6 | sim (com 8) | feita |
 | 8 | workforce: limite do plano, contador real e contagem na assinatura | 6 | sim (com 7) | feita |
-| 9 | workforce: transferências | 7 | sim (com 12) | pendente |
+| 9 | workforce: transferências | 7 | sim (com 12) | feita |
 | 10 | workforce + identity: desligamento, readmissão e job de acesso | 8, 9 | não | pendente |
 | 11 | workforce + identity: convite de funcionário, aceite e Meus dados | 10 | não | pendente |
 | 12 | Frontend: base de papéis, ETag, limite e tipos da API | 5, 8 | sim (com 9) | pendente |

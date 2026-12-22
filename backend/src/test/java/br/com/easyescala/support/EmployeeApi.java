@@ -26,11 +26,25 @@ public final class EmployeeApi {
 
     public static MvcResult update(ApiClient client, UUID id, NewEmployeeJson employee, String etag)
             throws Exception {
+        return client.put(BASE_PATH + "/" + id, employee.toJson(), ifMatch(etag));
+    }
+
+    public static MvcResult transfer(ApiClient client, UUID id, UUID departmentId, LocalDate start, String etag)
+            throws Exception {
+        var json = "{\"departmentId\":\"%s\",\"startDate\":\"%s\"}".formatted(departmentId, start);
+        return client.post(BASE_PATH + "/" + id + "/transfers", json, ifMatch(etag));
+    }
+
+    public static MvcResult cancelTransfer(ApiClient client, UUID id, String etag) throws Exception {
+        return client.delete(BASE_PATH + "/" + id + "/transfers/pending", ifMatch(etag));
+    }
+
+    private static HttpHeaders ifMatch(String etag) {
         var headers = new HttpHeaders();
         if (etag != null) {
             headers.setIfMatch(etag);
         }
-        return client.put(BASE_PATH + "/" + id, employee.toJson(), headers);
+        return headers;
     }
 
     public record NewEmployeeJson(String name, String cpf, String email, String jobTitle, LocalDate admissionDate,
