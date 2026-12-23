@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public final class ContextBuilder {
@@ -21,8 +20,8 @@ public final class ContextBuilder {
     private final Map<DayRef, DayKind> priorKinds = new HashMap<>();
     private final List<KnownWarning> known = new ArrayList<>();
     private final Set<LocalDate> holidays = new HashSet<>();
-    private Function<LocalDate, EffectiveRules> rules = ScheduleFixtures::lawOn;
     private YearMonth month = ScheduleFixtures.FEBRUARY_2027;
+    private List<CoverageRequirement> coverage = List.of();
     private ScheduleSettings settings = ScheduleSettings.DEFAULT;
 
     private ContextBuilder(List<DayAssignment> days) {
@@ -43,7 +42,8 @@ public final class ContextBuilder {
     }
 
     public ContextBuilder weekStart(DayOfWeek value) {
-        return settings(new ScheduleSettings(value, false, 1));
+        settings = new ScheduleSettings(value, false, 1);
+        return this;
     }
 
     public ContextBuilder allowedOnly(UUID employeeId, Set<LocalDate> dates) {
@@ -71,23 +71,23 @@ public final class ContextBuilder {
         return this;
     }
 
-    public ContextBuilder rules(Function<LocalDate, EffectiveRules> byDate) {
-        rules = byDate;
+    public ContextBuilder commerce() {
+        settings = new ScheduleSettings(DayOfWeek.MONDAY, true, 1);
         return this;
     }
 
-    public ContextBuilder settings(ScheduleSettings value) {
-        settings = value;
+    public ContextBuilder coverage(CoverageRequirement... requirements) {
+        coverage = List.of(requirements);
         return this;
     }
 
     public ScheduleContext build() {
         var dates = month.atDay(1).minusDays(ScheduleContext.PREVIOUS_DAYS)
                 .datesUntil(month.atEndOfMonth().plusDays(1));
-        var calendar = new LegalCalendar(holidays, dates.collect(Collectors.toMap(date -> date, rules)));
+        var calendar = new LegalCalendar(holidays, dates.collect(Collectors.toMap(date -> date, ScheduleFixtures::lawOn)));
         days.forEach(day -> allowed.computeIfAbsent(day.employeeId(), id -> allMonthDays()));
         var cycle = twelveByThirtySix.stream().collect(Collectors.toMap(id -> id, id -> allMonthDays()));
-        var setup = new ScheduleSetup(settings, Map.of(), new DepartmentCoverage(UUID.randomUUID(), List.of()));
+        var setup = new ScheduleSetup(settings, Map.of(), new DepartmentCoverage(UUID.randomUUID(), coverage));
         return new ScheduleContext(month, days, new StaffWindow(allowed, cycle), calendar, setup, known,
                 priorKinds);
     }

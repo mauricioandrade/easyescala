@@ -14,6 +14,7 @@ public final class ScheduleFixtures {
     public static final YearMonth FEBRUARY_2027 = YearMonth.of(2027, 2);
     public static final UUID ANA = UUID.fromString("00000000-0000-0000-0000-00000000000a");
     public static final UUID BRUNO = UUID.fromString("00000000-0000-0000-0000-00000000000b");
+    public static final UUID CARLA = UUID.fromString("00000000-0000-0000-0000-00000000000c");
     public static final UUID MORNING = UUID.fromString("00000000-0000-0000-0000-0000000000a1");
 
     private ScheduleFixtures() {
@@ -64,6 +65,13 @@ public final class ScheduleFixtures {
     public static DayAssignment withBreak(DayAssignment day, int minutes) {
         var breakTime = new BreakTime(null, Duration.ofMinutes(minutes));
         return new DayAssignment(day.day(), day.kind(), day.shiftId(), day.segments(), breakTime);
+    }
+
+    public static DayAssignment workWithBreakAt(UUID employeeId, String date, String breakStart) {
+        var day = work(employeeId, date, "05:00", "13:00");
+        var start = day.date().atTime(LocalTime.parse(breakStart));
+        return new DayAssignment(day.day(), day.kind(), day.shiftId(), day.segments(),
+                new BreakTime(start, Duration.ofHours(1)));
     }
 
     public static DayAssignment off(UUID employeeId, String date, DayKind kind) {

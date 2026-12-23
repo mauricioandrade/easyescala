@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.TreeMap;
 import java.util.UUID;
 
 /**
@@ -28,12 +29,24 @@ public record Violation(RuleCode code, Severity severity, UUID employeeId, List<
         return new Violation(code, Severity.LEGAL_WARNING, days.employeeId(), days.dates(), facts, null, false);
     }
 
+    /**
+     * A problem of a day as a whole, not of one employee.
+     */
+    public static Violation advisory(RuleCode code, LocalDate date, Map<String, Object> facts) {
+        return new Violation(code, Severity.ADVISORY, null, List.of(date), facts, null, false);
+    }
+
+    public Violation asAdvisory() {
+        return new Violation(code, Severity.ADVISORY, employeeId, dates, facts, legalSource, known);
+    }
+
     public Violation sourcedFrom(EffectiveRules rules) {
         return new Violation(code, severity, employeeId, dates, facts, rules.sourceOf(code), known);
     }
 
     public ViolationKey key() {
-        return ViolationKey.of(code, employeeId, dates);
+        var subject = employeeId == null ? new TreeMap<>(facts).toString() : employeeId.toString();
+        return ViolationKey.of(code, subject, dates);
     }
 
     public Violation asKnown() {

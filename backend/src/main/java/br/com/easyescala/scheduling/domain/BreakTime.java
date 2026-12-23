@@ -18,4 +18,8 @@ public record BreakTime(LocalDateTime start, Duration length) {
     public boolean isPlaced() {
         return start != null;
     }
+
+    public boolean covers(LocalDateTime time) {
+        return isPlaced() && !time.isBefore(start) && time.isBefore(start.plus(length));
+    }
 }
