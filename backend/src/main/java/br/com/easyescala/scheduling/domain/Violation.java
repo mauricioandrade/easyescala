@@ -24,6 +24,14 @@ public record Violation(RuleCode code, Severity severity, UUID employeeId, List<
         return new Violation(code, Severity.BLOCKING, day.employeeId(), List.of(day.date()), facts, null, false);
     }
 
+    public static Violation legalWarning(RuleCode code, EmployeeDays days, Map<String, Object> facts) {
+        return new Violation(code, Severity.LEGAL_WARNING, days.employeeId(), days.dates(), facts, null, false);
+    }
+
+    public Violation sourcedFrom(EffectiveRules rules) {
+        return new Violation(code, severity, employeeId, dates, facts, rules.sourceOf(code), known);
+    }
+
     public ViolationKey key() {
         return ViolationKey.of(code, employeeId, dates);
     }

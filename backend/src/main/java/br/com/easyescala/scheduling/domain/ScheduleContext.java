@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Everything the rules look at: the month of a department, the days of its employees (with the
@@ -41,6 +42,19 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
         return days.stream().filter(day -> isInMonth(day.date())).toList();
     }
 
+    /**
+     * Weeks with at least one day in the month. The first and the last may start before or end after it.
+     */
+    public List<ScheduleWeek> weeks() {
+        var first = ScheduleWeek.of(firstDay(), setup.settings().weekStart());
+        return Stream.iterate(first, week -> !week.start().isAfter(lastDay()), ScheduleWeek::next).toList();
+    }
+
+    public Map<UUID, List<DayAssignment>> workDaysByEmployee() {
+        return days.stream().filter(DayAssignment::isWork)
+                .collect(Collectors.groupingBy(DayAssignment::employeeId));
+    }
+
     public Map<UUID, List<DayAssignment>> daysByEmployee() {
         return days.stream().collect(Collectors.groupingBy(DayAssignment::employeeId));
     }
@@ -51,5 +65,12 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
 
     public EffectiveRules rulesOn(LocalDate date) {
         return calendar.rulesOn(date);
+    }
+
+    /**
+     * Rules on the last day of the week, or on the last day of the month when the week goes beyond it.
+     */
+    public EffectiveRules rulesAtEndOf(ScheduleWeek week) {
+        return rulesOn(week.end().isAfter(lastDay()) ? lastDay() : week.end());
     }
 }

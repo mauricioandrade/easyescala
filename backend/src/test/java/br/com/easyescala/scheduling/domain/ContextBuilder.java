@@ -1,5 +1,6 @@
 package br.com.easyescala.scheduling.domain;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
@@ -15,18 +16,17 @@ import java.util.stream.Collectors;
 public final class ContextBuilder {
 
     private final List<DayAssignment> days;
-    private final YearMonth month = ScheduleFixtures.FEBRUARY_2027;
     private final Map<UUID, Set<LocalDate>> allowed = new HashMap<>();
-    private final Map<UUID, Set<LocalDate>> twelveByThirtySix = new HashMap<>();
+    private final Set<UUID> twelveByThirtySix = new HashSet<>();
     private final Map<DayRef, DayKind> priorKinds = new HashMap<>();
     private final List<KnownWarning> known = new ArrayList<>();
     private final Set<LocalDate> holidays = new HashSet<>();
-    private Function<LocalDate, EffectiveRules> rules = date -> ScheduleFixtures.rules2027();
+    private Function<LocalDate, EffectiveRules> rules = ScheduleFixtures::lawOn;
+    private YearMonth month = ScheduleFixtures.FEBRUARY_2027;
     private ScheduleSettings settings = ScheduleSettings.DEFAULT;
 
     private ContextBuilder(List<DayAssignment> days) {
         this.days = List.copyOf(days);
-        days.forEach(day -> allowed.computeIfAbsent(day.employeeId(), id -> allMonthDays()));
     }
 
     public static ContextBuilder of(DayAssignment... days) {
@@ -35,6 +35,15 @@ public final class ContextBuilder {
 
     public static ContextBuilder of(List<DayAssignment> days) {
         return new ContextBuilder(days);
+    }
+
+    public ContextBuilder month(String value) {
+        month = YearMonth.parse(value);
+        return this;
+    }
+
+    public ContextBuilder weekStart(DayOfWeek value) {
+        return settings(new ScheduleSettings(value, false, 1));
     }
 
     public ContextBuilder allowedOnly(UUID employeeId, Set<LocalDate> dates) {
@@ -58,7 +67,7 @@ public final class ContextBuilder {
     }
 
     public ContextBuilder twelveByThirtySix(UUID employeeId) {
-        twelveByThirtySix.put(employeeId, allMonthDays());
+        twelveByThirtySix.add(employeeId);
         return this;
     }
 
@@ -76,8 +85,10 @@ public final class ContextBuilder {
         var dates = month.atDay(1).minusDays(ScheduleContext.PREVIOUS_DAYS)
                 .datesUntil(month.atEndOfMonth().plusDays(1));
         var calendar = new LegalCalendar(holidays, dates.collect(Collectors.toMap(date -> date, rules)));
+        days.forEach(day -> allowed.computeIfAbsent(day.employeeId(), id -> allMonthDays()));
+        var cycle = twelveByThirtySix.stream().collect(Collectors.toMap(id -> id, id -> allMonthDays()));
         var setup = new ScheduleSetup(settings, Map.of(), new DepartmentCoverage(UUID.randomUUID(), List.of()));
-        return new ScheduleContext(month, days, new StaffWindow(allowed, twelveByThirtySix), calendar, setup, known,
+        return new ScheduleContext(month, days, new StaffWindow(allowed, cycle), calendar, setup, known,
                 priorKinds);
     }
 

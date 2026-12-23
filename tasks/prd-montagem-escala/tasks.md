@@ -12,7 +12,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 6 | scheduling: cobertura mínima por setor | 4 | sim (com 5, 8, 17) | feita |
 | 7 | scheduling: V13 e atribuição de padrão ao funcionário | 3, 5 | não | feita |
 | 8 | scheduling: núcleo do motor, horas planejadas e regras que bloqueiam | 1 | sim (com 5, 6, 17) | feita |
-| 9 | scheduling: regras de descanso (interjornada, 6 dias, 2 repousos) | 8 | sim (com 10, 11, 12) | pendente |
+| 9 | scheduling: regras de descanso (interjornada, 6 dias, 2 repousos) | 8 | sim (com 10, 11, 12) | feita |
 | 10 | scheduling: regras de horas (semana, média do mês, intervalo) | 8 | sim (com 9, 11, 12) | pendente |
 | 11 | scheduling: domingo, feriado sem folga, cobertura e café | 8 | sim (com 9, 10, 12) | pendente |
 | 12 | scheduling: gerador do ciclo, café, fila e saldo de feriados | 8 | sim (com 9, 10, 11) | pendente |

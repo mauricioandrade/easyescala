@@ -27,16 +27,22 @@ As regras `INTER_SHIFT_REST`, `CONSECUTIVE_WORK_DAYS` e `WEEKLY_REST` avisam con
 
 ## Testes
 
-- [ ] Interjornada: sáb 21:00 → dom 06:00 = 9 h avisa; 11 h exatas não avisa; virada de 31/01 → 01/02
-- [ ] 6 dias: 6 não avisa, 7 avisa; sequência que começa no mês anterior
-- [ ] Repousos: semana com 1 folga avisa; semana sábado–sexta; transição 15→16/12/2026
+- [x] Interjornada: sáb 21:00 → dom 06:00 = 9 h avisa; 11 h exatas não avisa; virada de 31/01 → 01/02
+- [x] 6 dias: 6 não avisa, 7 avisa; sequência que começa no mês anterior
+- [x] Repousos: semana com 1 folga avisa; semana sábado–sexta; transição 15→16/12/2026
 
 ## Critérios de pronto
 
-- [ ] RF-21 a RF-23 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-21 a RF-23 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Usar `ScheduleFixtures` da tarefa 8.
+- Feito:
+  - `ScheduleWeek` (semana da escala), `ScheduleContext.weeks()`, `workDaysByEmployee()` e `rulesAtEndOf(week)` servem às próximas regras. `Violation.legalWarning(code, EmployeeDays, facts).sourcedFrom(rules)` monta o aviso com a fonte.
+  - Repousos: um dia sem escala conhecida conta como folga. Assim, a semana cortada pelo fim do mês só avisa quando os dias já conhecidos bastam para quebrar a regra; a semana inteira é conferida no mês seguinte.
+  - Semana que cruza a mudança de lei usa a regra do último dia dela: a de 14 a 20/12/2026 já pede 2 repousos.
+  - Fatos: durações em minutos, datas e horas em texto ISO.
+  - Testes: `ScheduleFixtures.lawOn(date)` (44/42/40 h) e `days(funcionário, data, "MMMMM--")`; `ContextBuilder.month(...)` e `weekStart(...)`.

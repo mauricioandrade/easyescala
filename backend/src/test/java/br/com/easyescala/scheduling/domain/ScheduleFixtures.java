@@ -4,8 +4,10 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.YearMonth;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.IntStream;
 
 public final class ScheduleFixtures {
 
@@ -24,6 +26,25 @@ public final class ScheduleFixtures {
         var night = new EffectiveRules.Night(LocalTime.of(22, 0), LocalTime.of(5, 0), Duration.ofSeconds(3150));
         return new EffectiveRules(weeklyLimit, rest, breaks, new EffectiveRules.SundayOff(3, 4), night, true,
                 Map.of("INTER_SHIFT_REST", "CLT art. 66", "WEEKLY_HOURS", "EC 141/2026"));
+    }
+
+    public static EffectiveRules lawOn(LocalDate date) {
+        if (date.isBefore(LocalDate.of(2026, 12, 16))) {
+            return rules(Duration.ofHours(44), 1);
+        }
+        return rules(Duration.ofHours(date.isBefore(LocalDate.of(2027, 12, 16)) ? 42 : 40), 2);
+    }
+
+    /**
+     * One work day (M, 06:00-13:00) or day off (-) per character, from the given date on.
+     */
+    public static List<DayAssignment> days(UUID employeeId, String from, String pattern) {
+        var start = LocalDate.parse(from);
+        return IntStream.range(0, pattern.length()).mapToObj(index -> {
+            var date = start.plusDays(index).toString();
+            return pattern.charAt(index) == 'M' ? work(employeeId, date, "06:00", "13:00")
+                    : off(employeeId, date, DayKind.REST);
+        }).toList();
     }
 
     public static EffectiveRules rules2027() {
