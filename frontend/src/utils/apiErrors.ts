@@ -17,6 +17,7 @@ export function isTooManyRequests(error: unknown): boolean {
 
 export function loginErrorMessage(error: unknown): string {
   if (isTooManyRequests(error)) return TOO_MANY_ATTEMPTS;
+  if (error instanceof ApiError && error.hasType("access-ended")) return error.message;
   if (error instanceof ApiError && error.status === UNAUTHORIZED) return INVALID_CREDENTIALS;
   return GENERIC_ERROR;
 }

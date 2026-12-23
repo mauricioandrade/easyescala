@@ -60,8 +60,9 @@ class EmploymentAccessJobIT extends ApiIntegrationTest {
         assertThat(sameDay).isEqualTo("ACTIVE");
         assertThat(linkedEmployees.membershipStatus(linked)).isEqualTo("INACTIVE");
         assertThat(session.get("/api/v1/auth/session").getResponse().getStatus()).isEqualTo(401);
-        assertThat(Json.<Object>read(login(linked.email()).get("/api/v1/auth/session"), "$.activeCompanyId"))
-                .isNull();
+        var relogin = newClient().login(linked.email(), IdentityFixture.PASSWORD);
+        assertThat(relogin.getResponse().getStatus()).isEqualTo(401);
+        assertThat(Json.<String>read(relogin, "$.type")).endsWith("/access-ended");
         assertThat(revokedEvents(linked.employeeId())).isOne();
     }
 

@@ -174,6 +174,7 @@ Depois da Fundação, a empresa existe e o admin consegue entrar, mas não há n
 - **RF-15 / RF-16**
   - Dado um funcionário com acesso ao app, quando é desligado com data de hoje, então a contagem de ativos cai 1 a partir de amanhã, e a partir de amanhã ele não consegue mais entrar.
   - Dado um desligamento com data futura, até essa data, então o funcionário segue ativo e consegue entrar.
+  - Dado um funcionário desligado sem outro vínculo ativo, quando tenta entrar, então o login é recusado com "Seu acesso ao EasyEscala foi encerrado. Fale com a sua empresa." (decisão de 22/12/2026).
 - **RF-17**
   - Dado um desligamento marcado para a semana que vem, quando o admin o cancela, então o funcionário segue ativo e o histórico registra o cancelamento.
 - **RF-18**

@@ -47,5 +47,7 @@ Nenhum.
 | Cache de 30 s | `SHARED_DATA_STALE_TIME_MS = 0` nas consultas de gestores e admins, convites, funcionários (lista e detalhe) e assinatura. Novo teste: `hooks/sharedData.test.tsx` falha com 30 s e passa com 0. |
 | ITs > 100 linhas | Saíram `CompanyDirectoryIT` (de `CompanyServiceIT`) e `DepartmentDirectoryIsolationIT` (de `DepartmentDirectoryIT`). `ManagerInvitationIT` ficou com 101 linhas: dividir só por 1 linha não compensa. |
 | Linhas > 120 | Quebradas nos 4 ITs citados e no `navItems.test.ts`. |
+| Login sem vínculo ativo | Decisão do usuário: o funcionário desligado perde o acesso, e o login é recusado. `AuthService.login` responde 401 `access-ended` ("Seu acesso ao EasyEscala foi encerrado. Fale com a sua empresa.") a quem não tem nenhum vínculo ativo, exceto o platform admin. Vale também para admin e gestor desativados, e o login só é checado depois da senha correta. A tela de login mostra a mensagem. Os ITs usam o fixture novo `activeMember`. |
+| `types/api.ts` | Regenerado com o backend novo: `MemberDepartmentV1` separado de `DepartmentV1`. |
 
 Verificações depois das correções: `./mvnw verify` passou; no frontend, `npm run lint`, `npm run typecheck` e `vitest` passaram (65 arquivos, 336 testes).

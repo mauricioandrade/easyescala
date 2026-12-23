@@ -16,7 +16,7 @@ class AuthLockoutIT extends ApiIntegrationTest {
     @Test
     void shouldLockAccountForFifteenMinutesAfterFiveWrongPasswords() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var client = newClient();
         for (var attempt = 0; attempt < 5; attempt++) {
             assertThat(client.login(email, "senha-errada-123").getResponse().getStatus()).isEqualTo(401);
@@ -36,7 +36,7 @@ class AuthLockoutIT extends ApiIntegrationTest {
     @Test
     void shouldAnswerLockedAccountLikeUnknownEmail() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var client = newClient();
         for (var attempt = 0; attempt < 5; attempt++) {
             client.login(email, "senha-errada-123");
@@ -51,7 +51,7 @@ class AuthLockoutIT extends ApiIntegrationTest {
     @Test
     void shouldResetFailureCountAfterSuccessfulLogin() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var client = newClient();
         for (var attempt = 0; attempt < 4; attempt++) {
             client.login(email, "senha-errada-123");

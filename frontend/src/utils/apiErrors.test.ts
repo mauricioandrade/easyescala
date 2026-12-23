@@ -18,6 +18,15 @@ describe("apiErrors", () => {
     expect(loginErrorMessage(unauthorized)).toBe(INVALID_CREDENTIALS);
   });
 
+  it("should explain that the access ended when the user has no active company left", () => {
+    const ended = new ApiError(401, {
+      type: "https://easyescala.com.br/problems/access-ended",
+      detail: "Seu acesso ao EasyEscala foi encerrado. Fale com a sua empresa.",
+    });
+
+    expect(loginErrorMessage(ended)).toBe("Seu acesso ao EasyEscala foi encerrado. Fale com a sua empresa.");
+  });
+
   it("should use the generic message when the login fails for an unknown reason", () => {
     expect(loginErrorMessage(new Error("network"))).toBe(GENERIC_ERROR);
   });

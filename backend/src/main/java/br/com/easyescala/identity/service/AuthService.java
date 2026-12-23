@@ -43,6 +43,9 @@ public class AuthService {
             }
             authenticate(user, password);
             var active = memberships.findByUserIdAndStatus(user.getId(), MembershipStatus.ACTIVE);
+            if (active.isEmpty() && !user.isPlatformAdmin()) {
+                throw new AccessEndedException();
+            }
             var activeCompany = active.size() == 1 ? active.getFirst().getCompanyId() : null;
             return new LoginResult(user.getId(), activeCompany);
         });

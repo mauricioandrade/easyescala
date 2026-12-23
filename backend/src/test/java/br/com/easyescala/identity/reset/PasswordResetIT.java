@@ -31,7 +31,7 @@ class PasswordResetIT extends ApiIntegrationTest {
     @Test
     void shouldAnswerTheSameAndEmailOnlyExistingAccounts() throws Exception {
         var existing = IdentityFixture.uniqueEmail();
-        identity.member(existing);
+        identity.activeMember(existing);
         var unknown = IdentityFixture.uniqueEmail();
         var client = newClient();
 
@@ -48,7 +48,7 @@ class PasswordResetIT extends ApiIntegrationTest {
     @Test
     void shouldResetPasswordAndEndEveryOpenSession() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var otherBrowser = newClient();
         otherBrowser.login(email, IdentityFixture.PASSWORD);
         var client = newClient();
@@ -69,7 +69,7 @@ class PasswordResetIT extends ApiIntegrationTest {
     @Test
     void shouldRejectLinkOlderThanOneHour() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var client = newClient();
         request(client, email);
         var token = awaitToken(email, 1);
@@ -82,7 +82,7 @@ class PasswordResetIT extends ApiIntegrationTest {
     @Test
     void shouldInvalidatePreviousLinkWhenANewOneIsRequested() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var client = newClient();
         request(client, email);
         var first = awaitToken(email, 1);
@@ -96,7 +96,7 @@ class PasswordResetIT extends ApiIntegrationTest {
     @Test
     void shouldRejectWeakPasswordAndKeepLinkUsable() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var client = newClient();
         request(client, email);
         var token = awaitToken(email, 1);
@@ -111,7 +111,7 @@ class PasswordResetIT extends ApiIntegrationTest {
     @Test
     void shouldNotEmailDisabledUser() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        var user = identity.member(email);
+        var user = identity.activeMember(email);
         jdbcClient.sql("UPDATE users SET status = 'DISABLED' WHERE id = ?").param(user.getId()).update();
 
         request(newClient(), email);
