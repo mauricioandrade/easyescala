@@ -31,14 +31,18 @@ Admin define a cobertura mínima de cada setor por turno e tipo de dia; o gestor
 
 ## Testes
 
-- [ ] CoverageIT: salvar e ler; turno arquivado → 422; setor de outra empresa → 404; gestor lê o seu setor, não lê outro, não escreve
+- [x] CoverageIT: salvar e ler; turno arquivado → 422; setor de outra empresa → 404; gestor lê o seu setor, não lê outro, não escreve
 
 ## Critérios de pronto
 
-- [ ] RF-09 atendido
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-09 atendido
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 `DayType` será usado pelas regras e pelo gerador; mantenha-o no domínio, sem depender de feriados reais.
+- Feito:
+  - O `ETag` da cobertura é um fingerprint do conteúdo da lista (`DepartmentCoverage.fingerprint()`), não a coluna `version`, porque o `PUT` troca a lista inteira. Gravação por JDBC.
+  - O acesso ao setor fica em `DepartmentAccess.requireEstablishment(scope, departmentId)`: confere o escopo do gestor e se o setor está ativo, e devolve a unidade. A tarefa 13 deve reaproveitar.
+  - `PatternShifts` virou `ActiveShifts`, porque é usado por padrões e cobertura.

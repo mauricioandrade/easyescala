@@ -21,15 +21,15 @@ class PatternService implements ManagePatternsUseCase {
 
     private final PatternRepositoryPort patterns;
     private final PatternUsagePort usage;
-    private final PatternShifts patternShifts;
+    private final ActiveShifts activeShifts;
     private final AuditPort audit;
     private final Clock clock;
 
-    PatternService(PatternRepositoryPort patterns, PatternUsagePort usage, PatternShifts patternShifts,
+    PatternService(PatternRepositoryPort patterns, PatternUsagePort usage, ActiveShifts activeShifts,
             AuditPort audit, Clock clock) {
         this.patterns = patterns;
         this.usage = usage;
-        this.patternShifts = patternShifts;
+        this.activeShifts = activeShifts;
         this.audit = audit;
         this.clock = clock;
     }
@@ -88,7 +88,7 @@ class PatternService implements ManagePatternsUseCase {
         if (patterns.isNameTaken(companyId, pattern.definition().name(), pattern.id())) {
             throw SchedulingErrors.patternNameTaken();
         }
-        patternShifts.requireActive(companyId, pattern.definition().shiftIds());
+        activeShifts.requireActive(companyId, pattern.definition().shiftIds());
     }
 
     private SchedulePattern saved(String auditType, UUID companyId, SchedulePattern pattern) {

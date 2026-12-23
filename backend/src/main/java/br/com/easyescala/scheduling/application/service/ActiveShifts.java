@@ -8,11 +8,11 @@ import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 @Component
-class PatternShifts {
+class ActiveShifts {
 
     private final ShiftRepositoryPort shifts;
 
-    PatternShifts(ShiftRepositoryPort shifts) {
+    ActiveShifts(ShiftRepositoryPort shifts) {
         this.shifts = shifts;
     }
 
