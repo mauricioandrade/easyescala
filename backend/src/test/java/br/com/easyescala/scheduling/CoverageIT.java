@@ -61,17 +61,7 @@ class CoverageIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldTreatDepartmentOfAnotherCompanyAsMissing() throws Exception {
-        var other = client(identity.companyAdmin().email());
-        var departmentOfOther = StructureApi.defaultDepartmentId(other);
-
-        var result = admin.get(PATH + departmentOfOther);
-
-        assertThat(result.getResponse().getStatus()).isEqualTo(404);
-    }
-
-    @Test
-    void shouldLetManagerReadOnlyOwnDepartmentAndNeverWrite() throws Exception {
+    void shouldHideDepartmentsOutsideScopeAndWritesFromManager() throws Exception {
         var email = IdentityFixture.uniqueEmail();
         identity.grant(owner.companyId(), identity.member(email).getId(), Role.MANAGER);
         var memberId = Json.<List<String>>read(admin.get("/api/v1/members?role=MANAGER"), "$.content[*].id").getFirst();
@@ -81,10 +71,12 @@ class CoverageIT extends ApiIntegrationTest {
 
         var own = manager.get(PATH + pista);
         var other = manager.get(PATH + StructureApi.defaultDepartmentId(admin));
+        var otherCompany = admin.get(PATH + StructureApi.defaultDepartmentId(client(identity.companyAdmin().email())));
         var write = replace(manager, pista, etag);
 
         assertThat(own.getResponse().getStatus()).isEqualTo(200);
         assertThat(other.getResponse().getStatus()).isEqualTo(404);
+        assertThat(otherCompany.getResponse().getStatus()).isEqualTo(404);
         assertThat(write.getResponse().getStatus()).isEqualTo(404);
     }
 
