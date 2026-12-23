@@ -1,5 +1,6 @@
 package br.com.easyescala.scheduling.adapter.out.persistence;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -17,6 +18,8 @@ interface SchedulePatternJpaRepository extends JpaRepository<SchedulePatternEnti
     List<SchedulePatternEntity> findByStatus(@Param("companyId") UUID companyId, @Param("archived") boolean archived);
 
     Optional<SchedulePatternEntity> findByIdAndCompanyId(UUID id, UUID companyId);
+
+    List<SchedulePatternEntity> findByCompanyIdAndIdIn(UUID companyId, Collection<UUID> ids);
 
     @Query("""
             select count(p) > 0 from SchedulePatternEntity p

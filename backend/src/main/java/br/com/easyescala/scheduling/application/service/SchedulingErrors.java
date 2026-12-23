@@ -31,4 +31,9 @@ final class SchedulingErrors {
         return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "pattern-length-locked",
                 "Este padrão já foi atribuído a funcionários e não pode mudar de tamanho. Crie um padrão novo.");
     }
+
+    static BusinessException patternArchived() {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "pattern-archived",
+                "Este padrão está arquivado. Reative o padrão ou escolha outro.");
+    }
 }

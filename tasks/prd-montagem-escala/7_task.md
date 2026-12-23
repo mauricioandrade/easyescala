@@ -36,16 +36,25 @@ Admin e gestor (no escopo) atribuem um padrão ao funcionário com âncora, vig�
 
 ## Testes
 
-- [ ] PatternAssignmentTest: âncora antes e depois da data; ajuste só no funcionário; ciclo de 14 dias do posto ancorado no sábado 2027-01-02
-- [ ] PatternAssignmentIT: atribuir; nova atribuição fecha a anterior na véspera; posição fora do ciclo → 422; gestor de outro setor → 404; padrão em uso com tamanho novo → 422
+- [x] PatternAssignmentTest: âncora antes e depois da data; ajuste só no funcionário; ciclo de 14 dias do posto ancorado no sábado 2027-01-02
+- [x] PatternAssignmentIT: atribuir; nova atribuição fecha a anterior na véspera; posição fora do ciclo → 422; gestor de outro setor → 404; padrão em uso com tamanho novo → 422
 
 ## Critérios de pronto
 
-- [ ] RF-06 atendido
-- [ ] `V13` criada e não aplicada no banco local
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-06 atendido
+- [x] `V13` criada e não aplicada no banco local
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 A prévia (RF-07) depende do motor e fica na tarefa 16.
+- Feito:
+  - As posições são contadas a partir de 0, no banco, no domínio e na API (`overrides[].position`).
+  - `PatternAssignment.positionOn(date)` faz o papel do `codeAt` da techspec e devolve uma `PatternPosition`. A vigência é um `Validity(from, to)`.
+  - Atribuições que ainda não tinham começado na data da nova são **substituídas** (removidas); só a que valia na véspera é encerrada. O evento de auditoria delas continua gravado.
+  - Escrita simultânea para o mesmo funcionário cai na exclusão do banco e responde 409 `conflict` (`SqlStates` passou a tratar também o estado `23P01`).
+  - A `V13` cria a extensão `btree_gist`, que é confiável: o dono do banco pode criá-la sem ser superusuário.
+  - `holiday_balance_openings` só tem a tabela; o código vem na tarefa 16.
+  - `AssignmentRepositoryPort.findByEmployees` já busca em lote, para o gerador da tarefa 13.
+  - Isolamento (gestor de outro setor e outra empresa) em `PatternAssignmentScopeIT`. Apoio de teste: `PatternApi`.

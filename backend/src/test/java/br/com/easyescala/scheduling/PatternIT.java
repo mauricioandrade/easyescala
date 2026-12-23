@@ -7,8 +7,8 @@ import br.com.easyescala.support.ApiClient;
 import br.com.easyescala.support.ApiIntegrationTest;
 import br.com.easyescala.support.IdentityFixture;
 import br.com.easyescala.support.Json;
+import br.com.easyescala.support.PatternApi;
 import br.com.easyescala.support.ShiftApi;
-import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,7 +35,7 @@ class PatternIT extends ApiIntegrationTest {
 
     @Test
     void shouldCreatePatternWithShiftsAndRestDays() throws Exception {
-        var created = admin.post(PATH, pattern("Frentistas", morning, morning, REST));
+        var created = admin.post(PATH, PatternApi.json("Frentistas", morning, morning, REST));
 
         assertThat(created.getResponse().getStatus()).isEqualTo(201);
         assertThat(Json.<List<String>>read(created, "$.positions")).containsExactly(morning, morning, null);
@@ -45,11 +45,11 @@ class PatternIT extends ApiIntegrationTest {
 
     @Test
     void shouldRefuseRepeatedNameAndArchivedShift() throws Exception {
-        admin.post(PATH, pattern("Frentistas", morning, REST));
+        admin.post(PATH, PatternApi.json("Frentistas", morning, REST));
         admin.post(ShiftApi.BASE_PATH + "/" + morning + "/archive", "");
 
-        var repeated = admin.post(PATH, pattern("frentistas", REST));
-        var archivedShift = admin.post(PATH, pattern("Outro", morning, REST));
+        var repeated = admin.post(PATH, PatternApi.json("frentistas", REST));
+        var archivedShift = admin.post(PATH, PatternApi.json("Outro", morning, REST));
 
         assertThat(repeated.getResponse().getStatus()).isEqualTo(409);
         assertThat(Json.<String>read(repeated, "$.type")).endsWith("/pattern-name-taken");
@@ -59,12 +59,12 @@ class PatternIT extends ApiIntegrationTest {
 
     @Test
     void shouldUpdatePatternWhenVersionIsCurrent() throws Exception {
-        String id = Json.read(admin.post(PATH, pattern("Frentistas", morning, REST)), "$.id");
+        String id = Json.read(admin.post(PATH, PatternApi.json("Frentistas", morning, REST)), "$.id");
         var headers = new HttpHeaders();
         headers.setIfMatch("\"0\"");
 
-        var updated = admin.put(PATH + "/" + id, pattern("Frentistas", morning, morning, REST), headers);
-        var stale = admin.put(PATH + "/" + id, pattern("Frentistas", REST), headers);
+        var updated = admin.put(PATH + "/" + id, PatternApi.json("Frentistas", morning, morning, REST), headers);
+        var stale = admin.put(PATH + "/" + id, PatternApi.json("Frentistas", REST), headers);
 
         assertThat(Json.<List<String>>read(updated, "$.positions")).hasSize(3);
         assertThat(stale.getResponse().getStatus()).isEqualTo(412);
@@ -77,16 +77,10 @@ class PatternIT extends ApiIntegrationTest {
         var manager = client(email);
 
         var list = manager.get(PATH);
-        var create = manager.post(PATH, pattern("Gestor", REST));
+        var create = manager.post(PATH, PatternApi.json("Gestor", REST));
 
         assertThat(list.getResponse().getStatus()).isEqualTo(200);
         assertThat(create.getResponse().getStatus()).isEqualTo(404);
-    }
-
-    private static String pattern(String name, String... positions) {
-        var cycle = Arrays.stream(positions).map(id -> id == null ? "null" : "\"" + id + "\"").toList();
-        return "{\"name\":\"%s\",\"twelveByThirtySix\":false,\"positions\":[%s]}"
-                .formatted(name, String.join(",", cycle));
     }
 
     private ApiClient client(String email) throws Exception {

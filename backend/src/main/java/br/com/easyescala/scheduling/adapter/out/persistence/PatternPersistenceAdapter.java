@@ -5,6 +5,7 @@ import br.com.easyescala.scheduling.domain.SchedulePattern;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import java.time.Clock;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -35,6 +36,11 @@ class PatternPersistenceAdapter implements PatternRepositoryPort {
     public Optional<SchedulePattern> findById(UUID companyId, UUID patternId) {
         return repository.findByIdAndCompanyId(patternId, companyId).map(List::of).map(this::withPositions)
                 .map(List::getFirst);
+    }
+
+    @Override
+    public List<SchedulePattern> findByIds(UUID companyId, Collection<UUID> patternIds) {
+        return withPositions(repository.findByCompanyIdAndIdIn(companyId, patternIds));
     }
 
     @Override
