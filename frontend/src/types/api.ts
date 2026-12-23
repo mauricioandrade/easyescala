@@ -651,7 +651,7 @@ export interface components {
         UpdateMemberDepartmentsRequestV1: {
             departmentIds: string[];
         };
-        DepartmentV1: {
+        MemberDepartmentV1: {
             /** Format: uuid */
             id?: string;
             name?: string;
@@ -667,12 +667,20 @@ export interface components {
             role?: "PLATFORM_ADMIN" | "COMPANY_ADMIN" | "MANAGER" | "EMPLOYEE";
             /** @enum {string} */
             status?: "ACTIVE" | "INACTIVE";
-            departments?: components["schemas"]["DepartmentV1"][];
+            departments?: components["schemas"]["MemberDepartmentV1"][];
         };
         EstablishmentRequestV1: {
             name: string;
             state: string;
             city: string;
+        };
+        DepartmentV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            /** Format: uuid */
+            establishmentId?: string;
+            archived?: boolean;
         };
         EstablishmentV1: {
             /** Format: uuid */
