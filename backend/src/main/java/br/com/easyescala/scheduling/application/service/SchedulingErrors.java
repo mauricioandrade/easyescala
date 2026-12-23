@@ -17,4 +17,18 @@ final class SchedulingErrors {
         return new BusinessException(HttpStatus.PRECONDITION_FAILED, "stale-version",
                 "Os dados mudaram desde que você abriu esta tela. Recarregue e tente de novo.");
     }
+
+    static BusinessException patternNameTaken() {
+        return new BusinessException(HttpStatus.CONFLICT, "pattern-name-taken", "Já existe um padrão com este nome.");
+    }
+
+    static BusinessException shiftArchived() {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "shift-archived",
+                "O padrão usa um turno arquivado. Reative o turno ou escolha outro.");
+    }
+
+    static BusinessException patternLengthLocked() {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "pattern-length-locked",
+                "Este padrão já foi atribuído a funcionários e não pode mudar de tamanho. Crie um padrão novo.");
+    }
 }

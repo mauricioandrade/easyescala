@@ -32,8 +32,8 @@ class ShiftControllerV1 {
     }
 
     @GetMapping
-    List<ShiftV1> list(@RequestParam(defaultValue = "ACTIVE") ShiftStatusFilter status) {
-        return shifts.list(companyId(), status == ShiftStatusFilter.ARCHIVED).stream().map(ShiftV1::from).toList();
+    List<ShiftV1> list(@RequestParam(defaultValue = "ACTIVE") StatusFilter status) {
+        return shifts.list(companyId(), status == StatusFilter.ARCHIVED).stream().map(ShiftV1::from).toList();
     }
 
     @PostMapping

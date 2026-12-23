@@ -1,5 +1,6 @@
 package br.com.easyescala.scheduling.adapter.out.persistence;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -15,6 +16,8 @@ interface ShiftJpaRepository extends JpaRepository<ShiftEntity, UUID> {
             order by s.code
             """)
     List<ShiftEntity> findByStatus(@Param("companyId") UUID companyId, @Param("archived") boolean archived);
+
+    List<ShiftEntity> findByCompanyIdAndIdIn(UUID companyId, Collection<UUID> ids);
 
     Optional<ShiftEntity> findByIdAndCompanyId(UUID id, UUID companyId);
 

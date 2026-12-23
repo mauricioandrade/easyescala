@@ -3,6 +3,7 @@ package br.com.easyescala.scheduling.adapter.out.persistence;
 import br.com.easyescala.scheduling.application.port.out.ShiftRepositoryPort;
 import br.com.easyescala.scheduling.domain.Shift;
 import java.time.Clock;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,6 +28,11 @@ class ShiftPersistenceAdapter implements ShiftRepositoryPort {
     @Override
     public Optional<Shift> findById(UUID companyId, UUID shiftId) {
         return repository.findByIdAndCompanyId(shiftId, companyId).map(ShiftEntity::toDomain);
+    }
+
+    @Override
+    public List<Shift> findByIds(UUID companyId, Collection<UUID> shiftIds) {
+        return repository.findByCompanyIdAndIdIn(companyId, shiftIds).stream().map(ShiftEntity::toDomain).toList();
     }
 
     @Override
