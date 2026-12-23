@@ -33,17 +33,28 @@ Domínio puro com dias da escala, horas planejadas, contexto, violações, o `Ru
 
 ## Testes
 
-- [ ] PlannedHoursTest: 06:00–13:00 com 1 h = 6 h; 22:00–05:00 = 8 h noturnas; turno que atravessa a meia-noite conta no dia em que começa
-- [ ] RuleEngineTest: aviso conhecido marcado só para os funcionários do aviso; cobertura nunca conhecida
-- [ ] Regras bloqueantes: casos positivos e negativos, tabelados
+- [x] PlannedHoursTest: 06:00–13:00 com 1 h = 6 h; 22:00–05:00 = 8 h noturnas; turno que atravessa a meia-noite conta no dia em que começa
+- [x] RuleEngineTest: aviso conhecido marcado só para os funcionários do aviso; cobertura nunca conhecida
+- [x] Regras bloqueantes: casos positivos e negativos, tabelados
 
 ## Critérios de pronto
 
-- [ ] Sem Spring, JPA ou Jackson no `domain`
-- [ ] Testes rodam sem contexto Spring
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] Sem Spring, JPA ou Jackson no `domain`
+- [x] Testes rodam sem contexto Spring
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Tabelar com `@ParameterizedTest`. A fonte (`legalSource`) vem de `EffectiveRules.sourceOf(code)`.
+- Feito: tipos do contexto que as próximas tarefas usam:
+  - `ScheduleContext(month, days, StaffWindow, LegalCalendar, ScheduleSetup, knownWarnings, priorKinds)`.
+  - `StaffWindow`: dias permitidos e dias em 12x36 por funcionário.
+  - `LegalCalendar`: feriados, `rulesOn(date)` e `dayType(date)`.
+  - `ScheduleSetup`: configurações, turnos e cobertura.
+  - `priorKinds` guarda o tipo do dia antes da edição, para a `WorkOnAbsenceRule`.
+  - `EffectiveRules` espelha o `LaborRuleParameters`, sem depender do `company`; o adaptador converte na tarefa 13.
+  - Fatos de data/hora vão como texto ISO.
+  - Horas noturnas contam os períodos inteiros, sem descontar o intervalo, porque o café nem sempre tem horário definido.
+  - Para os testes de regra: `ScheduleFixtures` (`work`, `off`, `day`, `rules(...)`) e `ContextBuilder`.
+  - As 3 regras bloqueantes ficaram num só `BlockingRulesTest`.

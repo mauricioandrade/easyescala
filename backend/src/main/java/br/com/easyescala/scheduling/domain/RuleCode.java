@@ -1,0 +1,17 @@
+package br.com.easyescala.scheduling.domain;
+
+public enum RuleCode {
+    SHIFT_OVERLAP,
+    OUTSIDE_EMPLOYMENT,
+    WORK_ON_ABSENCE,
+    INTER_SHIFT_REST,
+    CONSECUTIVE_WORK_DAYS,
+    WEEKLY_REST,
+    WEEKLY_HOURS,
+    MONTHLY_AVERAGE,
+    INTRA_SHIFT_BREAK,
+    SUNDAY_OFF,
+    HOLIDAY_COMPENSATION,
+    COVERAGE,
+    BREAK_COVERAGE
+}

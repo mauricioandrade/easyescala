@@ -1,0 +1,55 @@
+package br.com.easyescala.scheduling.domain;
+
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+/**
+ * Everything the rules look at: the month of a department, the days of its employees (with the
+ * {@value #PREVIOUS_DAYS} days before the month, in any department), the legal calendar, the setup,
+ * the known warnings and, while editing, the kind each changed day had before.
+ */
+public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWindow staff, LegalCalendar calendar,
+        ScheduleSetup setup, List<KnownWarning> knownWarnings, Map<DayRef, DayKind> priorKinds) {
+
+    public static final int PREVIOUS_DAYS = 6;
+
+    public ScheduleContext {
+        days = days.stream().sorted(Comparator.comparing(DayAssignment::date)).toList();
+        knownWarnings = List.copyOf(knownWarnings);
+        priorKinds = Map.copyOf(priorKinds);
+    }
+
+    public LocalDate firstDay() {
+        return month.atDay(1);
+    }
+
+    public LocalDate lastDay() {
+        return month.atEndOfMonth();
+    }
+
+    public boolean isInMonth(LocalDate date) {
+        return YearMonth.from(date).equals(month);
+    }
+
+    public List<DayAssignment> monthDays() {
+        return days.stream().filter(day -> isInMonth(day.date())).toList();
+    }
+
+    public Map<UUID, List<DayAssignment>> daysByEmployee() {
+        return days.stream().collect(Collectors.groupingBy(DayAssignment::employeeId));
+    }
+
+    public Optional<DayKind> priorKind(DayRef day) {
+        return Optional.ofNullable(priorKinds.get(day));
+    }
+
+    public EffectiveRules rulesOn(LocalDate date) {
+        return calendar.rulesOn(date);
+    }
+}
