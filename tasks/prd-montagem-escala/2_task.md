@@ -36,17 +36,18 @@ Feriados nacionais carregados (2026–2030), feriados estaduais e municipais por
 
 ## Testes
 
-- [ ] HolidayIT: empresa nova vê 25/12 e 01/01; feriado municipal da unidade Principal não aparece na Filial; data repetida → 409; data de feriado nacional → 422; remover
-- [ ] HolidayIsolationIT: unidade de outra empresa → 404; gestor tentando criar → 404
-- [ ] RlsIT cobre `establishment_holidays`
+- [x] HolidayIT: empresa nova vê 25/12 e 01/01; feriado municipal da unidade Principal não aparece na Filial; data repetida → 409; data de feriado nacional → 422; remover
+- [x] HolidayIsolationIT: unidade de outra empresa → 404; gestor tentando criar → 404
+- [x] RlsIT cobre `establishment_holidays`
 
 ## Critérios de pronto
 
-- [ ] RF-08 atendido
-- [ ] `V11` criada e não aplicada no banco local
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-08 atendido
+- [x] `V11` criada e não aplicada no banco local
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Referência: `company/web/v1/EstablishmentControllerV1`. Sexta-feira Santa: 03/04/2026, 26/03/2027, 14/04/2028, 30/03/2029, 19/04/2030. Carnaval e Corpus Christi não entram (ponto facultativo).
+- Feito: `HolidayCalendar.holidaysFor(establishmentId, from, to)` não recebe `companyId` (o chamador já validou a unidade; o RLS protege a leitura). Feriados nacionais voltam com `id` nulo. A checagem de RLS de `establishment_holidays` ficou em `HolidayIsolationIT` (o `RlsIT` já estava com 95 linhas). Helper de teste novo: `support/HolidayApi`.
