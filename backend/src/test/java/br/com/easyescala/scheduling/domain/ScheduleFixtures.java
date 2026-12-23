@@ -52,11 +52,18 @@ public final class ScheduleFixtures {
     }
 
     public static DayAssignment work(UUID employeeId, String date, String start, String end) {
-        var day = LocalDate.parse(date);
+        return withBreak(work(new DayRef(employeeId, LocalDate.parse(date)), start, end), 60);
+    }
+
+    public static DayAssignment work(DayRef day, String start, String end) {
         var times = new ShiftTimes(LocalTime.parse(start), LocalTime.parse(end));
-        var segment = new WorkSegment(times.startOn(day), times.endOn(day));
-        return DayAssignment.work(new DayRef(employeeId, day), MORNING, segment,
-                new BreakTime(null, Duration.ofHours(1)));
+        var segment = new WorkSegment(times.startOn(day.date()), times.endOn(day.date()));
+        return DayAssignment.work(day, MORNING, segment, BreakTime.NONE);
+    }
+
+    public static DayAssignment withBreak(DayAssignment day, int minutes) {
+        var breakTime = new BreakTime(null, Duration.ofMinutes(minutes));
+        return new DayAssignment(day.day(), day.kind(), day.shiftId(), day.segments(), breakTime);
     }
 
     public static DayAssignment off(UUID employeeId, String date, DayKind kind) {

@@ -27,16 +27,21 @@ As regras `WEEKLY_HOURS`, `MONTHLY_AVERAGE` e `INTRA_SHIFT_BREAK` avisam com o e
 
 ## Testes
 
-- [ ] Semana: 35 h não avisa; semana de 12 a 18/12/2026 com limite proporcional; 42 h exatas em 2027 não avisa
-- [ ] Média: 12x36 com 16 plantões de 12 h em mês de 31 dias mostra o excedente; meses de 28, 30 e 31 dias
-- [ ] Intervalo: 8 h com 30 min avisa; 8 h com 1 h não; 5 h com 10 min avisa
+- [x] Semana: 35 h não avisa; semana de 12 a 18/12/2026 com limite proporcional; 42 h exatas em 2027 não avisa
+- [x] Média: 12x36 com 16 plantões de 12 h em mês de 31 dias mostra o excedente; meses de 28, 30 e 31 dias
+- [x] Intervalo: 8 h com 30 min avisa; 8 h com 1 h não; 5 h com 10 min avisa
 
 ## Critérios de pronto
 
-- [ ] RF-24 e RF-25 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-24 e RF-25 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Média do mês: decisão de 22/12/2026 (fórmula provisória até conferir o art. 8º da Portaria 2.041).
+- Feito:
+  - Limites calculados em `WeeklyLimits` (soma do limite de cada dia). A semana cortada pelo fim do mês compara as horas já conhecidas com o limite inteiro.
+  - Intervalo: a jornada é contada **sem** o intervalo (CLT art. 71, § 2º). Um turno 06:00–12:15 com 15 min tem 6 h e não pede 1 h. A faixa curta vale acima de 4 h; 4 h exatas não avisam.
+  - Dias do mesmo funcionário com o mesmo problema de intervalo viram um só aviso, com todas as datas, para não encher o painel.
+  - **Pendente de decisão do usuário:** a 12x36 estoura o limite semanal semana sim, semana não (4 plantões). A techspec não a exclui de `WEEKLY_HOURS`, então o aviso aparece, além do da média do mês.

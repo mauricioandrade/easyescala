@@ -34,6 +34,10 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
         return month.atEndOfMonth();
     }
 
+    public List<LocalDate> monthDates() {
+        return firstDay().datesUntil(lastDay().plusDays(1)).toList();
+    }
+
     public boolean isInMonth(LocalDate date) {
         return YearMonth.from(date).equals(month);
     }
