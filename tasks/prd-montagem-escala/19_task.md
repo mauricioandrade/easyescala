@@ -32,15 +32,19 @@ Admin vê e cadastra feriados por unidade e ano e define a cobertura mínima de 
 
 ## Testes
 
-- [ ] HolidayList.test: lista nacionais e locais; criar municipal; data repetida mostra erro
-- [ ] CoverageTable.test: editar e salvar; 412 mostra aviso de dados alterados
+- [x] HolidayList.test: lista nacionais e locais; criar municipal; data repetida mostra erro
+- [x] CoverageTable.test: editar e salvar; 412 mostra aviso de dados alterados
 
 ## Critérios de pronto
 
-- [ ] RF-08 e RF-09 atendidos na tela
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-08 e RF-09 atendidos na tela
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Nenhuma.
+- Feito:
+  - `HolidaysPanel` (unidade e ano) → `HolidayList` / `HolidayDialog`; `CoveragePanel` (setor) → `CoverageTable`. Remover feriado pede confirmação.
+  - `useActiveEstablishments` busca até 100 unidades de uma vez (limite de página do backend).
+  - O `PUT` da cobertura manda uma linha por turno **ativo**; linhas de turnos arquivados deixam de existir ao salvar, porque o backend recusa turno arquivado.

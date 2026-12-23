@@ -9,8 +9,10 @@ function establishmentUrl(id: string): string {
   return `${ESTABLISHMENTS_URL}/${encodeURIComponent(id)}`;
 }
 
-export function listEstablishments(status: ArchiveStatus, page: number): Promise<Page<Establishment>> {
-  return apiGet<Page<Establishment>>(withQuery(ESTABLISHMENTS_URL, { status, page }));
+export function listEstablishments(
+  status: ArchiveStatus, page: number, size?: number,
+): Promise<Page<Establishment>> {
+  return apiGet<Page<Establishment>>(withQuery(ESTABLISHMENTS_URL, { status, page, size }));
 }
 
 export function createEstablishment(input: EstablishmentInput): Promise<Establishment> {

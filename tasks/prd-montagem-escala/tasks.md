@@ -22,7 +22,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 16 | scheduling: fila do feriado, saldo de feriados e prévia da atribuição | 13 | sim (com 14, 15, 21) | pendente |
 | 17 | Frontend: tela Configurar escala (Geral e Turnos) e menu | 4 | sim (com 5, 6, 8) | feita |
 | 18 | Frontend: aba Padrões (editor e modelos) | 5, 17 | sim (com 19) | feita |
-| 19 | Frontend: abas Feriados e Cobertura | 2, 6, 17 | sim (com 18) | pendente |
+| 19 | Frontend: abas Feriados e Cobertura | 2, 6, 17 | sim (com 18) | feita |
 | 20 | Frontend: padrão e saldo de feriados no detalhe do funcionário | 16, 21 | sim (com 22) | pendente |
 | 21 | Frontend: tela Escala (gerar, grade, totais, cobertura e problemas) | 13 | sim (com 14, 15, 16) | pendente |
 | 22 | Frontend: edição na grade (seleção, valores, café, regerar) | 14, 21 | sim (com 20) | pendente |

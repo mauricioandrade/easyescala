@@ -12,6 +12,8 @@ import { DEPARTMENTS_KEY } from "./useDepartmentOptions";
 
 export const ESTABLISHMENTS_KEY = ["establishments"] as const;
 
+const MAX_PAGE_SIZE = 100;
+
 export type EstablishmentChange = { id?: string; input: EstablishmentInput };
 export type DepartmentChange = { id?: string; department: NewDepartment };
 
@@ -20,6 +22,13 @@ export function useEstablishments(status: ArchiveStatus, page: number): UseQuery
     queryKey: [...ESTABLISHMENTS_KEY, status, page],
     queryFn: () => listEstablishments(status, page),
     placeholderData: keepPreviousData,
+  });
+}
+
+export function useActiveEstablishments(): UseQueryResult<Establishment[]> {
+  return useQuery({
+    queryKey: [...ESTABLISHMENTS_KEY, "ALL_ACTIVE"],
+    queryFn: async () => (await listEstablishments("ACTIVE", 0, MAX_PAGE_SIZE)).content,
   });
 }
 

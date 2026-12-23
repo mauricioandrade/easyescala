@@ -4,7 +4,10 @@ import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
 import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
 import { EMPLOYEE_ETAG, employeeDetail, employeeSummary } from "@/test/fixtures/employee";
-import { PATTERN_TEMPLATES, schedulePattern, SETTINGS_ETAG, scheduleSettings, shift } from "@/test/fixtures/schedule";
+import {
+  COVERAGE_ETAG, coverageRequirement, holiday, NATIONAL_HOLIDAY, PATTERN_TEMPLATES, schedulePattern, SETTINGS_ETAG,
+  scheduleSettings, shift,
+} from "@/test/fixtures/schedule";
 import { companyAdminSession } from "@/test/fixtures/session";
 import { department, departmentOption, establishment } from "@/test/fixtures/structure";
 
@@ -70,4 +73,11 @@ export const handlers: HttpHandler[] = [
   http.put("*/api/v1/schedule-patterns/:id", () => HttpResponse.json(schedulePattern({ version: 3 }))),
   http.post("*/api/v1/schedule-patterns/:id/archive", () => HttpResponse.json(schedulePattern({ archived: true }))),
   http.post("*/api/v1/schedule-patterns/:id/reactivate", () => HttpResponse.json(schedulePattern())),
+  http.get("*/api/v1/holidays", () => HttpResponse.json([holiday(), NATIONAL_HOLIDAY])),
+  http.post("*/api/v1/holidays", () => HttpResponse.json(holiday(), { status: 201 })),
+  http.delete("*/api/v1/holidays/:id", () => new HttpResponse(null, { status: 204 })),
+  http.get("*/api/v1/coverage-requirements", () =>
+    HttpResponse.json([coverageRequirement()], { headers: { ETag: COVERAGE_ETAG } })),
+  http.put("*/api/v1/coverage-requirements", () =>
+    HttpResponse.json([coverageRequirement()], { headers: { ETag: '"8"' } })),
 ];

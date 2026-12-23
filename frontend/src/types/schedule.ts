@@ -35,3 +35,17 @@ export type PatternTemplate = {
   twelveByThirtySix: boolean;
   positions: ("WORK" | "REST")[];
 };
+
+export type HolidayScope = "NATIONAL" | "STATE" | "MUNICIPAL";
+
+export type Holiday = { id: string | null; date: string; name: string; scope: HolidayScope };
+
+export type HolidayInput = { establishmentId: string; date: string; name: string; scope: HolidayScope };
+
+export type CoverageRequirement = {
+  shiftId: string;
+  weekday: number;
+  saturday: number;
+  sunday: number;
+  holiday: number;
+};

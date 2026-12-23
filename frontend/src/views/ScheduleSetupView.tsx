@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { CoveragePanel } from "@/components/schedule-setup/CoveragePanel";
+import { HolidaysPanel } from "@/components/schedule-setup/HolidaysPanel";
 import { PatternsPanel } from "@/components/schedule-setup/PatternsPanel";
 import { SettingsPanel } from "@/components/schedule-setup/SettingsPanel";
 import { ShiftsPanel } from "@/components/schedule-setup/ShiftsPanel";
@@ -7,6 +9,8 @@ import { Tabs } from "@/components/Tabs";
 const TABS = [
   { id: "shifts", label: "Turnos", panel: <ShiftsPanel /> },
   { id: "patterns", label: "Padrões", panel: <PatternsPanel /> },
+  { id: "holidays", label: "Feriados", panel: <HolidaysPanel /> },
+  { id: "coverage", label: "Cobertura", panel: <CoveragePanel /> },
   { id: "settings", label: "Geral", panel: <SettingsPanel /> },
 ];
 
