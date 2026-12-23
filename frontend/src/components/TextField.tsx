@@ -7,7 +7,7 @@ type TextFieldProps = {
   id: string;
   label: string;
   registration: UseFormRegisterReturn;
-  type?: "text" | "email" | "number" | "date";
+  type?: "text" | "email" | "number" | "date" | "time";
   inputMode?: "numeric" | "text";
   autoComplete?: string;
   error?: string;

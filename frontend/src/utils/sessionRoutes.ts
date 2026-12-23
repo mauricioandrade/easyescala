@@ -17,6 +17,7 @@ export const ROUTES = {
   employee: "/funcionarios/:employeeId",
   employeeEdit: "/funcionarios/:employeeId/editar",
   managers: "/gestores",
+  scheduleSetup: "/escala/configurar",
   myEmployee: "/meus-dados",
   invitation: "/convite",
   terms: "/termos",

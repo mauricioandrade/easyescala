@@ -36,15 +36,22 @@ Admin acessa "Configurar escala" com as abas Geral (início da semana, comércio
 
 ## Testes
 
-- [ ] ScheduleSetupView.test: salvar configurações; criar turno com faixas; código repetido mostra erro no campo; arquivar; estados carregando, vazio e erro
-- [ ] navItems: admin vê "Configurar escala"; gestor não
+- [x] ScheduleSetupView.test: salvar configurações; criar turno com faixas; código repetido mostra erro no campo; arquivar; estados carregando, vazio e erro
+- [x] navItems: admin vê "Configurar escala"; gestor não
 
 ## Critérios de pronto
 
-- [ ] Navegação por teclado nos diálogos
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] Navegação por teclado nos diálogos
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Referência: `views/StructureView` e `components/structure/*`.
+- Feito:
+  - `types/schedule.ts` foi escrito à mão: o `types/api.ts` não foi regenerado porque o backend local ainda não tem as rotas novas. Rode `npm run generate:api` quando o backend novo estiver no ar.
+  - Os turnos ficaram com um seletor "Mostrar arquivados" (`CheckboxToggle`), não com abas dentro da aba.
+  - As faixas de café entram num campo de texto separado por vírgula.
+  - O `TextField` aceita `type="time"`.
+  - O erro `shift-code-taken` aparece no campo "Código" (`hooks/shiftFormErrors.ts`).
+  - O menu "Configurar escala" fica depois de "Funcionários", só para o admin.

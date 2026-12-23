@@ -9,6 +9,7 @@ const ROLE_ITEMS: Record<CompanyRole, NavItem[]> = {
   COMPANY_ADMIN: [
     { to: ROUTES.structure, label: "Estrutura" },
     { to: ROUTES.employees, label: "Funcionários" },
+    { to: ROUTES.scheduleSetup, label: "Configurar escala" },
     { to: ROUTES.managers, label: "Gestores" },
     { to: ROUTES.adminMembers, label: "Administradores" },
   ],

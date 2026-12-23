@@ -15,7 +15,7 @@ describe("navItemsFor", () => {
 
   it("should show the management pages to a company admin", () => {
     expect(labels(navItemsFor(companyAdminSession()))).toEqual(
-      ["Estrutura", "Funcionários", "Gestores", "Administradores", "Trocar senha"],
+      ["Estrutura", "Funcionários", "Configurar escala", "Gestores", "Administradores", "Trocar senha"],
     );
   });
 
