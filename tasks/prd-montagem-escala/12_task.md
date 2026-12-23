@@ -30,17 +30,24 @@ Domínio puro que gera os dias de um funcionário a partir da atribuição, dist
 
 ## Testes
 
-- [ ] CycleGenerator: ciclo de 14 dias do posto em fevereiro/2027; troca de atribuição no meio do mês; domingo usa 06:00–13:00
-- [ ] BreakPlanner: 3 pessoas em 3 faixas → 1 por faixa; 4 pessoas → 2, 1, 1
-- [ ] HolidayQueue: Ana (1 feriado) antes de Bruno (3)
-- [ ] HolidayBalance: abertura 2 + 1 trabalhado − 1 folga = 2
+- [x] CycleGenerator: ciclo de 14 dias do posto em fevereiro/2027; troca de atribuição no meio do mês; domingo usa 06:00–13:00
+- [x] BreakPlanner: 3 pessoas em 3 faixas → 1 por faixa; 4 pessoas → 2, 1, 1
+- [x] HolidayQueue: Ana (1 feriado) antes de Bruno (3)
+- [x] HolidayBalance: abertura 2 + 1 trabalhado − 1 folga = 2
 
 ## Critérios de pronto
 
-- [ ] Domínio sem Spring
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] Domínio sem Spring
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 O gerador não consulta banco: recebe a atribuição, os dias permitidos e os feriados.
+- Feito:
+  - `CycleGenerator(shifts, holidays).generate(EmployeePlan)`; `Shift.workOn(day, dayType)` monta o dia de trabalho e também serve ao `PATCH` da tarefa 14.
+  - `BreakPlanner(shifts, nomes).plan(dias)` mantém e conta os cafés já marcados. Ao regerar só alguns funcionários, passe todos os dias do setor, e só os novos recebem faixa.
+  - Faixas fora do horário de domingo/feriado são ignoradas; turno sem faixa fica sem horário de café.
+  - `HolidayQueue(candidatos).suggest(cobertura)` preenche um turno por vez, sem repetir pessoa. Os candidatos chegam já filtrados por quem está disponível.
+  - `HolidayBalance.calculate(HolidayOpening, HolidayRecord)`: conta a partir da data da abertura, inclusive; saldo negativo é folga tirada antes. Feriado compensado da 12x36 não conta no saldo nem nos feriados trabalhados no ano.
+  - Testes: `ShiftFixtures` (turnos M/T e `pattern("MM-T")`).

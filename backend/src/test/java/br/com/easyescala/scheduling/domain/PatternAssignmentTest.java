@@ -3,11 +3,12 @@ package br.com.easyescala.scheduling.domain;
 import static br.com.easyescala.scheduling.domain.ScheduleFixtures.ANA;
 import static br.com.easyescala.scheduling.domain.ScheduleFixtures.BRUNO;
 import static br.com.easyescala.scheduling.domain.ScheduleFixtures.MORNING;
+import static br.com.easyescala.scheduling.domain.ShiftFixtures.AFTERNOON;
+import static br.com.easyescala.scheduling.domain.ShiftFixtures.pattern;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -16,7 +17,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class PatternAssignmentTest {
 
-    private static final UUID AFTERNOON = UUID.fromString("00000000-0000-0000-0000-0000000000a2");
     private static final LocalDate SATURDAY = LocalDate.parse("2027-01-02");
     private static final SchedulePattern FOURTEEN_DAYS = pattern("TMMMMMMMTTTTTT");
 
@@ -80,11 +80,5 @@ class PatternAssignmentTest {
     private static PatternAssignment assign(UUID employeeId, PositionOverride... overrides) {
         return new PatternAssignment(UUID.randomUUID(), employeeId, FOURTEEN_DAYS, SATURDAY,
                 Validity.startingOn(SATURDAY), List.of(overrides));
-    }
-
-    private static SchedulePattern pattern(String days) {
-        var positions = Arrays.stream(days.split(""))
-                .map(day -> new PatternPosition("M".equals(day) ? MORNING : AFTERNOON)).toList();
-        return SchedulePattern.create(new PatternDefinition("Frentistas", false, positions));
     }
 }

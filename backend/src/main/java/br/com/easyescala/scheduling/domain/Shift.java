@@ -22,6 +22,15 @@ public record Shift(UUID id, ShiftDefinition definition, Instant archivedAt, lon
         return archivedAt != null;
     }
 
+    /**
+     * A work day on this shift, with the times of the kind of day and the break still without a start.
+     */
+    public DayAssignment workOn(DayRef day, DayType dayType) {
+        var times = definition.timesOn(dayType.isSundayOrHoliday());
+        var segment = new WorkSegment(times.startOn(day.date()), times.endOn(day.date()));
+        return DayAssignment.work(day, id, segment, new BreakTime(null, definition.breakDuration()));
+    }
+
     public Shift redefine(ShiftDefinition newDefinition) {
         return new Shift(id, newDefinition, archivedAt, version);
     }

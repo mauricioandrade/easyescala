@@ -1,6 +1,7 @@
 package br.com.easyescala.scheduling.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -26,6 +27,10 @@ public record DayAssignment(DayRef day, DayKind kind, UUID shiftId, List<WorkSeg
 
     public static DayAssignment work(DayRef day, UUID shiftId, WorkSegment segment, BreakTime breakTime) {
         return new DayAssignment(day, DayKind.WORK, shiftId, List.of(segment), breakTime);
+    }
+
+    public DayAssignment withBreakAt(LocalDateTime start) {
+        return new DayAssignment(day, kind, shiftId, segments, new BreakTime(start, breakTime.length()));
     }
 
     public UUID employeeId() {
