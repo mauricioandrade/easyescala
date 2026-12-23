@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public record EmployeeTimeline(List<EmploymentPeriod> employments, List<Posting> postings, LocalDate today) {
 
@@ -44,6 +45,12 @@ public record EmployeeTimeline(List<EmploymentPeriod> employments, List<Posting>
                 .filter(posting -> posting.startDate().isAfter(today))
                 .filter(posting -> posting.startDate().isAfter(current.startDate()))
                 .findFirst();
+    }
+
+    public Optional<UUID> departmentOn(LocalDate date) {
+        return postings.stream().filter(posting -> !posting.startDate().isAfter(date))
+                .reduce((first, second) -> second)
+                .map(Posting::departmentId);
     }
 
     public boolean isActiveOn(LocalDate date) {

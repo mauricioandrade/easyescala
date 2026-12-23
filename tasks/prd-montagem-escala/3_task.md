@@ -30,15 +30,16 @@ API pública do `workforce` que diz, para um setor e um intervalo, quem está ne
 
 ## Testes
 
-- [ ] EmployeeRosterIT: admitido no dia 15 → dias 15–31; desligado no dia 20 → até 20; transferido do setor A para o B no dia 10 → A: 1–9, B: 10–31; sem funcionários → lista vazia; gestor de outro setor → `findWritable` vazio
+- [x] EmployeeRosterIT: admitido no dia 15 → dias 15–31; desligado no dia 20 → até 20; transferido do setor A para o B no dia 10 → A: 1–9, B: 10–31; sem funcionários → lista vazia; gestor de outro setor → `findWritable` vazio
 
 ## Critérios de pronto
 
-- [ ] Nenhuma classe do `workforce` fora da raiz é usada por outro módulo
-- [ ] `ModularityTest` verde
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] Nenhuma classe do `workforce` fora da raiz é usada por outro módulo
+- [x] `ModularityTest` verde
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Javadoc nas classes da raiz (API pública do módulo). A transferência no meio do mês aparece nos dois setores, cada um só com os seus dias (questão em aberto do PRD, proposta aceita na techspec).
+- Feito: assinatura final `forDepartment(scope, departmentId, EmployeeRoster.Period)` (máximo de 3 parâmetros); `RosterEntry.days` é `List<LocalDate>` ordenada; setor fora do escopo → `NotFoundException`. `EmployeeTimeline` ganhou `departmentOn(date)`. Nos ITs, as chamadas pela API (MockMvc) limpam o `TenantContext` da thread do teste: defina o escopo logo antes de chamar o serviço. Teste de escopo em `EmployeeRosterScopeIT`.

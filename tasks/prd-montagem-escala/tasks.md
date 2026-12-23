@@ -6,7 +6,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 |---|---|---|---|---|
 | 1 | company: V10 com os parâmetros da lei com vigência | — | sim (com 2, 3, 4) | feita |
 | 2 | company: V11, feriados nacionais e locais e HolidayCalendar | — | sim (com 1, 3, 4) | feita |
-| 3 | workforce: EmployeeRoster (quem está no setor em cada dia) | — | sim (com 1, 2, 4) | pendente |
+| 3 | workforce: EmployeeRoster (quem está no setor em cada dia) | — | sim (com 1, 2, 4) | feita |
 | 4 | scheduling: esqueleto hexagonal, V12, configurações gerais e turnos | — | sim (com 1, 2, 3) | pendente |
 | 5 | scheduling: padrões de escala e modelos prontos | 4 | sim (com 6, 8, 17) | pendente |
 | 6 | scheduling: cobertura mínima por setor | 4 | sim (com 5, 8, 17) | pendente |
