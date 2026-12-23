@@ -30,16 +30,17 @@ A `labor_policies` traz todos os parâmetros legais que o motor usa, com vigênc
 
 ## Testes
 
-- [ ] LaborPolicyParametersIT: 15/12/2026 → 1 repouso e 44 h; 16/12/2026 → 2 repousos e 42 h; 16/12/2027 → 40 h; interjornada 11 h, hora noturna 22:00–05:00 com 52min30s; fonte de `INTER_SHIFT_REST` = "CLT art. 66"
-- [ ] LaborPolicyProviderIT existente continua verde
+- [x] LaborPolicyParametersIT: 15/12/2026 → 1 repouso e 44 h; 16/12/2026 → 2 repousos e 42 h; 16/12/2027 → 40 h; interjornada 11 h, hora noturna 22:00–05:00 com 52min30s; fonte de `INTER_SHIFT_REST` = "CLT art. 66"
+- [x] LaborPolicyProviderIT existente continua verde
 
 ## Critérios de pronto
 
-- [ ] Nenhum limite legal novo como constante no código
-- [ ] `V10` criada e **não aplicada** no banco local (pedir ao usuário)
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] Nenhum limite legal novo como constante no código
+- [x] `V10` criada e **não aplicada** no banco local (pedir ao usuário)
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Seguir o `V7`. A techspec previa os feriados também no `V10`; eles foram para o `V11` (tarefa 2) para que cada tarefa tenha a sua migration. Numeração final: V10 (lei), V11 (feriados), V12 (configuração da escala), V13 (atribuições), V14 (escala do mês).
+- Feito: `night_start`/`night_end` viraram `night_start_minute`/`night_end_minute` (int, minuto do dia), porque `hibernate.jdbc.time_zone: UTC` desloca `LocalTime` em colunas `time`. Techspec §4 e a nota da tarefa 4 atualizadas. Parâmetros novos em `company/LaborRuleParameters` (records `Rest`, `Breaks`, `Sunday`, `Night`), acessíveis por `LaborPolicyView.rules()`. `rule_sources` também tem `NIGHT_HOURS`.

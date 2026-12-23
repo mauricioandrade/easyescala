@@ -54,4 +54,5 @@ O módulo `scheduling` existe com a estrutura hexagonal, as tabelas de configura
 
 ## Notas
 
-Referência de CRUD com arquivamento: `company/service/EstablishmentService` e `StructureArchiver`. As tabelas de padrões e cobertura nascem aqui; o código delas vem nas tarefas 5 e 6.
+- Horários de turno (`start_time`, `end_time`, domingo, faixas de café): **não use coluna `time` com `LocalTime`**. O `hibernate.jdbc.time_zone: UTC` desloca o valor (22:00 vira 19:00). Use `int` com o minuto do dia (0–1439), como `night_start_minute` no `V10` (tarefa 1), e converta para `LocalTime` no adaptador.
+- Referência de CRUD com arquivamento: `company/service/EstablishmentService` e `StructureArchiver`. As tabelas de padrões e cobertura nascem aqui; o código delas vem nas tarefas 5 e 6.

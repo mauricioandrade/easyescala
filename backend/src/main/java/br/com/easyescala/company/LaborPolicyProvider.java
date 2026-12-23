@@ -27,6 +27,6 @@ public class LaborPolicyProvider {
 
     private static LaborPolicyView toView(LaborPolicy policy) {
         return new LaborPolicyView(policy.getValidFrom(), policy.getValidTo(), policy.getWeeklyHoursLimit(),
-                policy.getLegalSource());
+                policy.getLegalSource(), policy.rules());
     }
 }

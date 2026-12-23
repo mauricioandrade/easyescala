@@ -1,13 +1,23 @@
 package br.com.easyescala.company.data;
 
+import br.com.easyescala.company.LaborRuleParameters;
+import br.com.easyescala.company.LaborRuleParameters.Breaks;
+import br.com.easyescala.company.LaborRuleParameters.Night;
+import br.com.easyescala.company.LaborRuleParameters.Rest;
+import br.com.easyescala.company.LaborRuleParameters.Sunday;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Map;
 import java.util.UUID;
 import org.hibernate.annotations.Immutable;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Immutable
@@ -16,14 +26,27 @@ public class LaborPolicy {
 
     @Id
     private UUID id;
-    @Column(name = "valid_from")
     private LocalDate validFrom;
-    @Column(name = "valid_to")
     private LocalDate validTo;
-    @Column(name = "weekly_hours_limit")
     private BigDecimal weeklyHoursLimit;
-    @Column(name = "legal_source")
     private String legalSource;
+    private int minInterShiftRestMinutes;
+    private int maxConsecutiveWorkDays;
+    private int minWeeklyRestDays;
+    private int longShiftThresholdMinutes;
+    private int longBreakMinMinutes;
+    private int longBreakMaxMinutes;
+    private int shortShiftThresholdMinutes;
+    private int shortBreakMinMinutes;
+    private int sundayOffMaxWeeksCommerce;
+    private int sundayOffWeeksOther;
+    private int nightStartMinute;
+    private int nightEndMinute;
+    private int nightHourSeconds;
+    @Column(name = "twelve_by_thirty_six_holiday_compensated")
+    private boolean twelveByThirtySixHolidayCompensated;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private Map<String, String> ruleSources;
 
     protected LaborPolicy() {
     }
@@ -42,5 +65,22 @@ public class LaborPolicy {
 
     public String getLegalSource() {
         return legalSource;
+    }
+
+    public LaborRuleParameters rules() {
+        var rest = new Rest(minutes(minInterShiftRestMinutes), maxConsecutiveWorkDays, minWeeklyRestDays);
+        var breaks = new Breaks(minutes(longShiftThresholdMinutes), minutes(longBreakMinMinutes),
+                minutes(longBreakMaxMinutes), minutes(shortShiftThresholdMinutes), minutes(shortBreakMinMinutes));
+        var night = new Night(timeOf(nightStartMinute), timeOf(nightEndMinute), Duration.ofSeconds(nightHourSeconds));
+        return new LaborRuleParameters(rest, breaks, new Sunday(sundayOffMaxWeeksCommerce, sundayOffWeeksOther),
+                night, twelveByThirtySixHolidayCompensated, ruleSources);
+    }
+
+    private static LocalTime timeOf(int minuteOfDay) {
+        return LocalTime.MIN.plusMinutes(minuteOfDay);
+    }
+
+    private static Duration minutes(int value) {
+        return Duration.ofMinutes(value);
     }
 }

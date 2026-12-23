@@ -171,7 +171,7 @@ Migrations (criadas por mim; você aplica), uma por tarefa (ajuste do `criar-tas
 - `V13__create_pattern_assignments.sql`
 - `V14__create_monthly_schedules.sql`
 
-Todas as tabelas de tenant têm `company_id`, RLS (`ENABLE` + `FORCE` + policy pela `app.company_id`, como no `V9`) e `version` onde há `ETag`.
+Horários do dia são guardados como `int` com o minuto do dia, porque o `hibernate.jdbc.time_zone: UTC` desloca colunas `time` mapeadas como `LocalTime` (achado na tarefa 1). Todas as tabelas de tenant têm `company_id`, RLS (`ENABLE` + `FORCE` + policy pela `app.company_id`, como no `V9`) e `version` onde há `ETag`.
 
 **`labor_policies` (alterada, global):** novas colunas, preenchidas nas 3 vigências existentes.
 
@@ -183,7 +183,7 @@ Todas as tabelas de tenant têm `company_id`, RLS (`ENABLE` + `FORCE` + policy p
 | `long_shift_threshold_minutes` / `long_break_min_minutes` / `long_break_max_minutes` | int | 360 / 60 / 120 | idem |
 | `short_shift_threshold_minutes` / `short_break_min_minutes` | int | 240 / 15 | idem |
 | `sunday_off_max_weeks_commerce` / `sunday_off_weeks_other` | int | 3 / 4 | idem |
-| `night_start` / `night_end` | time | 22:00 / 05:00 | idem |
+| `night_start_minute` / `night_end_minute` | int (minuto do dia) | 1320 / 300 (22:00 / 05:00) | idem |
 | `night_hour_seconds` | int | 3150 (52min30s) | idem |
 | `twelve_by_thirty_six_holiday_compensated` | boolean | true | true |
 | `rule_sources` | jsonb | fonte por regra (ex.: `{"INTER_SHIFT_REST":"CLT art. 66"}`) | idem |
@@ -197,8 +197,8 @@ Todas as tabelas de tenant têm `company_id`, RLS (`ENABLE` + `FORCE` + policy p
 | Tabela | Campos principais | Restrições |
 |---|---|---|
 | `schedule_settings` | `company_id PK`, `week_start smallint` (1–7, ISO; padrão 1), `commerce boolean` (padrão false), `version` | linha criada sob demanda (ausente = padrão) |
-| `shifts` | `id`, `company_id`, `code varchar(6)`, `name varchar(60)`, `start_time`, `end_time`, `sunday_start_time?`, `sunday_end_time?`, `break_minutes int`, `archived_at`, `version` | `start ≠ end`; único `(company_id, lower(code))` entre ativos |
-| `shift_break_slots` | `shift_id`, `slot_start time`, `position` | PK `(shift_id, position)` |
+| `shifts` | `id`, `company_id`, `code varchar(6)`, `name varchar(60)`, `start_minute`, `end_minute`, `sunday_start_minute?`, `sunday_end_minute?` (minuto do dia, 0–1439), `break_minutes int`, `archived_at`, `version` | `start ≠ end`; único `(company_id, lower(code))` entre ativos |
+| `shift_break_slots` | `shift_id`, `slot_start_minute int`, `position` | PK `(shift_id, position)` |
 | `schedule_patterns` | `id`, `company_id`, `name varchar(60)`, `twelve_by_thirty_six boolean`, `archived_at`, `version` | único `(company_id, lower(name))` |
 | `schedule_pattern_positions` | `pattern_id`, `position int`, `shift_id?` (nulo = folga) | PK `(pattern_id, position)`; 1 ≤ N ≤ 56 |
 | `pattern_assignments` | `id`, `company_id`, `employee_id`, `pattern_id`, `anchor_date`, `valid_from`, `valid_to?`, `created_by`, `created_at` | sem sobreposição de vigência por funcionário (exclusão por `daterange`) |
