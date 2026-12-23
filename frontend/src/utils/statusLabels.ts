@@ -13,6 +13,8 @@ const STATUSES: Record<string, StatusInfo> = {
   PAST_DUE: { label: "Em atraso", tone: "negative" },
   SUSPENDED: { label: "Suspensa", tone: "negative" },
   CANCELLED: { label: "Cancelada", tone: "negative" },
+  FUTURE_ADMISSION: { label: "Admissão futura", tone: "warning" },
+  DISMISSED: { label: "Desligado", tone: "neutral" },
 };
 
 export function statusInfo(status: string): StatusInfo {

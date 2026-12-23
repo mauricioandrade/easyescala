@@ -45,7 +45,7 @@ class ActiveCompanyIT extends ApiIntegrationTest {
     @Test
     void shouldReturnNotFoundWhenUserHasNoMembershipInCompany() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var otherCompany = CompanyFixture.create(companyService);
         var client = newClient();
         client.login(email, IdentityFixture.PASSWORD);

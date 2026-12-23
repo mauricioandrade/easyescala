@@ -18,7 +18,7 @@ class ChangePasswordIT extends ApiIntegrationTest {
     @Test
     void shouldEndOtherSessionsAndKeepCurrentWhenPasswordChanges() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var current = newClient();
         current.login(email, IdentityFixture.PASSWORD);
         var other = newClient();
@@ -56,7 +56,7 @@ class ChangePasswordIT extends ApiIntegrationTest {
 
     private br.com.easyescala.support.ApiClient loggedInClient() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        identity.member(email);
+        identity.activeMember(email);
         var client = newClient();
         client.login(email, IdentityFixture.PASSWORD);
         return client;

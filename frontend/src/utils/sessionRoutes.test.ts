@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { companyAdminSession, COMPANY_A, multiCompanySession, platformAdminSession } from "@/test/fixtures/session";
+import {
+  companyAdminSession, COMPANY_A, multiCompanySession, platformAdminSession, sessionWithRole,
+} from "@/test/fixtures/session";
 import { activeMembership, homePathFor } from "./sessionRoutes";
 
 describe("homePathFor", () => {
@@ -7,8 +9,16 @@ describe("homePathFor", () => {
     expect(homePathFor(platformAdminSession())).toBe("/plataforma");
   });
 
-  it("should send a user with an active company to the start page", () => {
-    expect(homePathFor(companyAdminSession())).toBe("/");
+  it("should send a company admin to the employees page", () => {
+    expect(homePathFor(companyAdminSession())).toBe("/funcionarios");
+  });
+
+  it("should send a manager to the employees page", () => {
+    expect(homePathFor(sessionWithRole("MANAGER"))).toBe("/funcionarios");
+  });
+
+  it("should send an employee to their own data", () => {
+    expect(homePathFor(sessionWithRole("EMPLOYEE"))).toBe("/meus-dados");
   });
 
   it("should send a user without an active company to the company choice", () => {

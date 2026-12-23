@@ -4,6 +4,7 @@ import { SESSION_KEY } from "@/hooks/useSession";
 import { ApiError } from "@/types/apiError";
 
 const STALE_TIME_MS = 30_000;
+export const SHARED_DATA_STALE_TIME_MS = 0;
 const MAX_RETRIES = 2;
 const FIRST_SERVER_ERROR = 500;
 const UNAUTHORIZED = 401;

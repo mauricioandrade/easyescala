@@ -33,7 +33,8 @@ class SubscriptionWriteGuardIT extends ApiIntegrationTest {
     @Test
     void shouldRefuseWritesWithClearMessageWhenSubscriptionIsSuspended() throws Exception {
         var response = client.post("/api/v1/invitations",
-                "{\"name\":\"Joana\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}".formatted(IdentityFixture.uniqueEmail()));
+                "{\"name\":\"Joana\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}"
+                        .formatted(IdentityFixture.uniqueEmail()));
 
         assertThat(response.getResponse().getStatus()).isEqualTo(403);
         assertThat(Json.<String>read(response, "$.type")).endsWith("/subscription-suspended");

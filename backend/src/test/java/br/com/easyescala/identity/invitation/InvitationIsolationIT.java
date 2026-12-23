@@ -21,7 +21,8 @@ class InvitationIsolationIT extends ApiIntegrationTest {
         var clientB = newClient();
         clientB.login(adminB.email(), IdentityFixture.PASSWORD);
         var invitationOfB = Json.<String>read(clientB.post("/api/v1/invitations",
-                "{\"name\":\"Joana\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}".formatted(IdentityFixture.uniqueEmail())), "$.id");
+                "{\"name\":\"Joana\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}"
+                        .formatted(IdentityFixture.uniqueEmail())), "$.id");
         var clientA = newClient();
         clientA.login(adminA.email(), IdentityFixture.PASSWORD);
 
@@ -35,7 +36,7 @@ class InvitationIsolationIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldForbidInvitationRoutesWithoutCompanyAdminRole() throws Exception {
+    void shouldHideInvitationRoutesWithoutCompanyAdminRole() throws Exception {
         var platformAdminEmail = IdentityFixture.uniqueEmail();
         identity.platformAdmin(platformAdminEmail);
         var client = newClient();
@@ -43,6 +44,6 @@ class InvitationIsolationIT extends ApiIntegrationTest {
 
         var response = client.get("/api/v1/invitations");
 
-        assertThat(response.getResponse().getStatus()).isEqualTo(403);
+        assertThat(response.getResponse().getStatus()).isEqualTo(404);
     }
 }

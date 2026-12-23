@@ -2,6 +2,8 @@ import type { CompanyRole } from "./session";
 
 export type MemberStatus = "ACTIVE" | "INACTIVE";
 
+export type MemberDepartment = { id: string; name: string };
+
 export type Member = {
   id: string;
   userId: string;
@@ -9,6 +11,7 @@ export type Member = {
   email: string;
   role: CompanyRole;
   status: MemberStatus;
+  departments?: MemberDepartment[];
 };
 
 export type InvitationStatus = "PENDING" | "ACCEPTED" | "EXPIRED" | "REVOKED";
@@ -21,6 +24,7 @@ export type Invitation = {
   status: InvitationStatus;
   createdAt: string;
   expiresAt?: string;
+  departmentIds?: string[];
 };
 
 export type SubscriptionStatus = "TRIAL" | "ACTIVE" | "PAST_DUE" | "SUSPENDED" | "CANCELLED";
@@ -31,6 +35,8 @@ export type Subscription = {
   maxActiveEmployees: number;
   trialEndsOn?: string;
   trialDaysLeft?: number;
+  activeEmployees: number;
+  nearEmployeeLimit: boolean;
 };
 
 export type AppNotification = {

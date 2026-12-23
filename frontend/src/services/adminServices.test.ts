@@ -4,7 +4,7 @@ import { invitation, member, page } from "@/test/fixtures/admin";
 import { server } from "@/test/mocks/server";
 import { problem } from "@/test/mocks/problem";
 import { createInvitation, listInvitations, resendInvitation, revokeInvitation } from "./invitationService";
-import { listAdmins, updateMemberStatus } from "./memberService";
+import { listMembers, updateMemberStatus } from "./memberService";
 import { listUnreadNotifications, markNotificationRead } from "./notificationService";
 import { getSubscription } from "./subscriptionService";
 
@@ -21,7 +21,7 @@ describe("memberService", () => {
   it("should list only the company admins of the requested page", async () => {
     const calls = captureUrl("get", "*/api/v1/members", () => HttpResponse.json(page([member()])));
 
-    const result = await listAdmins(2);
+    const result = await listMembers("COMPANY_ADMIN", 2);
 
     expect(new URL(calls[0] ?? "").searchParams.toString()).toBe("role=COMPANY_ADMIN&page=2");
     expect(result.content).toHaveLength(1);
@@ -50,9 +50,9 @@ describe("admin invitationService", () => {
   it("should list the invitations of the requested page", async () => {
     const calls = captureUrl("get", "*/api/v1/invitations", () => HttpResponse.json(page([invitation()])));
 
-    await listInvitations(1);
+    await listInvitations("COMPANY_ADMIN", 1);
 
-    expect(new URL(calls[0] ?? "").searchParams.get("page")).toBe("1");
+    expect(new URL(calls[0] ?? "").searchParams.toString()).toBe("role=COMPANY_ADMIN&page=1");
   });
 
   it("should create an admin invitation", async () => {
@@ -62,7 +62,7 @@ describe("admin invitationService", () => {
       return HttpResponse.json(invitation(), { status: 201 });
     }));
 
-    await createInvitation({ name: "Ana Lima", email: "ana@posto.com" });
+    await createInvitation({ name: "Ana Lima", email: "ana@posto.com", role: "COMPANY_ADMIN" });
 
     expect(body).toEqual({ name: "Ana Lima", email: "ana@posto.com", role: "COMPANY_ADMIN" });
   });

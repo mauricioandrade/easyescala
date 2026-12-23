@@ -6,6 +6,7 @@ import br.com.easyescala.company.data.CompanyRepository;
 import br.com.easyescala.company.data.Department;
 import br.com.easyescala.company.data.DepartmentRepository;
 import br.com.easyescala.company.data.Establishment;
+import br.com.easyescala.company.data.EstablishmentData;
 import br.com.easyescala.company.data.EstablishmentRepository;
 import br.com.easyescala.shared.cnpj.CnpjValidator;
 import br.com.easyescala.shared.error.BusinessException;
@@ -42,8 +43,9 @@ public class CompanyService {
         var cnpj = validCnpj(newCompany.cnpj());
         var now = clock.instant();
         var company = companies.saveAndFlush(new Company(toData(newCompany, cnpj), now));
-        var establishment = establishments.save(new Establishment(company.getId(), DEFAULT_ESTABLISHMENT_NAME, now));
-        departments.save(new Department(establishment, DEFAULT_DEPARTMENT_NAME, now));
+        var location = new EstablishmentData(DEFAULT_ESTABLISHMENT_NAME, company.getState(), company.getCity());
+        var establishment = establishments.save(Establishment.createDefault(company.getId(), location, now));
+        departments.save(Department.createDefault(establishment, DEFAULT_DEPARTMENT_NAME, now));
         return CompanySummary.from(company);
     }
 

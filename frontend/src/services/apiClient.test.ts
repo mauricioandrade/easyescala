@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { ApiError } from "@/types/apiError";
 import { server } from "@/test/mocks/server";
-import { apiDelete, apiGet, apiPatch, apiPost, apiPut, request } from "./apiClient";
+import { apiDelete, apiGet, apiPatch, apiPost, apiPut, request, requestVersioned } from "./apiClient";
 
 const ORDERS_URL = "/api/v1/things";
 
@@ -119,5 +119,26 @@ describe("apiClient", () => {
 
     expect(response.headers.get("ETag")).toBe('"3"');
     expect(response.data).toEqual({ id: "1" });
+  });
+
+  it("should send If-Match and return the new ETag when the request is versioned", async () => {
+    let ifMatch: string | null = null;
+    server.use(http.put(`*${ORDERS_URL}/1`, ({ request: received }) => {
+      ifMatch = received.headers.get("If-Match");
+      return HttpResponse.json({ id: "1" }, { headers: { ETag: '"4"' } });
+    }));
+
+    const result = await requestVersioned<{ id: string }>("PUT", `${ORDERS_URL}/1`, { body: {}, ifMatch: '"3"' });
+
+    expect(ifMatch).toBe('"3"');
+    expect(result).toEqual({ data: { id: "1" }, etag: '"4"' });
+  });
+
+  it("should reject with the status when the version is stale", async () => {
+    server.use(http.put(`*${ORDERS_URL}/1`, () => HttpResponse.json({ type: "stale-version" }, { status: 412 })));
+
+    const update = requestVersioned("PUT", `${ORDERS_URL}/1`, { body: {}, ifMatch: '"1"' });
+
+    await expect(update).rejects.toMatchObject({ status: 412 });
   });
 });

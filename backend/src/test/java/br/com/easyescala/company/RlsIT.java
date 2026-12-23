@@ -68,7 +68,8 @@ class RlsIT extends IntegrationTest {
         actAsAdminOf(companyA);
 
         assertThatThrownBy(() -> jdbcClient.sql(
-                        "INSERT INTO establishments (id, company_id, name, is_default, created_at) VALUES (?, ?, 'X', false, ?)")
+                        "INSERT INTO establishments (id, company_id, name, state, city, is_default, created_at) "
+                                + "VALUES (?, ?, 'X', 'PE', 'Recife', false, ?)")
                 .params(UUID.randomUUID(), companyB.id(), Timestamp.from(Instant.now())).update())
                 .isInstanceOf(DataAccessException.class);
     }

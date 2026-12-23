@@ -38,6 +38,8 @@ export function subscription(overrides: Partial<Subscription> = {}): Subscriptio
     maxActiveEmployees: 25,
     trialEndsOn: "2027-01-02",
     trialDaysLeft: 12,
+    activeEmployees: 3,
+    nearEmployeeLimit: false,
     ...overrides,
   };
 }

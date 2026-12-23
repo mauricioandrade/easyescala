@@ -13,7 +13,6 @@ export const SelectCompanyView = lazy(() =>
 export const ChangePasswordView = lazy(() =>
   import("./ChangePasswordView").then((module) => ({ default: module.ChangePasswordView })),
 );
-export const HomeView = lazy(() => import("./HomeView").then((module) => ({ default: module.HomeView })));
 export const AdminMembersView = lazy(() =>
   import("./AdminMembersView").then((module) => ({ default: module.AdminMembersView })),
 );
@@ -32,3 +31,24 @@ export const AcceptInvitationView = lazy(() =>
 );
 export const TermsView = lazy(() => import("./TermsView").then((module) => ({ default: module.TermsView })));
 export const PrivacyView = lazy(() => import("./PrivacyView").then((module) => ({ default: module.PrivacyView })));
+export const StructureView = lazy(() =>
+  import("./StructureView").then((module) => ({ default: module.StructureView })),
+);
+export const ManagersView = lazy(() =>
+  import("./ManagersView").then((module) => ({ default: module.ManagersView })),
+);
+export const EmployeeListView = lazy(() =>
+  import("./EmployeeListView").then((module) => ({ default: module.EmployeeListView })),
+);
+export const EmployeeCreateView = lazy(() =>
+  import("./EmployeeCreateView").then((module) => ({ default: module.EmployeeCreateView })),
+);
+export const EmployeeEditView = lazy(() =>
+  import("./EmployeeEditView").then((module) => ({ default: module.EmployeeEditView })),
+);
+export const MyEmployeeView = lazy(() =>
+  import("./MyEmployeeView").then((module) => ({ default: module.MyEmployeeView })),
+);
+export const EmployeeDetailView = lazy(() =>
+  import("./EmployeeDetailView").then((module) => ({ default: module.EmployeeDetailView })),
+);

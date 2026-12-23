@@ -79,7 +79,7 @@ describe("AcceptInvitationView", () => {
     await userEvent.click(screen.getByLabelText("Li e aceito os termos de uso e a política de privacidade."));
     await userEvent.click(screen.getByRole("button", { name: "Criar conta e entrar" }));
 
-    expect(await screen.findByText("Página /")).toBeVisible();
+    expect(await screen.findByText("Página /funcionarios")).toBeVisible();
     expect(body).toEqual({
       password: "girassol-na-janela",
       acceptTerms: true,

@@ -20,6 +20,7 @@ import org.springframework.security.web.csrf.CsrfFilter;
 class SecurityConfig {
 
     private static final String COMPANY_ADMIN = Role.COMPANY_ADMIN.name();
+    private static final String MANAGER = Role.MANAGER.name();
     private static final String[] TENANT_ROLES = {Role.COMPANY_ADMIN.name(), Role.MANAGER.name(), Role.EMPLOYEE.name()};
 
     @Bean
@@ -39,15 +40,20 @@ class SecurityConfig {
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, exception) -> problemWriter.write(response,
                                 HttpStatus.UNAUTHORIZED, "unauthenticated", "Entre para continuar."))
-                        .accessDeniedHandler((request, response, exception) -> problemWriter.write(response,
-                                HttpStatus.FORBIDDEN, "forbidden", "Você não tem permissão para esta ação.")))
+                        .accessDeniedHandler(new HidingAccessDeniedHandler(problemWriter)))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error", "/actuator/health", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/v1/public/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/logout").permitAll()
                         .requestMatchers("/api/v1/auth/**").authenticated()
                         .requestMatchers("/api/v1/platform/**").hasRole(Role.PLATFORM_ADMIN.name())
+                        .requestMatchers(HttpMethod.GET, "/api/v1/subscription").hasAnyRole(COMPANY_ADMIN, MANAGER)
                         .requestMatchers("/api/v1/members/**", "/api/v1/invitations/**", "/api/v1/subscription/**")
+                        .hasRole(COMPANY_ADMIN)
+                        .requestMatchers("/api/v1/employees/**").hasAnyRole(COMPANY_ADMIN, MANAGER)
+                        .requestMatchers("/api/v1/me/**").hasAnyRole(TENANT_ROLES)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasAnyRole(COMPANY_ADMIN, MANAGER)
+                        .requestMatchers("/api/v1/establishments/**", "/api/v1/departments/**")
                         .hasRole(COMPANY_ADMIN)
                         .requestMatchers("/api/v1/notifications/**").hasAnyRole(TENANT_ROLES)
                         .anyRequest().denyAll());

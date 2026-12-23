@@ -4,6 +4,70 @@
  */
 
 export interface paths {
+    "/api/v1/members/{id}/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["changeDepartments"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/establishments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail"];
+        put: operations["update_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["rename"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/password": {
         parameters: {
             query?: never;
@@ -164,6 +228,182 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/establishments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_2"];
+        put?: never;
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/establishments/{id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/establishments/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_3"];
+        put?: never;
+        post: operations["create_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{id}/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["transfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{id}/readmission": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["readmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{id}/invitation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["invite"];
+        delete: operations["revoke"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{id}/dismissal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["dismiss"];
+        delete: operations["cancelDismissal"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOptions"];
+        put?: never;
+        post: operations["create_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments/{id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reactivate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archive_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/logout": {
         parameters: {
             query?: never;
@@ -209,7 +449,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update"];
+        patch: operations["update_2"];
         trace?: never;
     };
     "/api/v1/members/{id}": {
@@ -225,7 +465,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update_1"];
+        patch: operations["update_3"];
         trace?: never;
     };
     "/api/v1/subscription": {
@@ -267,7 +507,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["detail"];
+        get: operations["detail_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -299,7 +539,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["list_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -315,7 +555,39 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["list_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["employee"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/job-titles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["jobTitles"];
         put?: never;
         post?: never;
         delete?: never;
@@ -350,7 +622,23 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["revoke"];
+        delete: operations["revoke_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{id}/transfers/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["cancelPending"];
         options?: never;
         head?: never;
         patch?: never;
@@ -360,6 +648,125 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        UpdateMemberDepartmentsRequestV1: {
+            departmentIds: string[];
+        };
+        MemberDepartmentV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
+        MemberV1: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            userId?: string;
+            name?: string;
+            email?: string;
+            /** @enum {string} */
+            role?: "PLATFORM_ADMIN" | "COMPANY_ADMIN" | "MANAGER" | "EMPLOYEE";
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            departments?: components["schemas"]["MemberDepartmentV1"][];
+        };
+        EstablishmentRequestV1: {
+            name: string;
+            state: string;
+            city: string;
+        };
+        DepartmentV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            /** Format: uuid */
+            establishmentId?: string;
+            archived?: boolean;
+        };
+        EstablishmentV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            state?: string;
+            city?: string;
+            archived?: boolean;
+            departments?: components["schemas"]["DepartmentV1"][];
+        };
+        UpdateEmployeeRequestV1: {
+            name: string;
+            cpf: string;
+            /** Format: email */
+            email?: string;
+            jobTitle: string;
+            /** Format: date */
+            admissionDate: string;
+            weeklyContractHours: number;
+            unhealthy?: boolean;
+            hypersufficient?: boolean;
+        };
+        AssignmentV1: {
+            /** Format: uuid */
+            id?: string;
+            department?: components["schemas"]["DepartmentRefV1"];
+            /** Format: date */
+            startDate?: string;
+        };
+        DepartmentRefV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            /** Format: uuid */
+            establishmentId?: string;
+            establishmentName?: string;
+        };
+        EmployeeDetailV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            cpf?: string;
+            email?: string;
+            jobTitle?: string;
+            weeklyContractHours?: number;
+            unhealthy?: boolean;
+            hypersufficient?: boolean;
+            /** @enum {string} */
+            status?: "ACTIVE" | "FUTURE_ADMISSION" | "DISMISSED";
+            /** Format: date */
+            admissionDate?: string;
+            /** Format: date */
+            scheduledDismissalDate?: string;
+            department?: components["schemas"]["DepartmentRefV1"];
+            pendingTransfer?: components["schemas"]["PendingTransferV1"];
+            appAccess?: string;
+            readOnly?: boolean;
+            history?: components["schemas"]["EmployeeHistoryV1"];
+            warnings?: components["schemas"]["WarningV1"][];
+        };
+        EmployeeHistoryV1: {
+            assignments?: components["schemas"]["AssignmentV1"][];
+            employments?: components["schemas"]["EmploymentV1"][];
+        };
+        EmploymentV1: {
+            /** Format: date */
+            admissionDate?: string;
+            /** Format: date */
+            dismissalDate?: string;
+        };
+        PendingTransferV1: {
+            /** Format: uuid */
+            id?: string;
+            department?: components["schemas"]["DepartmentRefV1"];
+            /** Format: date */
+            startDate?: string;
+        };
+        WarningV1: {
+            code?: string;
+            severity?: string;
+            message?: string;
+            legalSource?: string;
+        };
+        RenameDepartmentRequestV1: {
+            name: string;
+        };
         ChangePasswordRequestV1: {
             currentPassword: string;
             newPassword: string;
@@ -459,6 +866,7 @@ export interface components {
             email: string;
             /** @enum {string} */
             role: "PLATFORM_ADMIN" | "COMPANY_ADMIN" | "MANAGER" | "EMPLOYEE";
+            departmentIds?: string[];
         };
         InvitationV1: {
             /** Format: uuid */
@@ -473,6 +881,43 @@ export interface components {
             createdAt?: string;
             /** Format: date-time */
             expiresAt?: string;
+            departmentIds?: string[];
+        };
+        CreateEmployeeRequestV1: {
+            name: string;
+            cpf: string;
+            /** Format: email */
+            email?: string;
+            jobTitle: string;
+            /** Format: date */
+            admissionDate: string;
+            /** Format: uuid */
+            departmentId: string;
+            weeklyContractHours: number;
+            unhealthy?: boolean;
+            hypersufficient?: boolean;
+            sendInvitation?: boolean;
+        };
+        TransferRequestV1: {
+            /** Format: uuid */
+            departmentId: string;
+            /** Format: date */
+            startDate: string;
+        };
+        ReadmissionRequestV1: {
+            /** Format: date */
+            admissionDate: string;
+            /** Format: uuid */
+            departmentId: string;
+        };
+        DismissalRequestV1: {
+            /** Format: date */
+            dismissalDate: string;
+        };
+        DepartmentRequestV1: {
+            /** Format: uuid */
+            establishmentId: string;
+            name: string;
         };
         LoginRequestV1: {
             /** Format: email */
@@ -493,18 +938,6 @@ export interface components {
             /** @enum {string} */
             status: "ACTIVE" | "INACTIVE";
         };
-        MemberV1: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            userId?: string;
-            name?: string;
-            email?: string;
-            /** @enum {string} */
-            role?: "PLATFORM_ADMIN" | "COMPANY_ADMIN" | "MANAGER" | "EMPLOYEE";
-            /** @enum {string} */
-            status?: "ACTIVE" | "INACTIVE";
-        };
         SubscriptionV1: {
             /** @enum {string} */
             status?: "TRIAL" | "ACTIVE" | "PAST_DUE" | "SUSPENDED" | "CANCELLED";
@@ -515,6 +948,9 @@ export interface components {
             trialEndsOn?: string;
             /** Format: int32 */
             trialDaysLeft?: number;
+            /** Format: int64 */
+            activeEmployees?: number;
+            nearEmployeeLimit?: boolean;
         };
         InvitationPreviewV1: {
             companyName?: string;
@@ -615,6 +1051,19 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        MyEmployeeV1: {
+            name?: string;
+            jobTitle?: string;
+            department?: components["schemas"]["RefV1"];
+            establishment?: components["schemas"]["RefV1"];
+            /** @enum {string} */
+            status?: "ACTIVE" | "FUTURE_ADMISSION" | "DISMISSED";
+        };
+        RefV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
         PageResponseInvitationV1: {
             content?: components["schemas"]["InvitationV1"][];
             /** Format: int32 */
@@ -626,6 +1075,50 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        PageResponseEstablishmentV1: {
+            content?: components["schemas"]["EstablishmentV1"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        EmployeeSummaryV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            maskedCpf?: string;
+            jobTitle?: string;
+            department?: components["schemas"]["RefV1"];
+            establishment?: components["schemas"]["RefV1"];
+            /** @enum {string} */
+            status?: "ACTIVE" | "FUTURE_ADMISSION" | "DISMISSED";
+            /** Format: date */
+            scheduledDismissalDate?: string;
+            appAccess?: string;
+        };
+        PageResponseEmployeeSummaryV1: {
+            content?: components["schemas"]["EmployeeSummaryV1"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        DepartmentOptionV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            /** Format: uuid */
+            establishmentId?: string;
+            establishmentName?: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -635,6 +1128,134 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    changeDepartments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMemberDepartmentsRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MemberV1"];
+                };
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EstablishmentRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstablishmentV1"];
+                };
+            };
+        };
+    };
+    detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEmployeeRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    rename: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameDepartmentRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DepartmentV1"];
+                };
+            };
+        };
+    };
     changePassword: {
         parameters: {
             query?: never;
@@ -867,6 +1488,7 @@ export interface operations {
         parameters: {
             query: {
                 status?: "PENDING" | "ACCEPTED" | "EXPIRED" | "REVOKED";
+                role?: "PLATFORM_ADMIN" | "COMPANY_ADMIN" | "MANAGER" | "EMPLOYEE";
                 pageable: components["schemas"]["Pageable"];
             };
             header?: never;
@@ -932,6 +1554,385 @@ export interface operations {
             };
         };
     };
+    list_2: {
+        parameters: {
+            query: {
+                status?: "ACTIVE" | "ARCHIVED";
+                pageable: components["schemas"]["Pageable"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseEstablishmentV1"];
+                };
+            };
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EstablishmentRequestV1"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstablishmentV1"];
+                };
+            };
+        };
+    };
+    reactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstablishmentV1"];
+                };
+            };
+        };
+    };
+    archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstablishmentV1"];
+                };
+            };
+        };
+    };
+    list_3: {
+        parameters: {
+            query: {
+                q?: string;
+                establishmentId?: string;
+                departmentId?: string;
+                status?: "CURRENT" | "DISMISSED";
+                pageable: components["schemas"]["Pageable"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseEmployeeSummaryV1"];
+                };
+            };
+        };
+    };
+    create_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEmployeeRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    transfer: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    readmit: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadmissionRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    dismiss: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissalRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    cancelDismissal: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
+            };
+        };
+    };
+    listOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DepartmentOptionV1"][];
+                };
+            };
+        };
+    };
+    create_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DepartmentRequestV1"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DepartmentV1"];
+                };
+            };
+        };
+    };
+    reactivate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DepartmentV1"];
+                };
+            };
+        };
+    };
+    archive_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DepartmentV1"];
+                };
+            };
+        };
+    };
     logout: {
         parameters: {
             query?: never;
@@ -974,7 +1975,7 @@ export interface operations {
             };
         };
     };
-    update: {
+    update_2: {
         parameters: {
             query?: never;
             header?: {
@@ -1002,7 +2003,7 @@ export interface operations {
             };
         };
     };
-    update_1: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1070,7 +2071,7 @@ export interface operations {
             };
         };
     };
-    detail: {
+    detail_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -1116,7 +2117,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_4: {
         parameters: {
             query: {
                 unread?: boolean;
@@ -1139,7 +2140,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_5: {
         parameters: {
             query: {
                 role?: "PLATFORM_ADMIN" | "COMPANY_ADMIN" | "MANAGER" | "EMPLOYEE";
@@ -1159,6 +2160,48 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PageResponseMemberV1"];
+                };
+            };
+        };
+    };
+    employee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MyEmployeeV1"];
+                };
+            };
+        };
+    };
+    jobTitles: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string[];
                 };
             };
         };
@@ -1183,7 +2226,7 @@ export interface operations {
             };
         };
     };
-    revoke: {
+    revoke_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -1200,6 +2243,30 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    cancelPending: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeDetailV1"];
+                };
             };
         };
     };

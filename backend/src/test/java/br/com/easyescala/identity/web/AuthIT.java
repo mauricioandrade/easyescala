@@ -124,7 +124,7 @@ class AuthIT extends ApiIntegrationTest {
         var asMember = member.get("/api/v1/platform/companies-that-do-not-exist");
 
         assertThat(asAdmin.getResponse().getStatus()).isEqualTo(404);
-        assertThat(asMember.getResponse().getStatus()).isEqualTo(403);
+        assertThat(asMember.getResponse().getStatus()).isEqualTo(404);
     }
 
     @Test

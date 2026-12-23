@@ -23,11 +23,11 @@ describe("App", () => {
     expect(await screen.findByRole("heading", { name: "Entrar" })).toBeVisible();
   });
 
-  it("should open the start page for a logged in company admin", async () => {
+  it("should open the employees page when a logged in company admin opens the start page", async () => {
     window.history.pushState({}, "", "/");
 
     render(<App />);
 
-    expect(await screen.findByRole("heading", { name: "Olá, Maria" })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "Funcionários" })).toBeVisible();
   });
 });

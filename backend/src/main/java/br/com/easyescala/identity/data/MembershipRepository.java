@@ -2,6 +2,7 @@ package br.com.easyescala.identity.data;
 
 import br.com.easyescala.shared.tenant.Role;
 import jakarta.persistence.LockModeType;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -16,6 +17,8 @@ public interface MembershipRepository extends JpaRepository<Membership, UUID> {
     List<Membership> findByUserIdAndStatus(UUID userId, MembershipStatus status);
 
     Optional<Membership> findByCompanyIdAndUserId(UUID companyId, UUID userId);
+
+    List<Membership> findByCompanyIdAndUserIdIn(UUID companyId, Collection<UUID> userIds);
 
     Optional<Membership> findByCompanyIdAndUserIdAndStatus(UUID companyId, UUID userId, MembershipStatus status);
 

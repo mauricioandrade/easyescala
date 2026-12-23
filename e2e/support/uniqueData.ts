@@ -23,3 +23,19 @@ export function uniqueEmail(prefix: string): string {
 }
 
 export const STRONG_PASSWORD = "Escala-forte-2026-e2e";
+
+const CPF_BASE_LENGTH = 9;
+const CPF_FIRST_WEIGHT = 10;
+
+function cpfDigit(digits: number[]): number {
+  const firstWeight = CPF_FIRST_WEIGHT + digits.length - CPF_BASE_LENGTH;
+  const sum = digits.reduce((total, digit, index) => total + digit * (firstWeight - index), 0);
+  const remainder = (sum * CPF_FIRST_WEIGHT) % MODULUS;
+  return remainder === CPF_FIRST_WEIGHT ? 0 : remainder;
+}
+
+export function uniqueCpf(): string {
+  const base = Array.from({ length: CPF_BASE_LENGTH }, () => randomInt(10));
+  const first = cpfDigit(base);
+  return [...base, first, cpfDigit([...base, first])].join("");
+}

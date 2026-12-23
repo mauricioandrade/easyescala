@@ -1,8 +1,11 @@
 import { http, HttpResponse, type HttpHandler } from "msw";
+import { problem } from "./problem";
 import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
 import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
+import { EMPLOYEE_ETAG, employeeDetail, employeeSummary } from "@/test/fixtures/employee";
 import { companyAdminSession } from "@/test/fixtures/session";
+import { department, departmentOption, establishment } from "@/test/fixtures/structure";
 
 export const handlers: HttpHandler[] = [
   http.get("*/api/v1/auth/session", () => HttpResponse.json(companyAdminSession())),
@@ -15,6 +18,7 @@ export const handlers: HttpHandler[] = [
   http.post("*/api/v1/public/password-resets/:token", () => new HttpResponse(null, { status: 204 })),
   http.get("*/api/v1/public/invitations/:token", () => HttpResponse.json(invitationPreview())),
   http.post("*/api/v1/public/invitations/:token/accept", () => HttpResponse.json(companyAdminSession())),
+  http.get("*/api/v1/me/employee", () => problem(404, "not-found", "Não encontrado.")),
   http.get("*/api/v1/subscription", () => HttpResponse.json(subscription())),
   http.get("*/api/v1/notifications", () => HttpResponse.json(page([]))),
   http.post("*/api/v1/notifications/:id/read", () => new HttpResponse(null, { status: 204 })),
@@ -34,4 +38,20 @@ export const handlers: HttpHandler[] = [
     HttpResponse.json(page([subscriptionChange()]))),
   http.post("*/api/v1/platform/companies/:id/admin-invitation/resend", () =>
     HttpResponse.json(companyDetail().firstAdminInvitation)),
+  http.get("*/api/v1/establishments", () => HttpResponse.json(page([establishment()]))),
+  http.post("*/api/v1/establishments", () => HttpResponse.json(establishment(), { status: 201 })),
+  http.put("*/api/v1/establishments/:id", () => HttpResponse.json(establishment())),
+  http.post("*/api/v1/establishments/:id/archive", () => HttpResponse.json(establishment({ archived: true }))),
+  http.post("*/api/v1/establishments/:id/reactivate", () => HttpResponse.json(establishment())),
+  http.get("*/api/v1/departments", () => HttpResponse.json([departmentOption()])),
+  http.post("*/api/v1/departments", () => HttpResponse.json(department(), { status: 201 })),
+  http.put("*/api/v1/departments/:id", () => HttpResponse.json(department())),
+  http.post("*/api/v1/departments/:id/archive", () => HttpResponse.json(department({ archived: true }))),
+  http.post("*/api/v1/departments/:id/reactivate", () => HttpResponse.json(department())),
+  http.get("*/api/v1/employees", () => HttpResponse.json(page([employeeSummary()]))),
+  http.get("*/api/v1/employees/job-titles", () => HttpResponse.json(["Frentista", "Caixa"])),
+  http.post("*/api/v1/employees", () =>
+    HttpResponse.json(employeeDetail(), { status: 201, headers: { ETag: EMPLOYEE_ETAG } })),
+  http.get("*/api/v1/employees/:id", () => HttpResponse.json(employeeDetail(), { headers: { ETag: EMPLOYEE_ETAG } })),
+  http.put("*/api/v1/employees/:id", () => HttpResponse.json(employeeDetail(), { headers: { ETag: '"4"' } })),
 ];

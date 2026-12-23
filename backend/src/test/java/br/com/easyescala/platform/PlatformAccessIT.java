@@ -29,14 +29,14 @@ class PlatformAccessIT extends ApiIntegrationTest {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("platformRoutes")
-    void shouldForbidCompanyAdminOnPlatformRoutes(String route) throws Exception {
+    void shouldHidePlatformRoutesFromCompanyAdmin(String route) throws Exception {
         var admin = identity.companyAdmin();
         var client = newClient();
         client.login(admin.email(), IdentityFixture.PASSWORD);
 
         var result = call(client, route);
 
-        assertThat(result.getResponse().getStatus()).isEqualTo(403);
+        assertThat(result.getResponse().getStatus()).isEqualTo(404);
     }
 
     @ParameterizedTest(name = "{0}")

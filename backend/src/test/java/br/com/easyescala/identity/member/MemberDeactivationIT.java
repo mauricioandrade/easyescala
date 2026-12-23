@@ -60,7 +60,8 @@ class MemberDeactivationIT extends ApiIntegrationTest {
         var otherClient = newClient();
         otherClient.login(other.email(), IdentityFixture.PASSWORD);
         var invitationId = Json.<String>read(otherClient.post("/api/v1/invitations",
-                "{\"name\":\"Ana\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}".formatted(IdentityFixture.uniqueEmail())), "$.id");
+                "{\"name\":\"Ana\",\"email\":\"%s\",\"role\":\"COMPANY_ADMIN\"}"
+                        .formatted(IdentityFixture.uniqueEmail())), "$.id");
 
         var response = adminClient.patch("/api/v1/members/" + membershipId(other.userId()), INACTIVE);
 
@@ -68,9 +69,9 @@ class MemberDeactivationIT extends ApiIntegrationTest {
         assertThat(Json.<String>read(response, "$.status")).isEqualTo("INACTIVE");
         assertThat(otherClient.get("/api/v1/invitations").getResponse().getStatus()).isEqualTo(401);
         assertThat(invitationStatus(UUID.fromString(invitationId))).isEqualTo("REVOKED");
-        var relogin = newClient();
-        relogin.login(other.email(), IdentityFixture.PASSWORD);
-        assertThat(relogin.get("/api/v1/invitations").getResponse().getStatus()).isEqualTo(403);
+        var relogin = newClient().login(other.email(), IdentityFixture.PASSWORD);
+        assertThat(relogin.getResponse().getStatus()).isEqualTo(401);
+        assertThat(Json.<String>read(relogin, "$.type")).endsWith("/access-ended");
     }
 
     @Test

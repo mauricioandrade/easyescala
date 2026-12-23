@@ -23,8 +23,20 @@ public record AccessScope(UUID userId, UUID companyId, Role role, Set<UUID> depa
         return new AccessScope(userId, companyId, Role.COMPANY_ADMIN, Set.of());
     }
 
+    public static AccessScope manager(UUID userId, UUID companyId, Set<UUID> departmentIds) {
+        return new AccessScope(userId, companyId, Role.MANAGER, departmentIds);
+    }
+
     public boolean isPlatformAdmin() {
         return role == Role.PLATFORM_ADMIN;
+    }
+
+    public boolean allDepartments() {
+        return role == Role.COMPANY_ADMIN;
+    }
+
+    public boolean canAccessDepartment(UUID departmentId) {
+        return allDepartments() || departmentIds.contains(departmentId);
     }
 
     public UUID requireCompanyId() {

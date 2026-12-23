@@ -49,6 +49,12 @@ public class IdentityFixture {
         return save(User.member(email, "Maria Teste", Instant.now()));
     }
 
+    public User activeMember(String email) {
+        var user = member(email);
+        grant(CompanyFixture.create(companyService).id(), user.getId(), Role.EMPLOYEE);
+        return user;
+    }
+
     public User platformAdmin(String email) {
         return save(User.platformAdmin(email, "Admin Plataforma", Instant.now()));
     }

@@ -34,6 +34,11 @@ public class ApiClient {
         return perform(MockMvcRequestBuilders.post(path).contentType(MediaType.APPLICATION_JSON).content(json), true);
     }
 
+    public MvcResult post(String path, String json, HttpHeaders headers) throws Exception {
+        return perform(MockMvcRequestBuilders.post(path).contentType(MediaType.APPLICATION_JSON).headers(headers)
+                .content(json), true);
+    }
+
     public MvcResult postWithoutCsrf(String path, String json) throws Exception {
         return perform(MockMvcRequestBuilders.post(path).contentType(MediaType.APPLICATION_JSON).content(json), false);
     }
@@ -51,8 +56,17 @@ public class ApiClient {
         return perform(MockMvcRequestBuilders.delete(path), true);
     }
 
+    public MvcResult delete(String path, HttpHeaders headers) throws Exception {
+        return perform(MockMvcRequestBuilders.delete(path).headers(headers), true);
+    }
+
     public MvcResult put(String path, String json) throws Exception {
         return perform(MockMvcRequestBuilders.put(path).contentType(MediaType.APPLICATION_JSON).content(json), true);
+    }
+
+    public MvcResult put(String path, String json, HttpHeaders headers) throws Exception {
+        return perform(MockMvcRequestBuilders.put(path).contentType(MediaType.APPLICATION_JSON).headers(headers)
+                .content(json), true);
     }
 
     public MvcResult login(String email, String password) throws Exception {

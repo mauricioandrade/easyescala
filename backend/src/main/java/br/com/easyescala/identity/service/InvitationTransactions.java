@@ -1,8 +1,6 @@
 package br.com.easyescala.identity.service;
 
 import br.com.easyescala.identity.data.Invitation;
-import br.com.easyescala.identity.data.Membership;
-import br.com.easyescala.identity.data.MembershipRepository;
 import br.com.easyescala.identity.data.TermsAcceptance;
 import br.com.easyescala.identity.data.TermsAcceptanceRepository;
 import br.com.easyescala.identity.data.User;
@@ -26,16 +24,16 @@ class InvitationTransactions {
 
     private final InvitationLookup lookup;
     private final UserRepository users;
-    private final MembershipRepository memberships;
+    private final InvitationMemberships memberships;
     private final TermsAcceptanceRepository termsAcceptances;
     private final PasswordPolicy passwordPolicy;
     private final PasswordEncoder passwordEncoder;
     private final AuditLog auditLog;
     private final Clock clock;
 
-    InvitationTransactions(InvitationLookup lookup, UserRepository users, MembershipRepository memberships,
-            TermsAcceptanceRepository termsAcceptances, PasswordPolicy passwordPolicy, PasswordEncoder passwordEncoder,
-            AuditLog auditLog, Clock clock) {
+    InvitationTransactions(InvitationLookup lookup, UserRepository users, InvitationMemberships memberships,
+            TermsAcceptanceRepository termsAcceptances,
+            PasswordPolicy passwordPolicy, PasswordEncoder passwordEncoder, AuditLog auditLog, Clock clock) {
         this.lookup = lookup;
         this.users = users;
         this.memberships = memberships;
@@ -52,11 +50,8 @@ class InvitationTransactions {
         var user = users.findByEmail(invitation.getEmail())
                 .map(existing -> requireSameLoggedUser(existing, acceptance.sessionUserId()))
                 .orElseGet(() -> newUser(invitation, acceptance.password()));
-        if (memberships.findByCompanyIdAndUserId(invitation.getCompanyId(), user.getId()).isPresent()) {
-            throw new BusinessException(HttpStatus.CONFLICT, "already-member", "Esta pessoa já tem acesso à empresa.");
-        }
         var now = clock.instant();
-        memberships.save(new Membership(invitation.getCompanyId(), user.getId(), invitation.getRole(), now));
+        memberships.join(invitation, user.getId(), now);
         termsAcceptances.save(new TermsAcceptance(user.getId(), acceptance.termsVersion(), acceptance.privacyVersion(),
                 now));
         invitation.accept(user.getId(), now);

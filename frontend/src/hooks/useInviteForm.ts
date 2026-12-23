@@ -15,7 +15,7 @@ export function useInviteForm(onDone: () => void): FormState<InviteValues> & { r
   const form = useForm<InviteValues>({ resolver: zodResolver(inviteSchema), defaultValues: { name: "", email: "" } });
   const create = useCreateInvitation();
   const onSubmit = form.handleSubmit((values) =>
-    create.mutate(values, {
+    create.mutate({ ...values, role: "COMPANY_ADMIN" }, {
       onSuccess: (invitation) => {
         toast.success(`Convite enviado para ${invitation.email}.`);
         form.reset();

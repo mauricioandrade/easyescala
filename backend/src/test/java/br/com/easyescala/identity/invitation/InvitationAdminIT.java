@@ -113,8 +113,8 @@ class InvitationAdminIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldRejectRolesOtherThanCompanyAdmin() throws Exception {
-        var response = invite(IdentityFixture.uniqueEmail(), Role.MANAGER.name());
+    void shouldRejectEmployeeRoleOnAdminInvitations() throws Exception {
+        var response = invite(IdentityFixture.uniqueEmail(), Role.EMPLOYEE.name());
 
         assertThat(response.getResponse().getStatus()).isEqualTo(422);
         assertThat(Json.<String>read(response, "$.type")).endsWith("/role-not-allowed");

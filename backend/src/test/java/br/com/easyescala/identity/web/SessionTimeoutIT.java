@@ -22,7 +22,7 @@ class SessionTimeoutIT extends ApiIntegrationTest {
     @Test
     void shouldExpireSessionAfterEightHoursWithoutUse() throws Exception {
         var email = IdentityFixture.uniqueEmail();
-        var user = identity.member(email);
+        var user = identity.activeMember(email);
         var client = newClient();
         client.login(email, IdentityFixture.PASSWORD);
         var principal = user.getId().toString();
