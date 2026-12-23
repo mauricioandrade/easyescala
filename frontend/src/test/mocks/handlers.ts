@@ -4,7 +4,7 @@ import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
 import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
 import { EMPLOYEE_ETAG, employeeDetail, employeeSummary } from "@/test/fixtures/employee";
-import { SETTINGS_ETAG, scheduleSettings, shift } from "@/test/fixtures/schedule";
+import { PATTERN_TEMPLATES, schedulePattern, SETTINGS_ETAG, scheduleSettings, shift } from "@/test/fixtures/schedule";
 import { companyAdminSession } from "@/test/fixtures/session";
 import { department, departmentOption, establishment } from "@/test/fixtures/structure";
 
@@ -64,4 +64,10 @@ export const handlers: HttpHandler[] = [
   http.put("*/api/v1/shifts/:id", () => HttpResponse.json(shift({ version: 1 }))),
   http.post("*/api/v1/shifts/:id/archive", () => HttpResponse.json(shift({ archived: true }))),
   http.post("*/api/v1/shifts/:id/reactivate", () => HttpResponse.json(shift())),
+  http.get("*/api/v1/schedule-patterns", () => HttpResponse.json([schedulePattern()])),
+  http.get("*/api/v1/schedule-patterns/templates", () => HttpResponse.json(PATTERN_TEMPLATES)),
+  http.post("*/api/v1/schedule-patterns", () => HttpResponse.json(schedulePattern(), { status: 201 })),
+  http.put("*/api/v1/schedule-patterns/:id", () => HttpResponse.json(schedulePattern({ version: 3 }))),
+  http.post("*/api/v1/schedule-patterns/:id/archive", () => HttpResponse.json(schedulePattern({ archived: true }))),
+  http.post("*/api/v1/schedule-patterns/:id/reactivate", () => HttpResponse.json(schedulePattern())),
 ];

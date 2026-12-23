@@ -1,7 +1,7 @@
 import type { Shift } from "@/types/schedule";
 import { shiftHours } from "@/utils/shiftRules";
 import { type Column, DataTable } from "../DataTable";
-import { ShiftArchiveButton } from "./ShiftArchiveButton";
+import { ArchiveButton } from "./ArchiveButton";
 import { ShiftDialog } from "./ShiftDialog";
 
 type ShiftListProps = { shifts: Shift[]; onToggleArchive: (shift: Shift) => void };
@@ -18,7 +18,8 @@ function columns(onToggleArchive: (shift: Shift) => void): Column<Shift>[] {
     { key: "actions", header: "Ações", render: (shift) => (
       <div className="flex gap-2">
         {!shift.archived && <ShiftDialog shift={shift} />}
-        <ShiftArchiveButton shift={shift} onToggleArchive={onToggleArchive} />
+        <ArchiveButton itemName={`turno ${shift.code}`} archived={shift.archived}
+          onClick={() => onToggleArchive(shift)} />
       </div>
     ) },
   ];

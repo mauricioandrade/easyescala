@@ -17,3 +17,21 @@ export type Shift = {
 };
 
 export type ShiftInput = Omit<Shift, "id" | "archived" | "version">;
+
+export type SchedulePattern = {
+  id: string;
+  name: string;
+  twelveByThirtySix: boolean;
+  positions: (string | null)[];
+  archived: boolean;
+  version: number;
+};
+
+export type SchedulePatternInput = Omit<SchedulePattern, "id" | "archived" | "version">;
+
+export type PatternTemplate = {
+  key: string;
+  name: string;
+  twelveByThirtySix: boolean;
+  positions: ("WORK" | "REST")[];
+};

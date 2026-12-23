@@ -1,4 +1,4 @@
-import type { ScheduleSettings, Shift } from "@/types/schedule";
+import type { PatternTemplate, SchedulePattern, ScheduleSettings, Shift } from "@/types/schedule";
 
 export const SETTINGS_ETAG = '"0"';
 
@@ -22,3 +22,16 @@ export function shift(overrides: Partial<Shift> = {}): Shift {
 export function scheduleSettings(overrides: Partial<ScheduleSettings> = {}): ScheduleSettings {
   return { weekStart: "MONDAY", commerce: false, ...overrides };
 }
+
+export function schedulePattern(overrides: Partial<SchedulePattern> = {}): SchedulePattern {
+  return {
+    id: "p-1", name: "Frentistas", twelveByThirtySix: false, positions: ["s-1", "s-1", null], archived: false,
+    version: 2, ...overrides,
+  };
+}
+
+export const PATTERN_TEMPLATES: PatternTemplate[] = [
+  { key: "5x2", name: "5x2", twelveByThirtySix: false,
+    positions: ["WORK", "WORK", "WORK", "WORK", "WORK", "REST", "REST"] },
+  { key: "12x36", name: "12x36", twelveByThirtySix: true, positions: ["WORK", "REST"] },
+];

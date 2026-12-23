@@ -31,14 +31,18 @@ Admin cria e edita padrões numa fila de posições (turno ou folga), partindo d
 
 ## Testes
 
-- [ ] PatternEditor.test: criar a partir de 12x36 (2 posições); trocar posição; remover; erro de padrão em uso; teclado
+- [x] PatternEditor.test: criar a partir de 12x36 (2 posições); trocar posição; remover; erro de padrão em uso; teclado
 
 ## Critérios de pronto
 
-- [ ] RF-04 e RF-05 atendidos na tela
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-04 e RF-05 atendidos na tela
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Nenhuma.
+- Feito:
+  - `usePatterns`, `usePatternActions`, `usePatternForm`, `utils/patternRules.ts` e os componentes `Pattern*`. O modelo só tem trabalho/folga, então a tela pede também o turno que preenche os dias de trabalho.
+  - Turno arquivado que um padrão ainda usa aparece como "Turno arquivado" no seletor e "?" na lista.
+  - `ShiftArchiveButton` virou `ArchiveButton`, comum a turnos e padrões; `LabeledSelect` serve aos seletores fora de formulário (tarefa 19).
