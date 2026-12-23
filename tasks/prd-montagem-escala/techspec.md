@@ -164,9 +164,12 @@ Violation(code, severity, employeeId?, dates, facts, legalSource, known)
 
 ## 4. Modelo de dados
 
-Migrations (criadas por mim; você aplica):
-- `V10__labor_policy_parameters_and_holidays.sql` (company)
-- `V11__create_scheduling.sql`
+Migrations (criadas por mim; você aplica), uma por tarefa (ajuste do `criar-tasks`):
+- `V10__labor_policy_parameters.sql` (company)
+- `V11__create_holidays.sql` (company)
+- `V12__create_schedule_configuration.sql`
+- `V13__create_pattern_assignments.sql`
+- `V14__create_monthly_schedules.sql`
 
 Todas as tabelas de tenant têm `company_id`, RLS (`ENABLE` + `FORCE` + policy pela `app.company_id`, como no `V9`) e `version` onde há `ETag`.
 
