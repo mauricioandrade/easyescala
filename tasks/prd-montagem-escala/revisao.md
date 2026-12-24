@@ -66,3 +66,10 @@ Testes novos: `ElsewhereDaysRulesTest`, `ScheduleElsewhereIT`, `SchedulingIsolat
 Verificações depois das correções: `./mvnw verify` passou e o E2E passou (5/5), também com a data de hoje simulada em 01/03/2027. O frontend não mudou, por isso os testes dele não foram rodados de novo.
 
 **Veredito: pronto para PR.** As 11 sugestões seguem abertas; da lista de linhas longas, só a do `ContextBuilder` foi resolvida.
+
+## Decisões do usuário (2026-12-24)
+
+- **Aviso conhecido:** continua valendo para regra + funcionários, em qualquer ocorrência, mesmo mais grave que a aceita. A visão (§5) e o `domain.md` (§4) foram alinhados a isso.
+- **Padrão com turno arquivado:** continua como está. O padrão segue gerando dias com o turno, e só pode ser salvo depois de trocar o turno arquivado.
+
+Com isso, três sugestões estão encerradas sem mudança de código (`KnownWarning.java`, `DraftGenerator.java` e `PatternService.java`). Restam 8 abertas.
