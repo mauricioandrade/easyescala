@@ -28,6 +28,9 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 22 | Frontend: edição na grade (seleção, valores, café, regerar) | 14, 21 | sim (com 20) | feita |
 | 23 | Frontend: publicar, avisos conhecidos e fila do feriado | 15, 16, 22 | não | feita |
 | 24 | E2E do fluxo principal | 17 a 23 | não | feita |
+| 25 | Correção do QA: avisar quando não há escala do mês anterior | 24 | sim (com 27) | pendente |
+| 26 | Correção do QA: item do painel de problemas leva à célula | 25 | não | pendente |
+| 27 | Correção do QA: campo "Turno do modelo" dentro da caixa | 24 | sim (com 25) | pendente |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 
@@ -41,5 +44,7 @@ Status possíveis: pendente · em andamento · feita · bloqueada
 - **Onda 6:** 20, 22
 - **Onda 7:** 23
 - **Onda 8:** 24 (E2E)
+- **Onda 9 (bugs do `qa.md`):** 25, 27
+- **Onda 10 (bugs do `qa.md`):** 26, com o E2E atualizado
 
 Migrations: V10 (tarefa 1), V11 (2), V12 (4), V13 (7), V14 (13), V15 (turno de 24 h), V16 (jornada diária). Todas aplicadas no banco local em 2026-12-24.
