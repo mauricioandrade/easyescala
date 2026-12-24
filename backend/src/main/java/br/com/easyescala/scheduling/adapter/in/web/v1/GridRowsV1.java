@@ -36,14 +36,15 @@ final class GridRowsV1 {
                 .map(date -> byDate.containsKey(date) ? cell(byDate.get(date)) : locked(member, date)).toList();
         return new GridRowV1(member.employeeId(), member.name(), member.jobTitle(),
                 view.month().staff().patternNameOf(member).orElse(null), cells,
-                totals(PlannedTotals.of(view.context(), days)));
+                totals(PlannedTotals.of(view.context(), days)),
+                view.holidayBalances().get(member.employeeId()).owedDays());
     }
 
     private static GridCellV1 locked(StaffMember member, LocalDate date) {
         return new GridCellV1(date, null, null, null, null, null, member.lockedDays().get(date));
     }
 
-    private static GridCellV1 cell(DayAssignment day) {
+    static GridCellV1 cell(DayAssignment day) {
         if (!day.isWork()) {
             return new GridCellV1(day.date(), day.kind(), null, null, null, null, null);
         }

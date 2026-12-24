@@ -31,7 +31,7 @@ record ScheduleGridV1(ScheduleDepartmentV1 department, YearMonth month, Schedule
     }
 
     record GridRowV1(UUID employeeId, String name, String jobTitle, String patternName, List<GridCellV1> cells,
-            GridTotalsV1 totals) {
+            GridTotalsV1 totals, int holidayBalance) {
     }
 
     /**

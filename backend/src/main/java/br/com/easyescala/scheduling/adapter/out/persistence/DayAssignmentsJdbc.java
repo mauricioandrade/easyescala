@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 class DayAssignmentsJdbc {
 
-    private static final String SELECT = "SELECT d.id, s.department_id, d.employee_id, d.date, d.kind, d.shift_id, "
+    static final String SELECT = "SELECT d.id, s.department_id, d.employee_id, d.date, d.kind, d.shift_id, "
             + "d.break_start, d.break_minutes, w.start_at, w.end_at FROM day_assignments d "
             + "JOIN monthly_schedules s ON s.id = d.schedule_id "
             + "LEFT JOIN work_segments w ON w.day_assignment_id = d.id WHERE d.company_id = :companyId ";

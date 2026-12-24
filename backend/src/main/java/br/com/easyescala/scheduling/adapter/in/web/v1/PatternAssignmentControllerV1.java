@@ -1,6 +1,7 @@
 package br.com.easyescala.scheduling.adapter.in.web.v1;
 
 import br.com.easyescala.scheduling.application.port.in.AssignPatternUseCase;
+import br.com.easyescala.scheduling.application.port.in.PreviewAssignmentUseCase;
 import br.com.easyescala.shared.tenant.AccessScope;
 import br.com.easyescala.shared.tenant.TenantContext;
 import jakarta.validation.Valid;
@@ -20,9 +21,11 @@ import org.springframework.web.bind.annotation.RestController;
 class PatternAssignmentControllerV1 {
 
     private final AssignPatternUseCase assignments;
+    private final PreviewAssignmentUseCase previews;
 
-    PatternAssignmentControllerV1(AssignPatternUseCase assignments) {
+    PatternAssignmentControllerV1(AssignPatternUseCase assignments, PreviewAssignmentUseCase previews) {
         this.assignments = assignments;
+        this.previews = previews;
     }
 
     @GetMapping
@@ -34,6 +37,11 @@ class PatternAssignmentControllerV1 {
     @ResponseStatus(HttpStatus.CREATED)
     PatternAssignmentV1 assign(@PathVariable UUID employeeId, @Valid @RequestBody PatternAssignmentRequestV1 body) {
         return PatternAssignmentV1.from(assignments.assign(scope(), body.toNewAssignment(employeeId)));
+    }
+
+    @PostMapping("/preview")
+    AssignmentPreviewV1 preview(@PathVariable UUID employeeId, @Valid @RequestBody PatternAssignmentRequestV1 body) {
+        return AssignmentPreviewV1.from(previews.preview(scope(), body.toNewAssignment(employeeId)));
     }
 
     private static AccessScope scope() {

@@ -34,6 +34,17 @@ public record HolidayBalance(HolidayOpening opening, List<Entry> entries) {
         return informed + Math.toIntExact(counted);
     }
 
+    public boolean hasWorkedOn(LocalDate holiday) {
+        return entries.contains(new Entry(holiday, EntryType.HOLIDAY_WORKED));
+    }
+
+    /**
+     * The balance as it was at the start of the date.
+     */
+    public HolidayBalance before(LocalDate date) {
+        return new HolidayBalance(opening, entries.stream().filter(entry -> entry.date().isBefore(date)).toList());
+    }
+
     private static Stream<Entry> entryOf(HolidayRecord record, DayAssignment day) {
         if (record.isOwed(day)) {
             return Stream.of(new Entry(day.date(), EntryType.HOLIDAY_WORKED));

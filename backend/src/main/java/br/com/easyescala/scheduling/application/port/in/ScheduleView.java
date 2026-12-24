@@ -4,15 +4,22 @@ import br.com.easyescala.scheduling.domain.MonthlySchedule;
 import br.com.easyescala.scheduling.domain.ScheduleContext;
 import br.com.easyescala.scheduling.domain.ScheduleMonth;
 import br.com.easyescala.scheduling.domain.Violation;
+import br.com.easyescala.scheduling.domain.holiday.HolidayBalance;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 /**
  * A schedule with everything needed to show it: staff, days, holidays and the violations found right now.
  */
 public record ScheduleView(MonthlySchedule schedule, ScheduleMonth month, ScheduleContext context,
-        List<Violation> violations) {
+        List<Violation> violations, Map<UUID, HolidayBalance> holidayBalances) {
 
     public ScheduleView withSchedule(MonthlySchedule saved) {
-        return new ScheduleView(saved, month, context, violations);
+        return new ScheduleView(saved, month, context, violations, holidayBalances);
+    }
+
+    public ScheduleView withHolidayBalances(Map<UUID, HolidayBalance> balances) {
+        return new ScheduleView(schedule, month, context, violations, balances);
     }
 }

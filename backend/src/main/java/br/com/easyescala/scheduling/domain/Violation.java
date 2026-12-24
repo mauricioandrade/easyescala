@@ -49,6 +49,14 @@ public record Violation(RuleCode code, Severity severity, UUID employeeId, List<
         return dates.stream().anyMatch(date -> days.contains(new DayRef(employeeId, date)));
     }
 
+    /**
+     * Whether the other violation tells the same problem with more dates.
+     */
+    public boolean isPartOf(Violation other) {
+        return code == other.code && Objects.equals(employeeId, other.employeeId)
+                && other.dates.size() > dates.size() && other.dates.containsAll(dates);
+    }
+
     public ViolationKey key() {
         var subject = employeeId == null ? new TreeMap<>(facts).toString() : employeeId.toString();
         return ViolationKey.of(code, subject, dates);

@@ -61,6 +61,11 @@ final class SchedulingErrors {
                 "Só avisos graves da lei podem ser marcados como conhecidos.");
     }
 
+    static BusinessException notAHoliday() {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "not-a-holiday",
+                "Escolha um feriado do mês da escala.");
+    }
+
     static BusinessException monthOutOfRange(int maxMonths) {
         return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "month-out-of-range",
                 "Escolha um mês até %d meses antes ou depois do atual.".formatted(maxMonths));

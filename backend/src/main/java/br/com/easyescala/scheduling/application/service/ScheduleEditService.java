@@ -50,7 +50,8 @@ class ScheduleEditService implements EditScheduleUseCase {
         var edited = editor.apply(draft, request.changes());
         var view = viewer.preview(draft, schedule, edited);
         requirePossible(view, edited);
-        return view.withSchedule(schedules.replaceDays(companyId, schedule, edited));
+        return viewer.withBalances(companyId,
+                view.withSchedule(schedules.replaceDays(companyId, schedule, edited)));
     }
 
     private static void requireEditableDays(MonthStaff staff, List<DayChange> changes) {

@@ -11,6 +11,7 @@ import br.com.easyescala.scheduling.domain.Violation;
 import br.com.easyescala.scheduling.domain.rule.RuleEngine;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -27,16 +28,26 @@ class ScheduleViewer {
     private final ScheduleRepositoryPort schedules;
     private final ScheduleContextLoader contexts;
     private final RuleEngine ruleEngine;
+    private final HolidayBalances balances;
 
-    ScheduleViewer(ScheduleRepositoryPort schedules, ScheduleContextLoader contexts, RuleEngine ruleEngine) {
+    ScheduleViewer(ScheduleRepositoryPort schedules, ScheduleContextLoader contexts, RuleEngine ruleEngine,
+            HolidayBalances balances) {
         this.schedules = schedules;
         this.contexts = contexts;
         this.ruleEngine = ruleEngine;
+        this.balances = balances;
     }
 
     ScheduleView view(UUID companyId, ScheduleMonth month, MonthlySchedule schedule) {
         var days = month.staff().completeMonth(schedules.findDays(companyId, schedule.id()));
-        return check(schedule, month, contexts.load(companyId, month, days));
+        return withBalances(companyId, check(schedule, month, contexts.load(companyId, month, days)));
+    }
+
+    /**
+     * The view with the holiday balances of the saved days.
+     */
+    ScheduleView withBalances(UUID companyId, ScheduleView view) {
+        return view.withHolidayBalances(balances.of(companyId, view.month().staff().employeeIds()));
     }
 
     /**
@@ -53,6 +64,6 @@ class ScheduleViewer {
 
     private ScheduleView check(MonthlySchedule schedule, ScheduleMonth month, ScheduleContext context) {
         var violations = ruleEngine.validate(context).stream().sorted(MOST_SEVERE_FIRST).toList();
-        return new ScheduleView(schedule, month, context, violations);
+        return new ScheduleView(schedule, month, context, violations, Map.of());
     }
 }

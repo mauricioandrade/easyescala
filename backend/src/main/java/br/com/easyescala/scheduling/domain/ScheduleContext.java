@@ -30,6 +30,14 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
         return new ScheduleContext(month, days, staff, calendar, setup, knownWarnings, kinds);
     }
 
+    /**
+     * The same schedule seen from another month, without the days after it.
+     */
+    public ScheduleContext movedTo(YearMonth other) {
+        var known = days.stream().filter(day -> !day.date().isAfter(other.atEndOfMonth())).toList();
+        return new ScheduleContext(other, known, staff, calendar, setup, knownWarnings, priorKinds);
+    }
+
     public LocalDate firstDay() {
         return month.atDay(1);
     }

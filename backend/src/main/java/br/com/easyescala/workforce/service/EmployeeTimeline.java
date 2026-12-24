@@ -60,12 +60,16 @@ public record EmployeeTimeline(List<EmploymentPeriod> employments, List<Posting>
         return employments.stream().anyMatch(period -> period.covers(date));
     }
 
+    public boolean isIn(UUID departmentId, LocalDate date) {
+        return isActiveOn(date) && departmentOn(date).filter(departmentId::equals).isPresent();
+    }
+
     /**
      * The dates on which the employee cannot work in the department, each with its reason.
      */
     public Map<LocalDate, AwayReason> awayDays(UUID departmentId, List<LocalDate> dates) {
         return dates.stream()
-                .filter(date -> !isActiveOn(date) || departmentOn(date).filter(departmentId::equals).isEmpty())
+                .filter(date -> !isIn(departmentId, date))
                 .collect(Collectors.toMap(date -> date, this::awayReasonOn));
     }
 
