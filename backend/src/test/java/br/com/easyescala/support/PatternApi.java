@@ -28,10 +28,18 @@ public final class PatternApi {
     }
 
     public static MvcResult assign(ApiClient client, UUID employeeId, Assignment assignment) throws Exception {
-        return client.post(assignmentsPath(employeeId), """
+        return client.post(assignmentsPath(employeeId), json(assignment));
+    }
+
+    public static MvcResult preview(ApiClient client, UUID employeeId, Assignment assignment) throws Exception {
+        return client.post(assignmentsPath(employeeId) + "/preview", json(assignment));
+    }
+
+    private static String json(Assignment assignment) {
+        return """
                 {"patternId":"%s","anchorDate":"%s","validFrom":"%s","overrides":%s}
                 """.formatted(assignment.patternId(), assignment.validFrom(), assignment.validFrom(),
-                assignment.overrides()));
+                assignment.overrides());
     }
 
     public record Assignment(String patternId, LocalDate validFrom, String overrides) {
