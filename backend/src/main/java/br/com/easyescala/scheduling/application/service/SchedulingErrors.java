@@ -24,7 +24,7 @@ final class SchedulingErrors {
 
     static BusinessException shiftArchived() {
         return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "shift-archived",
-                "O padrão usa um turno arquivado. Reative o turno ou escolha outro.");
+                "Há um turno arquivado entre os escolhidos. Reative o turno ou escolha outro.");
     }
 
     static BusinessException patternLengthLocked() {
@@ -49,6 +49,11 @@ final class SchedulingErrors {
     static BusinessException schedulePublished() {
         return new BusinessException(HttpStatus.CONFLICT, "schedule-published",
                 "Esta escala já foi publicada e não pode ser alterada.");
+    }
+
+    static BusinessException dayLocked() {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "day-locked",
+                "O funcionário não está neste setor em um dos dias escolhidos.");
     }
 
     static BusinessException monthOutOfRange(int maxMonths) {

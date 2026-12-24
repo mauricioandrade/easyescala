@@ -24,6 +24,8 @@ class DayAssignmentsJdbc {
             + "ORDER BY s.published_at NULLS LAST, d.id, w.position";
     private static final String DELETE = "DELETE FROM day_assignments "
             + "WHERE company_id = :companyId AND schedule_id = :scheduleId AND employee_id IN (:employeeIds)";
+    private static final String DELETE_DAY = "DELETE FROM day_assignments "
+            + "WHERE company_id = ? AND schedule_id = ? AND employee_id = ? AND date = ?";
     private static final String INSERT_DAY = "INSERT INTO day_assignments (id, company_id, schedule_id, employee_id, "
             + "date, kind, shift_id, break_start, break_minutes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
     private static final String INSERT_SEGMENT = "INSERT INTO work_segments "
@@ -56,6 +58,11 @@ class DayAssignmentsJdbc {
     void deleteEmployees(UUID companyId, UUID scheduleId, Collection<UUID> employeeIds) {
         jdbcClient.sql(DELETE).param("companyId", companyId).param("scheduleId", scheduleId)
                 .param("employeeIds", employeeIds).update();
+    }
+
+    void deleteDays(UUID companyId, UUID scheduleId, List<DayAssignment> days) {
+        jdbcTemplate.batchUpdate(DELETE_DAY, days.stream()
+                .map(day -> new Object[] {companyId, scheduleId, day.employeeId(), day.date()}).toList());
     }
 
     void insert(UUID companyId, UUID scheduleId, List<DayAssignment> days) {

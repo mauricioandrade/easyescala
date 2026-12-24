@@ -2,12 +2,18 @@ package br.com.easyescala.scheduling.application.service;
 
 import br.com.easyescala.scheduling.application.port.in.ScheduleView;
 import br.com.easyescala.scheduling.application.port.out.ScheduleRepositoryPort;
+import br.com.easyescala.scheduling.application.service.DayEditor.Draft;
+import br.com.easyescala.scheduling.domain.DayAssignment;
 import br.com.easyescala.scheduling.domain.MonthlySchedule;
+import br.com.easyescala.scheduling.domain.ScheduleContext;
 import br.com.easyescala.scheduling.domain.ScheduleMonth;
 import br.com.easyescala.scheduling.domain.Violation;
 import br.com.easyescala.scheduling.domain.rule.RuleEngine;
 import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -30,7 +36,22 @@ class ScheduleViewer {
 
     ScheduleView view(UUID companyId, ScheduleMonth month, MonthlySchedule schedule) {
         var days = month.staff().completeMonth(schedules.findDays(companyId, schedule.id()));
-        var context = contexts.load(companyId, month, days);
+        return check(schedule, month, contexts.load(companyId, month, days));
+    }
+
+    /**
+     * How the draft would look with the edited days, which are not saved.
+     */
+    ScheduleView preview(Draft draft, MonthlySchedule schedule, List<DayAssignment> edited) {
+        var editedByDay = edited.stream().collect(Collectors.toMap(DayAssignment::day, Function.identity()));
+        var days = draft.days().stream().map(day -> editedByDay.getOrDefault(day.day(), day)).toList();
+        var priorKinds = draft.days().stream().filter(day -> editedByDay.containsKey(day.day()))
+                .collect(Collectors.toMap(DayAssignment::day, DayAssignment::kind));
+        return check(schedule, draft.month(),
+                contexts.load(draft.companyId(), draft.month(), days).withPriorKinds(priorKinds));
+    }
+
+    private ScheduleView check(MonthlySchedule schedule, ScheduleMonth month, ScheduleContext context) {
         var violations = ruleEngine.validate(context).stream().sorted(MOST_SEVERE_FIRST).toList();
         return new ScheduleView(schedule, month, context, violations);
     }

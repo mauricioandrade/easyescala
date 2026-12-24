@@ -32,6 +32,11 @@ public interface ScheduleRepositoryPort {
     MonthlySchedule replaceEmployees(UUID companyId, MonthlySchedule schedule, List<DayAssignment> days);
 
     /**
+     * Replaces only the days in the list, under the same version rule.
+     */
+    MonthlySchedule replaceDays(UUID companyId, MonthlySchedule schedule, List<DayAssignment> days);
+
+    /**
      * Employees and an inclusive date range.
      */
     record EmployeesPeriod(Collection<UUID> employeeIds, LocalDate from, LocalDate to) {

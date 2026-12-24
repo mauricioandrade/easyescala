@@ -67,14 +67,26 @@ class ScheduleJdbcAdapter implements ScheduleRepositoryPort {
 
     @Override
     public MonthlySchedule replaceEmployees(UUID companyId, MonthlySchedule schedule, List<DayAssignment> days) {
-        if (jdbcClient.sql(INCREMENT).params(companyId, schedule.id(), schedule.version()).update() == 0) {
-            throw new OptimisticLockingFailureException("Schedule changed concurrently");
-        }
+        var saved = incrementVersion(companyId, schedule);
         var employeeIds = days.stream().map(DayAssignment::employeeId).collect(Collectors.toSet());
         dayAssignments.deleteEmployees(companyId, schedule.id(), employeeIds);
         dayAssignments.insert(companyId, schedule.id(), days);
-        return new MonthlySchedule(schedule.id(), schedule.departmentId(), schedule.month(), schedule.status(),
-                schedule.versionNumber(), schedule.publication(), schedule.version() + 1);
+        return saved;
+    }
+
+    @Override
+    public MonthlySchedule replaceDays(UUID companyId, MonthlySchedule schedule, List<DayAssignment> days) {
+        var saved = incrementVersion(companyId, schedule);
+        dayAssignments.deleteDays(companyId, schedule.id(), days);
+        dayAssignments.insert(companyId, schedule.id(), days);
+        return saved;
+    }
+
+    private MonthlySchedule incrementVersion(UUID companyId, MonthlySchedule schedule) {
+        if (jdbcClient.sql(INCREMENT).params(companyId, schedule.id(), schedule.version()).update() == 0) {
+            throw new OptimisticLockingFailureException("Schedule changed concurrently");
+        }
+        return schedule.withNextVersion();
     }
 
     private static MonthlySchedule toSchedule(ResultSet row) throws SQLException {
@@ -83,6 +95,7 @@ class ScheduleJdbcAdapter implements ScheduleRepositoryPort {
                 : new Publication(publishedAt.toInstant(), row.getObject("published_by", UUID.class));
         return new MonthlySchedule(row.getObject("id", UUID.class), row.getObject("department_id", UUID.class),
                 YearMonth.from(row.getObject("month", LocalDate.class)),
-                ScheduleStatus.valueOf(row.getString("status")), row.getInt("version_number"), publication, row.getLong("version"));
+                ScheduleStatus.valueOf(row.getString("status")), row.getInt("version_number"), publication,
+                row.getLong("version"));
     }
 }

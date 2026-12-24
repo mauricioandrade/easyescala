@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 
 class ScheduleScopeIsolationIT extends ScheduleIntegrationTest {
 
+    private static final String REST_ON_FIRST = ScheduleApi.off(null, "2027-02-01", "REST").replace("null", "%s");
     private UUID ana;
 
     @BeforeEach
@@ -32,9 +33,11 @@ class ScheduleScopeIsolationIT extends ScheduleIntegrationTest {
         var read = ScheduleApi.get(manager, pista, FEBRUARY);
         var generated = ScheduleApi.generate(manager, pista, "2027-03");
         var regenerated = ScheduleApi.regenerate(manager, ScheduleApi.path(pista, FEBRUARY), "\"0\"", ana);
+        var edited = ScheduleApi.edit(manager, ScheduleApi.path(pista, FEBRUARY), "\"1\"",
+                REST_ON_FIRST.formatted(ana));
 
-        assertThat(List.of(read, generated, regenerated)).extracting(result -> result.getResponse().getStatus())
-                .containsExactly(200, 201, 200);
+        assertThat(List.of(read, generated, regenerated, edited))
+                .extracting(result -> result.getResponse().getStatus()).containsExactly(200, 201, 200, 200);
     }
 
     @Test
@@ -61,7 +64,9 @@ class ScheduleScopeIsolationIT extends ScheduleIntegrationTest {
         var read = ScheduleApi.get(outsider, pista, FEBRUARY);
         var generated = ScheduleApi.generate(outsider, pista, "2027-03");
         var regenerated = ScheduleApi.regenerate(outsider, ScheduleApi.path(pista, FEBRUARY), "\"0\"", ana);
-        assertThat(List.of(read, generated, regenerated)).allSatisfy(result -> {
+        var edited = ScheduleApi.edit(outsider, ScheduleApi.path(pista, FEBRUARY), "\"0\"",
+                REST_ON_FIRST.formatted(ana));
+        assertThat(List.of(read, generated, regenerated, edited)).allSatisfy(result -> {
             assertThat(result.getResponse().getStatus()).isEqualTo(404);
             assertThat(Json.<String>read(result, "$.type")).endsWith("/not-found");
         });

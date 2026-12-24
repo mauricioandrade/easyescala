@@ -11,4 +11,8 @@ import java.util.List;
  */
 public record ScheduleView(MonthlySchedule schedule, ScheduleMonth month, ScheduleContext context,
         List<Violation> violations) {
+
+    public ScheduleView withSchedule(MonthlySchedule saved) {
+        return new ScheduleView(saved, month, context, violations);
+    }
 }

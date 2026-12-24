@@ -31,6 +31,10 @@ public record MonthlySchedule(UUID id, UUID departmentId, YearMonth month, Sched
         return status == ScheduleStatus.DRAFT;
     }
 
+    public MonthlySchedule withNextVersion() {
+        return new MonthlySchedule(id, departmentId, month, status, versionNumber, publication, version + 1);
+    }
+
     public record Publication(Instant at, UUID by) {
     }
 }

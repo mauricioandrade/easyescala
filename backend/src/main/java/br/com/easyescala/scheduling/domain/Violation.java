@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -42,6 +43,10 @@ public record Violation(RuleCode code, Severity severity, UUID employeeId, List<
 
     public Violation sourcedFrom(EffectiveRules rules) {
         return new Violation(code, severity, employeeId, dates, facts, rules.sourceOf(code), known);
+    }
+
+    public boolean concernsAny(Set<DayRef> days) {
+        return dates.stream().anyMatch(date -> days.contains(new DayRef(employeeId, date)));
     }
 
     public ViolationKey key() {

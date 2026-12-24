@@ -51,10 +51,7 @@ public final class BreakPlanner {
     private List<LocalDateTime> slotsOf(DayAssignment day) {
         var segment = day.segments().getFirst();
         return shifts.get(day.shiftId()).definition().breakSlots().starts().stream()
-                .map(slot -> day.date().atTime(slot))
-                .map(slot -> slot.isBefore(segment.start()) ? slot.plusDays(1) : slot)
-                .filter(slot -> slot.isAfter(segment.start()) && slot.isBefore(segment.end()))
-                .toList();
+                .flatMap(slot -> segment.momentOf(slot).stream()).toList();
     }
 
     private static long peopleAt(LocalDateTime slot, List<DayAssignment> placed) {

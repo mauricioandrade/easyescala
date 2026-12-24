@@ -34,6 +34,28 @@ public final class ScheduleApi {
         return client.post(schedulePath + "/regenerate", "{\"employeeIds\":[" + ids + "]}", headers);
     }
 
+    public static MvcResult edit(ApiClient client, String schedulePath, String etag, String... changes)
+            throws Exception {
+        var headers = new HttpHeaders();
+        if (etag != null) {
+            headers.setIfMatch(etag);
+        }
+        return client.patch(schedulePath + "/days", "{\"changes\":[" + String.join(",", changes) + "]}", headers);
+    }
+
+    public static String off(UUID employeeId, String date, String kind) {
+        return "{\"employeeId\":\"%s\",\"date\":\"%s\",\"kind\":\"%s\"}".formatted(employeeId, date, kind);
+    }
+
+    public static String work(UUID employeeId, String date, String shiftId) {
+        return "{\"employeeId\":\"%s\",\"date\":\"%s\",\"kind\":\"WORK\",\"shiftId\":\"%s\"}"
+                .formatted(employeeId, date, shiftId);
+    }
+
+    public static String workWithBreak(String work, String breakStart) {
+        return work.replace("}", ",\"breakStart\":\"" + breakStart + "\"}");
+    }
+
     public static <T> List<T> cells(MvcResult grid, UUID employeeId, String field) {
         return Json.read(grid, "$.rows[?(@.employeeId == '%s')].cells[*].%s".formatted(employeeId, field));
     }

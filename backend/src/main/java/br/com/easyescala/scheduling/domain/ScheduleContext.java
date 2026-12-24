@@ -26,6 +26,10 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
         priorKinds = Map.copyOf(priorKinds);
     }
 
+    public ScheduleContext withPriorKinds(Map<DayRef, DayKind> kinds) {
+        return new ScheduleContext(month, days, staff, calendar, setup, knownWarnings, kinds);
+    }
+
     public LocalDate firstDay() {
         return month.atDay(1);
     }

@@ -17,8 +17,8 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 11 | scheduling: domingo, feriado sem folga, cobertura e café | 8 | sim (com 9, 10, 12) | feita |
 | 12 | scheduling: gerador do ciclo, café, fila e saldo de feriados | 8 | sim (com 9, 10, 11) | feita |
 | 13 | scheduling: V14, gerar, regerar e ver a grade | 2, 6, 7, 9, 10, 11, 12 | não | feita |
-| 14 | scheduling: editar dias em lote | 13 | sim (com 15, 16, 21) | pendente |
-| 15 | scheduling: publicar e avisos conhecidos | 13 | sim (com 14, 16, 21) | pendente |
+| 14 | scheduling: editar dias em lote | 13 | sim (com 15, 16, 21) | feita |
+| 15 | scheduling: publicar e avisos conhecidos | 13 | sim (com 14, 16, 21) | em andamento |
 | 16 | scheduling: fila do feriado, saldo de feriados e prévia da atribuição | 13 | sim (com 14, 15, 21) | pendente |
 | 17 | Frontend: tela Configurar escala (Geral e Turnos) e menu | 4 | sim (com 5, 6, 8) | feita |
 | 18 | Frontend: aba Padrões (editor e modelos) | 5, 17 | sim (com 19) | feita |

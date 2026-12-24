@@ -29,15 +29,23 @@
 
 ## Testes
 
-- [ ] ScheduleEditIT: aplicar folga em 3 dias; férias → turno recusado; desligado no dia 20 → turno no 22 recusado; aviso grave salva; 412 com ETag velho
-- [ ] ScheduleEditPerformanceIT: 50 funcionários × 31 dias, `PATCH` em menos de 1 s (medir com folga para a CI)
+- [x] ScheduleEditIT: aplicar folga em 3 dias; férias → turno recusado; desligado no dia 20 → turno no 22 recusado; aviso grave salva; 412 com ETag velho
+- [x] ScheduleEditPerformanceIT: 50 funcionários × 31 dias, `PATCH` em menos de 1 s (medir com folga para a CI)
 
 ## Critérios de pronto
 
-- [ ] RF-12, RF-16 e RF-17 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-12, RF-16 e RF-17 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Para trocar uma ausência por turno, o dia precisa antes virar folga (regra do PRD, RF-16).
+- Feito:
+  - **Validar antes de salvar:** o serviço monta a grade com as mudanças, valida e só então grava. Nada é escrito quando há impossível, então não depende de rollback.
+  - **Só os dias mudados são gravados** (`replaceDays`): dias travados que já existiam no banco continuam lá.
+  - **Mesmo turno no dia:** mantém o horário salvo, mesmo que o turno tenha sido alterado depois; serve para trocar só o café. Para pegar o horário novo do turno, regere o funcionário ou passe o dia por folga.
+  - **Café:** sem `breakStart`, o dia novo vai para a faixa com menos gente, sem mexer no café dos outros. Com `breakStart`, vale qualquer hora dentro do turno.
+  - **Turno arquivado:** só é aceito onde já estava (`422 shift-archived`). Dia repetido, fora do mês ou sem turno → `422 invalid-day-change`.
+  - **Limitação:** a sobreposição com o dia 1º do mês seguinte só aparece quando se abre o mês seguinte.
+  - `ScheduleRefusedException` + `ScheduleRefusedHandlerV1` levam as violações no Problem Details; a tarefa 15 usa o mesmo caminho.
