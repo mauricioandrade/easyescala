@@ -1,22 +1,24 @@
 # QA: Montagem da escala
 
-Data: 2026-12-24 · Resultado: REPROVADO (todos os critérios de aceitação passaram, mas 2 comportamentos pedidos no PRD não existem)
+Data: 2026-12-24 (2ª rodada) · Resultado: APROVADO
 
-Ambiente: branch `feat/montagem-escala` (commit 8bed3a8), docker-compose + backend + frontend locais, migrations V1–V16 já aplicadas. Além da suíte E2E do projeto, foram usados roteiros avulsos de QA com Playwright (fora do repositório): 6 de critérios contra a API real, 1 de desempenho e 3 no navegador. As capturas estão em `qa-evidencias/`; empresas, pessoas e CPFs são fictícios.
+A 1ª rodada (commit 8bed3a8) foi REPROVADA por 3 bugs, corrigidos nas tarefas 25, 26 e 27. Esta rodada retestou os 3 e repetiu a suíte e os roteiros de critérios no commit 0973a26.
+
+Ambiente: branch `feat/montagem-escala`, docker-compose + backend + frontend locais, migrations V1–V16 já aplicadas (nenhuma nova). Além da suíte E2E do projeto, foram usados roteiros avulsos de QA com Playwright (fora do repositório): 6 de critérios contra a API real, 1 de desempenho, 3 no navegador e 4 do reteste dos bugs. As capturas estão em `qa-evidencias/` (as `reteste-*`, `rf05-modelos`, `rf15-painel` e `rf35-publicada` são desta rodada; as outras, da 1ª). Empresas, pessoas e CPFs são fictícios.
 
 ## Verificações automáticas
 
 | Comando | Resultado |
 |---|---|
-| `cd backend && ./mvnw verify` | exit 0: 318 testes de unidade e 374 de integração, nenhuma falha |
+| `cd backend && ./mvnw verify` | exit 0: 310 testes de unidade e 375 de integração, nenhuma falha; cobertura mínima atendida |
 | `cd frontend && npm run lint` | sem avisos |
 | `cd frontend && npm run typecheck` | sem erros |
-| `cd frontend && npx vitest run --coverage` | 85 arquivos, 438 testes; linhas 96,3%, branches 87,9% |
+| `cd frontend && npx vitest run --coverage` | 87 arquivos, 447 testes; linhas 96,4%, branches 88,1% |
 | `cd frontend && npm run build` | build ok |
-| `cd e2e && npx playwright test` | 5 de 5 verdes, rodando sozinho (ver nota) |
-| Roteiros de QA | 10 cenários verdes na versão final |
+| `cd e2e && npx playwright test` | 5 de 5 verdes |
+| Roteiros de QA | 14 cenários verdes, na 1ª execução |
 
-Nota: na 1ª execução, o `cadastros.spec.ts` falhou porque rodou junto com os roteiros de QA e o limite de logins por minuto respondeu "Muitas tentativas". Sozinho, passou. Os roteiros de QA também falharam em rodadas iniciais por erros deles (rota, texto esperado, `If-Match`, limite de logins e um turno de teste com 11 h em vez de 12 h); foram corrigidos e repetidos.
+Nota: a 1ª rodada anotou 318 testes de unidade e 374 de integração. Esses números não se confirmam: desde então só entrou `SchedulePreviousMonthIT` (5 testes) e nenhum teste foi removido.
 
 ## Critérios de aceitação
 
@@ -69,24 +71,34 @@ Nota: na 1ª execução, o `cadastros.spec.ts` falhou porque rodou junto com os 
 
 | Item | Resultado | Evidência |
 |---|---|---|
-| Revalidação em menos de 1 s (50 pessoas, 31 dias) | passou | 10 edições: 177 a 203 ms na API; 494 ms do clique até a célula mudar na tela |
+| Revalidação em menos de 1 s (50 pessoas, 31 dias) | passou | 10 edições: 151 a 186 ms na API; 410 ms do clique até a célula mudar na tela |
 | Concorrência sem sobrescrever | passou | API: 412; tela: aviso e "Recarregar escala"; `concorrencia.png` |
-| Auditoria com autor e data | passou | `audit_events`: publicação, aviso conhecido criado e desfeito, todos com autor. Saldo inicial e atribuição: conferidos só no código |
+| Auditoria com autor e data | passou | `audit_events`, todos com autor: publicação, aviso conhecido criado e desfeito, saldo inicial e atribuição de padrão |
 | Funcionário sem padrão: dias vazios | passou | API: `UNSET`; tela: "Sem padrão" |
-| Primeiro mês: usa só o mês atual **e avisa isso** | **falhou** | Bug 1 |
-| Painel: cada item leva à célula (§9) | **falhou** | Bug 2 |
+| Primeiro mês: usa só o mês atual e avisa isso | passou | Reteste do bug 1; `reteste-bug1-primeiro-mes.png` |
+| Painel: cada item leva à célula (§9) | passou | Reteste do bug 2; `reteste-bug2-rascunho-1280.png` |
 
 Não testável nesta etapa: a meta de "menos de 30 minutos" para montar o mês (depende do piloto) e o padrão real do Posto Itobi (faltam os dados do posto, PRD §13).
 
 ## Bugs encontrados
 
-| # | Descrição | Passos para reproduzir | Severidade |
-|---|---|---|---|
-| 1 | No primeiro mês, a tela não avisa que os dias anteriores são desconhecidos. As regras que olham para trás podem não apontar um problema real da virada do mês, e a tela pode dizer "Nenhum problema encontrado." | Gerar fevereiro/2027 num setor sem escala de janeiro. Não há texto sobre isso na tela, nem no código do frontend ou da API | Média |
-| 2 | Os itens do painel "Problemas da escala" são só texto: não levam à célula, como pede o PRD §9 | Gerar uma escala com um aviso e clicar no item, ou tentar alcançá-lo com Tab | Média |
-| 3 | No diálogo "Novo padrão", o campo "Turno do modelo" passa da borda da caixa quando há turno de nome comprido | Cadastrar o turno "NN · Noite sem intervalo" e abrir Configurar escala > Padrões > Novo padrão (1280 px); `rf05-modelos.png` | Baixa |
+Nenhum bug novo nesta rodada. Situação dos 3 bugs da 1ª rodada:
+
+| # | Descrição | Severidade | Tarefa | Reteste |
+|---|---|---|---|---|
+| 1 | No primeiro mês, a tela não avisava que os dias anteriores são desconhecidos | Média | 25 | **corrigido** |
+| 2 | Os itens do painel "Problemas da escala" não levavam à célula | Média | 26 | **corrigido** |
+| 3 | No diálogo "Novo padrão", o campo "Turno do modelo" passava da borda da caixa | Baixa | 27 | **corrigido** |
+
+Como foi retestado:
+
+- **Bug 1:** fevereiro/2027 gerado num setor sem janeiro mostra "Não há escala de janeiro de 2027 neste setor...", mesmo com "Nenhum problema encontrado." e com janeiro gerado em outro setor. O aviso não pede confirmação ao publicar e some depois de gerar janeiro.
+- **Bug 2:** Enter em cada um dos 113 itens de uma escala (6 regras, incluindo cobertura) levou o foco à célula, visível e na linha certa, no rascunho (1280 e 390 px) e na publicada (1280 px), sem abrir edição na publicada. Conferidos também um problema que começa no mês anterior (vai ao dia 1º) e um aviso conhecido; `reteste-bug2-conhecido.png`.
+- **Bug 3:** com o turno "NN · Noite sem intervalo", nenhum campo passa da caixa em 1280 e 390 px; `reteste-bug3-1280.png`, `reteste-bug3-390.png`.
 
 ## Observações de UX e acessibilidade
+
+As observações 1 a 8 são da 1ª rodada e não bloqueiam; as correções não trataram delas.
 
 1. A falta de cobertura aparece como "Manhã, 06/02: 0 de 1 pessoas"; o PRD exemplifica "falta 1 no turno M". A informação é equivalente, mas "de 1 pessoas" está errado no singular.
 2. Um setor sem funcionários oferece "Gerar rascunho"; só depois de gerar aparece "Ninguém está neste setor neste mês". `estado-setor-vazio.png`
@@ -96,3 +108,4 @@ Não testável nesta etapa: a meta de "menos de 30 minutos" para montar o mês (
 6. Teclado: setas, Shift+setas e Enter funcionam; o foco volta à célula ou ao botão depois do diálogo. Cada célula tem nome com data, turno, café e problemas, e a linha dá o funcionário. O resumo dos problemas usa `aria-live="polite"`.
 7. Celular (390 px): a página não rola na horizontal, a coluna de nomes fica fixa e "Selecionar vários" marcou 3 dias. `celular-selecionar-varios.png`
 8. Não medidos: contraste WCAG AA com ferramenta e uso com leitor de tela real.
+9. (2ª rodada) "Feriados trabalhados no ano", no funcionário, conta o ano corrente sem dizer qual. Em dezembro, quem informa um saldo inicial de 01/01/2027 com 1 feriado trabalhado vê "0". A fila do feriado usa o ano certo. Sugestão: mostrar o ano no texto.
