@@ -27,7 +27,7 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 21 | Frontend: tela Escala (gerar, grade, totais, cobertura e problemas) | 13 | sim (com 14, 15, 16) | feita |
 | 22 | Frontend: edição na grade (seleção, valores, café, regerar) | 14, 21 | sim (com 20) | feita |
 | 23 | Frontend: publicar, avisos conhecidos e fila do feriado | 15, 16, 22 | não | feita |
-| 24 | E2E do fluxo principal | 17 a 23 | não | pendente |
+| 24 | E2E do fluxo principal | 17 a 23 | não | feita |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 

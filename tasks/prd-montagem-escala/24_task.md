@@ -28,15 +28,19 @@ Um teste Playwright cobre o fluxo do piloto de ponta a ponta.
 
 ## Testes
 
-- [ ] escala.spec.ts verde duas vezes seguidas
+- [x] escala.spec.ts verde duas vezes seguidas
 
 ## Critérios de pronto
 
-- [ ] V10–V14 aplicadas pelo usuário
-- [ ] Backend e frontend rodando
-- [ ] Comando de verificação passa: `cd e2e && npx playwright test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] V10–V14 aplicadas pelo usuário
+- [x] Backend e frontend rodando
+- [x] Comando de verificação passa: `cd e2e && npx playwright test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Pedir ao usuário para aplicar as migrations e subir o ambiente antes de rodar.
+
+- Feito: o teste passou contra o backend real e o banco local, duas vezes seguidas sozinho e uma vez com a suíte inteira.
+- O teste achou um defeito: a sugestão do feriado preenchia os turnos na ordem do id, que é aleatório. Agora segue o código do turno, como na grade (`HolidayQueueShiftOrderIT`).
+- Cada execução deixa uma empresa fictícia no banco local (`@e2e.easyescala.local`).
