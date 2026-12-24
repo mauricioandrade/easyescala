@@ -179,7 +179,7 @@ contexto = escala do mês + últimos 6 dias do mês anterior (para interjornada,
 Como o aviso grave funciona:
 - Cada aviso diz **o que a lei pede, o que a escala tem e o risco** em português simples. Ex.: "Lei: 11 h de descanso entre jornadas (CLT art. 66). João: 9 h (sáb 21:00 → dom 06:00). Risco: as 2 h que faltam podem ser cobradas como hora extra." Não é parecer jurídico, e o texto diz isso.
 - Ao publicar com avisos graves, aparece a lista e um botão "Publicar mesmo assim". Quem publicou e quais avisos estavam ativos ficam gravados na versão da escala.
-- **Avisos recorrentes podem ser marcados como conhecidos:** a empresa registra uma vez o motivo (ex.: "acordo entre os frentistas sobre o domingo"), e aquele tipo de aviso, para aqueles funcionários e aquele padrão, passa a aparecer recolhido, sem pedir confirmação a cada mês. Ele continua visível no painel e no relatório.
+- **Avisos recorrentes podem ser marcados como conhecidos:** a empresa registra uma vez o motivo (ex.: "acordo entre os frentistas sobre o domingo"), e aquele tipo de aviso, para aqueles funcionários, passa a aparecer recolhido, sem pedir confirmação a cada mês. Ele continua visível no painel e no relatório.
 - Os parâmetros da convenção coletiva continuam com limite legal (não dá para cadastrar "intervalo de 10 min" como regra da empresa). A empresa pode publicar uma escala fora da regra, mas não pode redefinir a regra.
 
 Cada `ScheduleRule` é independente e testável sozinha. Os testes de cada regra são tabelados, com casos obrigatórios nas datas de transição (15/12/2026 → 16/12/2026, 15/12/2027 → 16/12/2027) e em meses de 28, 30 e 31 dias.

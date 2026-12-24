@@ -11,7 +11,7 @@ type TabsProps = {
 
 export function Tabs({ label, tabs, activeId, onChange }: TabsProps) {
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 border-b">
+    <div role="tablist" aria-label={label} className="flex flex-wrap gap-1 border-b">
       {tabs.map((tab) => (
         <button key={tab.id} type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`}
           aria-selected={tab.id === activeId} onClick={() => onChange(tab.id)}

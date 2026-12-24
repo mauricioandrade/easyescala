@@ -51,7 +51,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     ProblemDetail handleIntegrity(DataIntegrityViolationException exception) {
-        if (SqlStates.isUniqueViolation(exception)) {
+        if (SqlStates.isDuplicateData(exception)) {
             return problem(HttpStatus.CONFLICT, CONFLICT_TYPE, CONFLICT_DETAIL);
         }
         return handleUnexpected(exception);

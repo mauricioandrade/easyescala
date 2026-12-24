@@ -4,8 +4,13 @@ import { invitation, member, page, subscription } from "@/test/fixtures/admin";
 import { invitationPreview } from "@/test/fixtures/invitation";
 import { COMPANY_ETAG, companyDetail, companySummary, subscriptionChange } from "@/test/fixtures/platform";
 import { EMPLOYEE_ETAG, employeeDetail, employeeSummary } from "@/test/fixtures/employee";
+import {
+  COVERAGE_ETAG, coverageRequirement, holiday, NATIONAL_HOLIDAY, PATTERN_TEMPLATES, schedulePattern, SETTINGS_ETAG,
+  scheduleSettings, shift,
+} from "@/test/fixtures/schedule";
 import { companyAdminSession } from "@/test/fixtures/session";
 import { department, departmentOption, establishment } from "@/test/fixtures/structure";
+import { scheduleHandlers } from "./scheduleHandlers";
 
 export const handlers: HttpHandler[] = [
   http.get("*/api/v1/auth/session", () => HttpResponse.json(companyAdminSession())),
@@ -54,4 +59,27 @@ export const handlers: HttpHandler[] = [
     HttpResponse.json(employeeDetail(), { status: 201, headers: { ETag: EMPLOYEE_ETAG } })),
   http.get("*/api/v1/employees/:id", () => HttpResponse.json(employeeDetail(), { headers: { ETag: EMPLOYEE_ETAG } })),
   http.put("*/api/v1/employees/:id", () => HttpResponse.json(employeeDetail(), { headers: { ETag: '"4"' } })),
+  http.get("*/api/v1/schedule-settings", () =>
+    HttpResponse.json(scheduleSettings(), { headers: { ETag: SETTINGS_ETAG } })),
+  http.put("*/api/v1/schedule-settings", () =>
+    HttpResponse.json(scheduleSettings({ weekStart: "SATURDAY" }), { headers: { ETag: '"1"' } })),
+  http.get("*/api/v1/shifts", () => HttpResponse.json([shift()])),
+  http.post("*/api/v1/shifts", () => HttpResponse.json(shift(), { status: 201 })),
+  http.put("*/api/v1/shifts/:id", () => HttpResponse.json(shift({ version: 1 }))),
+  http.post("*/api/v1/shifts/:id/archive", () => HttpResponse.json(shift({ archived: true }))),
+  http.post("*/api/v1/shifts/:id/reactivate", () => HttpResponse.json(shift())),
+  http.get("*/api/v1/schedule-patterns", () => HttpResponse.json([schedulePattern()])),
+  http.get("*/api/v1/schedule-patterns/templates", () => HttpResponse.json(PATTERN_TEMPLATES)),
+  http.post("*/api/v1/schedule-patterns", () => HttpResponse.json(schedulePattern(), { status: 201 })),
+  http.put("*/api/v1/schedule-patterns/:id", () => HttpResponse.json(schedulePattern({ version: 3 }))),
+  http.post("*/api/v1/schedule-patterns/:id/archive", () => HttpResponse.json(schedulePattern({ archived: true }))),
+  http.post("*/api/v1/schedule-patterns/:id/reactivate", () => HttpResponse.json(schedulePattern())),
+  http.get("*/api/v1/holidays", () => HttpResponse.json([holiday(), NATIONAL_HOLIDAY])),
+  http.post("*/api/v1/holidays", () => HttpResponse.json(holiday(), { status: 201 })),
+  http.delete("*/api/v1/holidays/:id", () => new HttpResponse(null, { status: 204 })),
+  http.get("*/api/v1/coverage-requirements", () =>
+    HttpResponse.json([coverageRequirement()], { headers: { ETag: COVERAGE_ETAG } })),
+  http.put("*/api/v1/coverage-requirements", () =>
+    HttpResponse.json([coverageRequirement()], { headers: { ETag: '"8"' } })),
+  ...scheduleHandlers,
 ];

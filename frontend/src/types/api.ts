@@ -4,6 +4,54 @@
  */
 
 export interface paths {
+    "/api/v1/shifts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get"];
+        put: operations["update_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-patterns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update_2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/members/{id}/departments": {
         parameters: {
             query?: never;
@@ -28,7 +76,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["update"];
+        put: operations["update_3"];
         post?: never;
         delete?: never;
         options?: never;
@@ -44,7 +92,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["detail"];
-        put: operations["update_1"];
+        put: operations["update_4"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{employeeId}/holiday-balance/opening": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setOpening"];
         post?: never;
         delete?: never;
         options?: never;
@@ -61,6 +125,22 @@ export interface paths {
         };
         get?: never;
         put: operations["rename"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/coverage-requirements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_1"];
+        put: operations["replace"];
         post?: never;
         delete?: never;
         options?: never;
@@ -94,6 +174,150 @@ export interface paths {
         get?: never;
         put: operations["switchCompany"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shifts/{id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shifts/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedules/{departmentId}/{month}/regenerate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["regenerate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedules/{departmentId}/{month}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedules/{departmentId}/{month}/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["generate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-patterns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-patterns/{id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reactivate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-patterns/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archive_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -155,9 +379,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        get: operations["list_2"];
         put?: never;
-        post: operations["create"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -196,6 +420,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/known-warnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_3"];
+        put?: never;
+        post: operations["create_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitations": {
         parameters: {
             query?: never;
@@ -203,9 +443,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_1"];
+        get: operations["list_4"];
         put?: never;
-        post: operations["create_1"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -228,6 +468,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/holidays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_5"];
+        put?: never;
+        post: operations["create_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/establishments": {
         parameters: {
             query?: never;
@@ -235,9 +491,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["list_6"];
         put?: never;
-        post: operations["create_2"];
+        post: operations["create_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -253,7 +509,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["reactivate"];
+        post: operations["reactivate_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -269,7 +525,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["archive"];
+        post: operations["archive_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -283,9 +539,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["list_7"];
         put?: never;
-        post: operations["create_3"];
+        post: operations["create_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -356,6 +612,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/employees/{employeeId}/pattern-assignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["history"];
+        put?: never;
+        post: operations["assign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{employeeId}/pattern-assignments/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/departments": {
         parameters: {
             query?: never;
@@ -365,7 +653,7 @@ export interface paths {
         };
         get: operations["listOptions"];
         put?: never;
-        post: operations["create_4"];
+        post: operations["create_8"];
         delete?: never;
         options?: never;
         head?: never;
@@ -381,7 +669,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["reactivate_1"];
+        post: operations["reactivate_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -397,7 +685,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["archive_1"];
+        post: operations["archive_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -436,6 +724,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/schedules/{departmentId}/{month}/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["edit"];
+        trace?: never;
+    };
     "/api/v1/platform/companies/{id}/subscription": {
         parameters: {
             query?: never;
@@ -449,7 +753,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update_2"];
+        patch: operations["update_5"];
         trace?: never;
     };
     "/api/v1/members/{id}": {
@@ -465,7 +769,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update_3"];
+        patch: operations["update_6"];
         trace?: never;
     };
     "/api/v1/subscription": {
@@ -484,6 +788,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/schedules/{departmentId}/{month}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedules/{departmentId}/{month}/holiday-queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["suggest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-patterns/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["templates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/invitations/{token}": {
         parameters: {
             query?: never;
@@ -491,7 +843,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["preview"];
+        get: operations["preview_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -523,7 +875,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["history"];
+        get: operations["history_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -539,7 +891,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_4"];
+        get: operations["list_8"];
         put?: never;
         post?: never;
         delete?: never;
@@ -555,7 +907,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_5"];
+        get: operations["list_9"];
         put?: never;
         post?: never;
         delete?: never;
@@ -572,6 +924,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["employee"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/employees/{employeeId}/holiday-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["find"];
         put?: never;
         post?: never;
         delete?: never;
@@ -612,7 +980,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/invitations/{id}": {
+    "/api/v1/known-warnings/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -623,6 +991,38 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["revoke_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revoke_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/holidays/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -648,6 +1048,57 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ShiftRequestV1: {
+            code: string;
+            name: string;
+            /** Format: time-local */
+            start: string;
+            /** Format: time-local */
+            end: string;
+            /** Format: time-local */
+            sundayStart?: string;
+            /** Format: time-local */
+            sundayEnd?: string;
+            /** Format: int32 */
+            breakMinutes: number;
+            breakSlots: string[];
+        };
+        ShiftV1: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+            start?: string;
+            end?: string;
+            sundayStart?: string;
+            sundayEnd?: string;
+            /** Format: int32 */
+            breakMinutes?: number;
+            breakSlots?: string[];
+            archived?: boolean;
+            /** Format: int64 */
+            version?: number;
+        };
+        ScheduleSettingsV1: {
+            /** @enum {string} */
+            weekStart: "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY";
+            commerce: boolean;
+        };
+        PatternRequestV1: {
+            name: string;
+            twelveByThirtySix: boolean;
+            positions: string[];
+        };
+        PatternV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            twelveByThirtySix?: boolean;
+            positions?: string[];
+            archived?: boolean;
+            /** Format: int64 */
+            version?: number;
+        };
         UpdateMemberDepartmentsRequestV1: {
             departmentIds: string[];
         };
@@ -764,8 +1215,43 @@ export interface components {
             message?: string;
             legalSource?: string;
         };
+        HolidayOpeningV1: {
+            /** Format: date */
+            asOf: string;
+            /** Format: int32 */
+            owedDays: number;
+            /** Format: int32 */
+            holidaysWorkedInYear: number;
+            note?: string;
+        };
+        BalanceEntryV1: {
+            /** Format: date */
+            date?: string;
+            /** @enum {string} */
+            type?: "HOLIDAY_WORKED" | "DAY_OFF";
+        };
+        HolidayBalanceV1: {
+            /** Format: int32 */
+            balance?: number;
+            /** Format: int32 */
+            workedInYear?: number;
+            opening?: components["schemas"]["HolidayOpeningV1"];
+            entries?: components["schemas"]["BalanceEntryV1"][];
+        };
         RenameDepartmentRequestV1: {
             name: string;
+        };
+        CoverageRequirementV1: {
+            /** Format: uuid */
+            shiftId: string;
+            /** Format: int32 */
+            weekday: number;
+            /** Format: int32 */
+            saturday: number;
+            /** Format: int32 */
+            sunday: number;
+            /** Format: int32 */
+            holiday: number;
         };
         ChangePasswordRequestV1: {
             currentPassword: string;
@@ -794,6 +1280,124 @@ export interface components {
             name?: string;
             email?: string;
             platformAdmin?: boolean;
+        };
+        RegenerateScheduleRequestV1: {
+            employeeIds: string[];
+        };
+        BreakGapV1: {
+            time?: string;
+            /** Format: int32 */
+            working?: number;
+        };
+        GridCellV1: {
+            /** Format: date */
+            date?: string;
+            /** @enum {string} */
+            kind?: "UNSET" | "WORK" | "REST" | "HOLIDAY_OFF" | "VACATION" | "MEDICAL_LEAVE" | "OTHER_LEAVE";
+            /** Format: uuid */
+            shiftId?: string;
+            start?: string;
+            end?: string;
+            breakStart?: string;
+            /** @enum {string} */
+            locked?: "BEFORE_ADMISSION" | "DISMISSED" | "OTHER_DEPARTMENT";
+        };
+        GridCoverageV1: {
+            /** Format: date */
+            date?: string;
+            /** Format: uuid */
+            shiftId?: string;
+            /** Format: int32 */
+            required?: number;
+            /** Format: int32 */
+            scheduled?: number;
+            breakGaps?: components["schemas"]["BreakGapV1"][];
+        };
+        GridDayV1: {
+            /** Format: date */
+            date?: string;
+            /** @enum {string} */
+            dayType?: "WEEKDAY" | "SATURDAY" | "SUNDAY" | "HOLIDAY";
+            holidayName?: string;
+        };
+        GridRowV1: {
+            /** Format: uuid */
+            employeeId?: string;
+            name?: string;
+            jobTitle?: string;
+            patternName?: string;
+            cells?: components["schemas"]["GridCellV1"][];
+            totals?: components["schemas"]["GridTotalsV1"];
+            /** Format: int32 */
+            holidayBalance?: number;
+        };
+        GridSettingsV1: {
+            /** @enum {string} */
+            weekStart?: "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY";
+        };
+        GridTotalsV1: {
+            weeks?: components["schemas"]["WeekTotalV1"][];
+            /** Format: int64 */
+            monthMinutes?: number;
+            /** Format: int64 */
+            nightMinutes?: number;
+        };
+        PublisherV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
+        ScheduleDepartmentV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
+        ScheduleGridV1: {
+            department?: components["schemas"]["ScheduleDepartmentV1"];
+            month?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "PUBLISHED" | "SUPERSEDED";
+            /** Format: date-time */
+            publishedAt?: string;
+            publishedBy?: components["schemas"]["PublisherV1"];
+            settings?: components["schemas"]["GridSettingsV1"];
+            days?: components["schemas"]["GridDayV1"][];
+            shifts?: components["schemas"]["ShiftRefV1"][];
+            rows?: components["schemas"]["GridRowV1"][];
+            coverage?: components["schemas"]["GridCoverageV1"][];
+            violations?: components["schemas"]["ViolationV1"][];
+            previousMonthScheduled?: boolean;
+        };
+        ShiftRefV1: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+            archived?: boolean;
+        };
+        ViolationV1: {
+            key?: string;
+            /** @enum {string} */
+            code?: "SHIFT_OVERLAP" | "OUTSIDE_EMPLOYMENT" | "WORK_ON_ABSENCE" | "INTER_SHIFT_REST" | "CONSECUTIVE_WORK_DAYS" | "DAILY_HOURS" | "WEEKLY_REST" | "WEEKLY_HOURS" | "MONTHLY_AVERAGE" | "INTRA_SHIFT_BREAK" | "SUNDAY_OFF" | "HOLIDAY_COMPENSATION" | "COVERAGE" | "BREAK_COVERAGE";
+            /** @enum {string} */
+            severity?: "BLOCKING" | "LEGAL_WARNING" | "ADVISORY";
+            /** Format: uuid */
+            employeeId?: string;
+            dates?: string[];
+            facts?: {
+                [key: string]: unknown;
+            };
+            legalSource?: string;
+            known?: boolean;
+        };
+        WeekTotalV1: {
+            /** Format: date */
+            start?: string;
+            /** Format: int64 */
+            minutes?: number;
+        };
+        PublishScheduleRequestV1: {
+            acknowledged: string[];
         };
         PasswordResetRequestV1: {
             /** Format: email */
@@ -860,6 +1464,16 @@ export interface components {
             activeEmployees?: number;
             firstAdminInvitation?: components["schemas"]["AdminInvitationV1"];
         };
+        KnownWarningRequestV1: {
+            /** @enum {string} */
+            ruleCode: "SHIFT_OVERLAP" | "OUTSIDE_EMPLOYMENT" | "WORK_ON_ABSENCE" | "INTER_SHIFT_REST" | "CONSECUTIVE_WORK_DAYS" | "DAILY_HOURS" | "WEEKLY_REST" | "WEEKLY_HOURS" | "MONTHLY_AVERAGE" | "INTRA_SHIFT_BREAK" | "SUNDAY_OFF" | "HOLIDAY_COMPENSATION" | "COVERAGE" | "BREAK_COVERAGE";
+            employeeIds: string[];
+            reason: string;
+        };
+        CreatedWarningV1: {
+            /** Format: uuid */
+            id?: string;
+        };
         CreateInvitationRequestV1: {
             name: string;
             /** Format: email */
@@ -882,6 +1496,24 @@ export interface components {
             /** Format: date-time */
             expiresAt?: string;
             departmentIds?: string[];
+        };
+        HolidayRequestV1: {
+            /** Format: uuid */
+            establishmentId: string;
+            /** Format: date */
+            date: string;
+            name: string;
+            /** @enum {string} */
+            scope: "NATIONAL" | "STATE" | "MUNICIPAL";
+        };
+        HolidayV1: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: date */
+            date?: string;
+            name?: string;
+            /** @enum {string} */
+            scope?: "NATIONAL" | "STATE" | "MUNICIPAL";
         };
         CreateEmployeeRequestV1: {
             name: string;
@@ -914,6 +1546,39 @@ export interface components {
             /** Format: date */
             dismissalDate: string;
         };
+        PatternAssignmentRequestV1: {
+            /** Format: uuid */
+            patternId: string;
+            /** Format: date */
+            anchorDate: string;
+            /** Format: date */
+            validFrom: string;
+            overrides: components["schemas"]["PositionOverrideV1"][];
+        };
+        PositionOverrideV1: {
+            /** Format: int32 */
+            position: number;
+            /** Format: uuid */
+            shiftId?: string;
+        };
+        PatternAssignmentV1: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            patternId?: string;
+            patternName?: string;
+            /** Format: date */
+            anchorDate?: string;
+            /** Format: date */
+            validFrom?: string;
+            /** Format: date */
+            validTo?: string;
+            overrides?: components["schemas"]["PositionOverrideV1"][];
+        };
+        AssignmentPreviewV1: {
+            days?: components["schemas"]["GridCellV1"][];
+            violations?: components["schemas"]["ViolationV1"][];
+        };
         DepartmentRequestV1: {
             /** Format: uuid */
             establishmentId: string;
@@ -923,6 +1588,21 @@ export interface components {
             /** Format: email */
             email: string;
             password: string;
+        };
+        DayChangeV1: {
+            /** Format: uuid */
+            employeeId: string;
+            /** Format: date */
+            date: string;
+            /** @enum {string} */
+            kind: "UNSET" | "WORK" | "REST" | "HOLIDAY_OFF" | "VACATION" | "MEDICAL_LEAVE" | "OTHER_LEAVE";
+            /** Format: uuid */
+            shiftId?: string;
+            /** Format: time-local */
+            breakStart?: string;
+        };
+        EditDaysRequestV1: {
+            changes: components["schemas"]["DayChangeV1"][];
         };
         UpdateSubscriptionRequestV1: {
             plan?: string;
@@ -951,6 +1631,35 @@ export interface components {
             /** Format: int64 */
             activeEmployees?: number;
             nearEmployeeLimit?: boolean;
+        };
+        HolidayQueueV1: {
+            /** Format: date */
+            date?: string;
+            holidayName?: string;
+            byShift?: components["schemas"]["ShiftSuggestionV1"][];
+            order?: components["schemas"]["QueuedEmployeeV1"][];
+        };
+        QueuedEmployeeV1: {
+            /** Format: uuid */
+            employeeId?: string;
+            name?: string;
+            /** Format: int32 */
+            workedInYear?: number;
+            workedLast?: boolean;
+        };
+        ShiftSuggestionV1: {
+            /** Format: uuid */
+            shiftId?: string;
+            /** Format: int32 */
+            needed?: number;
+            suggested?: string[];
+        };
+        PatternTemplateV1: {
+            key?: string;
+            name?: string;
+            twelveByThirtySix?: boolean;
+            requiresAgreement?: boolean;
+            positions?: ("WORK" | "REST")[];
         };
         InvitationPreviewV1: {
             companyName?: string;
@@ -1064,6 +1773,23 @@ export interface components {
             id?: string;
             name?: string;
         };
+        KnownWarningV1: {
+            /** Format: uuid */
+            id?: string;
+            /** @enum {string} */
+            ruleCode?: "SHIFT_OVERLAP" | "OUTSIDE_EMPLOYMENT" | "WORK_ON_ABSENCE" | "INTER_SHIFT_REST" | "CONSECUTIVE_WORK_DAYS" | "DAILY_HOURS" | "WEEKLY_REST" | "WEEKLY_HOURS" | "MONTHLY_AVERAGE" | "INTRA_SHIFT_BREAK" | "SUNDAY_OFF" | "HOLIDAY_COMPENSATION" | "COVERAGE" | "BREAK_COVERAGE";
+            employees?: components["schemas"]["WarnedEmployeeV1"][];
+            reason?: string;
+            /** Format: uuid */
+            createdBy?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        WarnedEmployeeV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
         PageResponseInvitationV1: {
             content?: components["schemas"]["InvitationV1"][];
             /** Format: int32 */
@@ -1128,6 +1854,108 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    update: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShiftRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShiftV1"];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduleSettingsV1"];
+                };
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScheduleSettingsV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduleSettingsV1"];
+                };
+            };
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatternRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternV1"];
+                };
+            };
+        };
+    };
     changeDepartments: {
         parameters: {
             query?: never;
@@ -1154,7 +1982,7 @@ export interface operations {
             };
         };
     };
-    update: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1202,7 +2030,7 @@ export interface operations {
             };
         };
     };
-    update_1: {
+    update_4: {
         parameters: {
             query?: never;
             header?: {
@@ -1230,6 +2058,32 @@ export interface operations {
             };
         };
     };
+    setOpening: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employeeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HolidayOpeningV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HolidayBalanceV1"];
+                };
+            };
+        };
+    };
     rename: {
         parameters: {
             query?: never;
@@ -1252,6 +2106,56 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["DepartmentV1"];
+                };
+            };
+        };
+    };
+    get_1: {
+        parameters: {
+            query: {
+                departmentId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CoverageRequirementV1"][];
+                };
+            };
+        };
+    };
+    replace: {
+        parameters: {
+            query: {
+                departmentId: string;
+            };
+            header?: {
+                "If-Match"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CoverageRequirementV1"][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CoverageRequirementV1"][];
                 };
             };
         };
@@ -1298,6 +2202,267 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SessionV1"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: {
+                status?: "ACTIVE" | "ARCHIVED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShiftV1"][];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShiftRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShiftV1"];
+                };
+            };
+        };
+    };
+    reactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShiftV1"];
+                };
+            };
+        };
+    };
+    archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShiftV1"];
+                };
+            };
+        };
+    };
+    regenerate: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                departmentId: string;
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegenerateScheduleRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduleGridV1"];
+                };
+            };
+        };
+    };
+    publish: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                departmentId: string;
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublishScheduleRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduleGridV1"];
+                };
+            };
+        };
+    };
+    generate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                departmentId: string;
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduleGridV1"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: {
+                status?: "ACTIVE" | "ARCHIVED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternV1"][];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatternRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternV1"];
+                };
+            };
+        };
+    };
+    reactivate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternV1"];
+                };
+            };
+        };
+    };
+    archive_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternV1"];
                 };
             };
         };
@@ -1394,7 +2559,7 @@ export interface operations {
             };
         };
     };
-    list: {
+    list_2: {
         parameters: {
             query: {
                 status?: "TRIAL" | "ACTIVE" | "PAST_DUE" | "SUSPENDED" | "CANCELLED";
@@ -1418,7 +2583,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1484,7 +2649,53 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    list_3: {
+        parameters: {
+            query: {
+                departmentId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["KnownWarningV1"][];
+                };
+            };
+        };
+    };
+    create_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KnownWarningRequestV1"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CreatedWarningV1"];
+                };
+            };
+        };
+    };
+    list_4: {
         parameters: {
             query: {
                 status?: "PENDING" | "ACCEPTED" | "EXPIRED" | "REVOKED";
@@ -1508,7 +2719,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -1554,7 +2765,54 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_5: {
+        parameters: {
+            query: {
+                establishmentId: string;
+                year: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HolidayV1"][];
+                };
+            };
+        };
+    };
+    create_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HolidayRequestV1"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HolidayV1"];
+                };
+            };
+        };
+    };
+    list_6: {
         parameters: {
             query: {
                 status?: "ACTIVE" | "ARCHIVED";
@@ -1577,7 +2835,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -1601,7 +2859,7 @@ export interface operations {
             };
         };
     };
-    reactivate: {
+    reactivate_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1623,7 +2881,7 @@ export interface operations {
             };
         };
     };
-    archive: {
+    archive_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1645,7 +2903,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_7: {
         parameters: {
             query: {
                 q?: string;
@@ -1671,7 +2929,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -1845,6 +3103,80 @@ export interface operations {
             };
         };
     };
+    history: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employeeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternAssignmentV1"][];
+                };
+            };
+        };
+    };
+    assign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employeeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatternAssignmentRequestV1"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternAssignmentV1"];
+                };
+            };
+        };
+    };
+    preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employeeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatternAssignmentRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssignmentPreviewV1"];
+                };
+            };
+        };
+    };
     listOptions: {
         parameters: {
             query?: never;
@@ -1865,7 +3197,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -1889,7 +3221,7 @@ export interface operations {
             };
         };
     };
-    reactivate_1: {
+    reactivate_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1911,7 +3243,7 @@ export interface operations {
             };
         };
     };
-    archive_1: {
+    archive_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1975,7 +3307,36 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    edit: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                departmentId: string;
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditDaysRequestV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduleGridV1"];
+                };
+            };
+        };
+    };
+    update_5: {
         parameters: {
             query?: never;
             header?: {
@@ -2003,7 +3364,7 @@ export interface operations {
             };
         };
     };
-    update_3: {
+    update_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -2049,7 +3410,75 @@ export interface operations {
             };
         };
     };
-    preview: {
+    get_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                departmentId: string;
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduleGridV1"];
+                };
+            };
+        };
+    };
+    suggest: {
+        parameters: {
+            query: {
+                date: string;
+            };
+            header?: never;
+            path: {
+                departmentId: string;
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HolidayQueueV1"];
+                };
+            };
+        };
+    };
+    templates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PatternTemplateV1"][];
+                };
+            };
+        };
+    };
+    preview_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2093,7 +3522,7 @@ export interface operations {
             };
         };
     };
-    history: {
+    history_1: {
         parameters: {
             query: {
                 pageable: components["schemas"]["Pageable"];
@@ -2117,7 +3546,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_8: {
         parameters: {
             query: {
                 unread?: boolean;
@@ -2140,7 +3569,7 @@ export interface operations {
             };
         };
     };
-    list_5: {
+    list_9: {
         parameters: {
             query: {
                 role?: "PLATFORM_ADMIN" | "COMPANY_ADMIN" | "MANAGER" | "EMPLOYEE";
@@ -2180,6 +3609,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MyEmployeeV1"];
+                };
+            };
+        };
+    };
+    find: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employeeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HolidayBalanceV1"];
                 };
             };
         };
@@ -2227,6 +3678,46 @@ export interface operations {
         };
     };
     revoke_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    revoke_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    delete: {
         parameters: {
             query?: never;
             header?: never;

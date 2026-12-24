@@ -30,7 +30,7 @@ All code, names and identifiers are in English. Lines starting with *PT:* are sh
   - `BLOCKING`: only the physically impossible or contradicting data (overlapping shifts, work during approved absence/vacation, employee not hired or already dismissed, end before start). Cannot be saved.
   - `LEGAL_WARNING`: law rules (11 h inter-shift rest, more than 6 consecutive days, fewer than 2 rest days in the week, weekly/monthly limit, break rules, worked holiday without compensation). **Never blocks**; publishing requires explicit confirmation, recorded in the version.
   - `ADVISORY`: good practices and "preferably" rules. Display only.
-- Recurring warnings can be marked as **known** (with a reason) per rule + employees + pattern: shown collapsed, no confirmation each month.
+- Recurring warnings can be marked as **known** (with a reason) per rule + employees (any occurrence of that rule for them): shown collapsed, no confirmation each month.
 - Violations are **never persisted**; they are recalculated on every change. Only a snapshot is stored when publishing.
 - Messages are in plain Portuguese: what the law asks, what the schedule has, the risk, and the source (e.g. "CLT art. 66"). Never present it as legal advice.
 *PT: regra trabalhista avisa, nunca impede. Só o impossível bloqueia. Violação é calculada, não salva.*

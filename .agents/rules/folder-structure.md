@@ -55,8 +55,8 @@ br/com/easyescala/
 ├── EasyEscalaApplication.java
 ├── identity/       users, login, roles, memberships, invitations, password reset   (layered)
 ├── company/        companies, establishments, departments, holidays, labor agreements (layered)
-├── workforce/      employees, schedule assignments, employee import             (layered)
-├── scheduling/     shifts, patterns, generator, rule engine, monthly schedule  (HEXAGONAL)
+├── workforce/      employees, employee import, roster for schedules             (layered)
+├── scheduling/     shifts, patterns, pattern assignments, generator, rules     (HEXAGONAL)
 ├── absence/        absences, medical certificates, vacations                   (layered)
 ├── billing/        subscription, plan, active-employee limit, trial            (layered)
 ├── notification/   in-app notifications and e-mail sending (EmailSender port)  (layered)

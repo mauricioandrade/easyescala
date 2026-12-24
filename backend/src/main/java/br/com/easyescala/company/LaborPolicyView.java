@@ -4,5 +4,5 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record LaborPolicyView(LocalDate validFrom, LocalDate validTo, BigDecimal weeklyHoursLimit,
-        String legalSource) {
+        String legalSource, LaborRuleParameters rules) {
 }

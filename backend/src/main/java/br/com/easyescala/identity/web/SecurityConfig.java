@@ -53,6 +53,16 @@ class SecurityConfig {
                         .requestMatchers("/api/v1/employees/**").hasAnyRole(COMPANY_ADMIN, MANAGER)
                         .requestMatchers("/api/v1/me/**").hasAnyRole(TENANT_ROLES)
                         .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasAnyRole(COMPANY_ADMIN, MANAGER)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/holidays").hasAnyRole(COMPANY_ADMIN, MANAGER)
+                        .requestMatchers("/api/v1/holidays/**").hasRole(COMPANY_ADMIN)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/shifts", "/api/v1/schedule-patterns/**",
+                                "/api/v1/schedule-settings", "/api/v1/coverage-requirements")
+                        .hasAnyRole(COMPANY_ADMIN, MANAGER)
+                        .requestMatchers("/api/v1/shifts/**", "/api/v1/schedule-patterns/**",
+                                "/api/v1/schedule-settings/**", "/api/v1/coverage-requirements/**")
+                        .hasRole(COMPANY_ADMIN)
+                        .requestMatchers("/api/v1/schedules/**", "/api/v1/known-warnings/**")
+                        .hasAnyRole(COMPANY_ADMIN, MANAGER)
                         .requestMatchers("/api/v1/establishments/**", "/api/v1/departments/**")
                         .hasRole(COMPANY_ADMIN)
                         .requestMatchers("/api/v1/notifications/**").hasAnyRole(TENANT_ROLES)

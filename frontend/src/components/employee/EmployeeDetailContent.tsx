@@ -7,6 +7,8 @@ import { EmployeeDataList } from "./EmployeeDataList";
 import { EmployeeHistory } from "./EmployeeHistory";
 import { EmployeeStatusBadge } from "./EmployeeStatusBadge";
 import { EmployeeWarnings } from "./EmployeeWarnings";
+import { HolidayBalanceCard } from "./HolidayBalanceCard";
+import { PatternAssignmentCard } from "./PatternAssignmentCard";
 import { PendingTransferNotice } from "./PendingTransferNotice";
 
 function readOnlyMessage(employee: EmployeeDetail): string {
@@ -26,6 +28,8 @@ export function EmployeeDetailContent({ employee }: { employee: Versioned<Employ
       <div className="grid gap-4 md:grid-cols-2">
         <EmployeeDataList employee={detail} />
         <AppAccessCard employee={detail} />
+        <PatternAssignmentCard employee={detail} />
+        <HolidayBalanceCard employee={detail} />
       </div>
       <EmployeeHistory history={detail.history} />
     </div>
