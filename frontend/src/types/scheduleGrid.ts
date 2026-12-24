@@ -71,3 +71,7 @@ export type ScheduleGrid = {
 };
 
 export type ScheduleRef = { departmentId: string; month: string };
+
+export type DayValue = { kind: Exclude<DayKind, "UNSET">; shiftId: string | null; breakStart: string | null };
+
+export type DayChange = DayValue & { employeeId: string; date: string };

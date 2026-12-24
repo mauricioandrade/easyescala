@@ -84,6 +84,10 @@ export const handlers: HttpHandler[] = [
     HttpResponse.json([coverageRequirement()], { headers: { ETag: '"8"' } })),
   http.get("*/api/v1/schedules/:departmentId/:month", () =>
     HttpResponse.json(scheduleGrid(), { headers: { ETag: SCHEDULE_ETAG } })),
+  http.patch("*/api/v1/schedules/:departmentId/:month/days", () =>
+    HttpResponse.json(scheduleGrid(), { headers: { ETag: '"1"' } })),
+  http.post("*/api/v1/schedules/:departmentId/:month/regenerate", () =>
+    HttpResponse.json(scheduleGrid(), { headers: { ETag: '"1"' } })),
   http.post("*/api/v1/schedules/:departmentId/:month/generate", () =>
     HttpResponse.json(scheduleGrid(), { status: 201, headers: { ETag: SCHEDULE_ETAG } })),
   http.get("*/api/v1/employees/:id/pattern-assignments", () => HttpResponse.json([patternAssignment()])),

@@ -1,24 +1,29 @@
+import type { GridSelection } from "@/hooks/useGridSelection";
 import type { GridRow as Row } from "@/types/scheduleGrid";
+import { isInside } from "@/utils/gridSelection";
 import { cellKey, type CellMark } from "@/utils/scheduleCells";
 import type { TonedShift } from "@/utils/scheduleTones";
 import { GridCell } from "./GridCell";
+import { RowHeader } from "./RowHeader";
 import { TotalsCells } from "./TotalsCells";
 
-type GridRowProps = { row: Row; shifts: Map<string, TonedShift>; marks: Map<string, CellMark> };
+type GridRowProps = {
+  row: Row;
+  index: number;
+  shifts: Map<string, TonedShift>;
+  marks: Map<string, CellMark>;
+  selection?: GridSelection;
+};
 
-export function GridRow({ row, shifts, marks }: GridRowProps) {
+export function GridRow({ row, index, shifts, marks, selection }: GridRowProps) {
   return (
     <tr>
-      <th scope="row" className="sticky left-0 z-10 max-w-32 border-r border-b bg-background px-2
-        sm:max-w-52 sm:px-3 py-1 text-left font-medium">
-        <span className="block truncate" title={row.name}>{row.name}</span>
-        <span className="block truncate text-xs font-normal text-muted-foreground">
-          {row.patternName ?? "Sem padrão"}
-        </span>
-      </th>
-      {row.cells.map((cell) => (
-        <GridCell key={cell.date} cell={cell} shift={shifts.get(cell.shiftId ?? "")}
-          mark={marks.get(cellKey(row.employeeId, cell.date))} />
+      <RowHeader row={row} />
+      {row.cells.map((cell, col) => (
+        <GridCell key={cell.date} cell={cell} shift={shifts.get(cell.shiftId ?? "")} row={index} col={col}
+          mark={marks.get(cellKey(row.employeeId, cell.date))}
+          isTabStop={selection && selection.focus.row === index && selection.focus.col === col}
+          isSelected={selection && isInside(selection.area, { row: index, col })} />
       ))}
       <TotalsCells totals={row.totals} holidayBalance={row.holidayBalance} />
     </tr>

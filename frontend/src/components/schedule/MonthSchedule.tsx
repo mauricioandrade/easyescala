@@ -13,7 +13,7 @@ export function MonthSchedule({ departmentId, month }: ScheduleRef) {
     <QueryState isPending={schedule.isPending} error={schedule.error} isEmpty={schedule.data?.data.rows.length === 0}
       emptyMessage="Ninguém está neste setor neste mês. Cadastre ou transfira funcionários para montar a escala."
       onRetry={() => void schedule.refetch()}>
-      {schedule.data && <ScheduleBoard grid={schedule.data.data} />}
+      {schedule.data && <ScheduleBoard schedule={schedule.data} />}
     </QueryState>
   );
 }

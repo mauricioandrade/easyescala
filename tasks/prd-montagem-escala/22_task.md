@@ -33,15 +33,21 @@ Admin e gestor selecionam células por mouse ou teclado, aplicam turno, folga ou
 
 ## Testes
 
-- [ ] useGridSelection.test: mover, estender, limpar
-- [ ] ScheduleGrid.edit.test: aplicar folga em 3 células pelo teclado; turno em férias mostra o motivo; trocar café; regerar Ana
+- [x] useGridSelection.test: mover, estender, limpar
+- [x] ScheduleGrid.edit.test: aplicar folga em 3 células pelo teclado; turno em férias mostra o motivo; trocar café; regerar Ana
 
 ## Critérios de pronto
 
-- [ ] RF-11, RF-12 e RF-29 atendidos na tela
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-11, RF-12 e RF-29 atendidos na tela
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Padrão WAI-ARIA de grid. Sem arrastar e soltar.
+- Feito:
+  - A lógica pura da seleção está em `utils/gridSelection.ts`; `useGridSelection` só liga teclado e mouse. Home e End vão ao começo e ao fim do mês.
+  - Dias travados podem entrar na seleção, mas ficam de fora da mudança, e a janela avisa quantos.
+  - "Trocar só o café" aparece quando todos os dias selecionados têm o mesmo turno, com faixas de café.
+  - `utils/refusedViolations.ts` lê os problemas de uma recusa; a tarefa 23 pode usar no `409` da publicação.
+  - No celular não há Shift: dá para alterar um dia por vez. Seleção de vários dias por toque não está no PRD.
