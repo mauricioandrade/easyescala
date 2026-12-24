@@ -45,8 +45,24 @@ Nenhum. Os itens 1 e 2 são bugs, mas exigem uma combinação incomum (turno not
 | `LaborPolicy.java:81`, `PatternTemplate.java:9`, `ContextBuilder.java:87`, `PatternDays.tsx:20`, `ShiftDialog.tsx:9`, `ScheduleGrid.edit.test.tsx:39` | Linhas com mais de 120 caracteres. | Quebrar. |
 | `e2e/support/escala.ts` (104), `PatternEditor.test.tsx` (110), `ScheduleSetupView.test.tsx` (105) | Arquivos com mais de 100 linhas. | Separar ao mexer neles. |
 
-## Veredito
+## Veredito (antes das correções)
 
 **Precisa de ajustes.** 0 críticos, 5 importantes, 11 sugestões.
 
 Os itens 1 a 3 são da mesma família: o que o motor enxerga nas bordas do mês e do setor. Vale corrigi-los juntos. Os itens 4 e 5 são só de teste.
+
+## Correções aplicadas (2026-12-24)
+
+| Item | O que mudou |
+|---|---|
+| 1. Virada do mês | O contexto passou a trazer o dia 1 do mês seguinte (`ElsewhereDays.nextMonth`), usado só pelo `OverlapRule`. A noite de 28/02 que invade 01/03 é recusada (422). A interjornada na virada continua aparecendo só no mês seguinte, como antes. |
+| 2. Transferência no meio do mês | O contexto traz os dias do mês em outro setor (`ElsewhereDays.month`), conferidos com o `workforce`. Sobreposição, interjornada, dias seguidos, repouso, horas da semana, média do mês, domingos e folga de feriado contam a pessoa inteira. Na grade, só o total da semana inclui o outro setor; as células, o total do mês e a cobertura seguem só com o setor. |
+| 3. Semana repetida | A semana só é reportada se tiver um dia trabalhado deste mês e deste setor. |
+| 4. Isolamento | Novo `SchedulingIsolationIT`: padrões, fila de feriado, prévia e configurações da escala. |
+| 5. E2E | Datas calculadas (`e2e/support/scheduleDates.ts`): sempre o próximo fevereiro que ainda não começou. |
+
+Testes novos: `ElsewhereDaysRulesTest`, `ScheduleElsewhereIT`, `SchedulingIsolationIT` e mais casos em `WeeklyRestRuleTest` e `WeeklyHoursRuleTest`.
+
+Verificações depois das correções: `./mvnw verify` passou e o E2E passou (5/5), também com a data de hoje simulada em 01/03/2027. O frontend não mudou, por isso os testes dele não foram rodados de novo.
+
+**Veredito: pronto para PR.** As 11 sugestões seguem abertas; da lista de linhas longas, só a do `ContextBuilder` foi resolvida.

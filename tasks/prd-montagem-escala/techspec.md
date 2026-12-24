@@ -100,11 +100,13 @@ Violation(code, severity, employeeId?, dates, facts, legalSource, known)
 
 - **Contexto:**
   - os dias do mês do setor e os dias dos 6 dias anteriores dos mesmos funcionários, em qualquer setor (RF-19);
+  - os dias dos mesmos funcionários em outras escalas (`ElsewhereDays`): os do mês em outro setor, no caso de transferência, e o dia 1 do mês seguinte, usado só na sobreposição (RF-16). Não entram na grade nem na cobertura;
   - os feriados da unidade;
   - `EffectiveRules` para cada data do intervalo, resolvido uma vez por data distinta;
   - a cobertura do setor, as configurações da empresa e os avisos conhecidos ativos.
 - **Execução:**
   - cada regra é independente e recebe o contexto inteiro;
+  - uma regra só reporta o problema que tem pelo menos um dia deste mês e deste setor (`ScheduleContext.concerns`);
   - o `RuleEngine` junta as violações e marca `known = true` quando um aviso conhecido ativo tem o mesmo `RuleCode` e inclui o funcionário;
   - violações sem funcionário (cobertura) nunca são conhecidas;
   - violações nunca são persistidas, salvo no snapshot da publicação.
