@@ -1,6 +1,7 @@
 package br.com.easyescala.scheduling.application.service;
 
 import br.com.easyescala.scheduling.application.port.out.DepartmentPort;
+import br.com.easyescala.scheduling.domain.DepartmentRef;
 import br.com.easyescala.shared.error.NotFoundException;
 import br.com.easyescala.shared.tenant.AccessScope;
 import java.util.UUID;
@@ -15,11 +16,11 @@ class DepartmentAccess {
         this.departments = departments;
     }
 
-    UUID requireEstablishment(AccessScope scope, UUID departmentId) {
+    DepartmentRef requireActive(AccessScope scope, UUID departmentId) {
         if (!scope.canAccessDepartment(departmentId)) {
             throw new NotFoundException();
         }
-        return departments.findEstablishmentOf(scope.requireCompanyId(), departmentId)
+        return departments.findActive(scope.requireCompanyId(), departmentId)
                 .orElseThrow(NotFoundException::new);
     }
 }

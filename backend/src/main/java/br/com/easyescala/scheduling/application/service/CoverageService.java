@@ -30,7 +30,7 @@ class CoverageService implements ManageCoverageUseCase {
     @Override
     @Transactional(readOnly = true)
     public DepartmentCoverage get(AccessScope scope, UUID departmentId) {
-        departments.requireEstablishment(scope, departmentId);
+        departments.requireActive(scope, departmentId);
         return coverages.find(scope.requireCompanyId(), departmentId);
     }
 

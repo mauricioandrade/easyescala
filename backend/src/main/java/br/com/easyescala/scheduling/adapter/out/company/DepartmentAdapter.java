@@ -1,8 +1,8 @@
 package br.com.easyescala.scheduling.adapter.out.company;
 
 import br.com.easyescala.company.DepartmentDirectory;
-import br.com.easyescala.company.DepartmentView;
 import br.com.easyescala.scheduling.application.port.out.DepartmentPort;
+import br.com.easyescala.scheduling.domain.DepartmentRef;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
@@ -17,7 +17,8 @@ class DepartmentAdapter implements DepartmentPort {
     }
 
     @Override
-    public Optional<UUID> findEstablishmentOf(UUID companyId, UUID departmentId) {
-        return directory.findActive(companyId, departmentId).map(DepartmentView::establishmentId);
+    public Optional<DepartmentRef> findActive(UUID companyId, UUID departmentId) {
+        return directory.findActive(companyId, departmentId)
+                .map(view -> new DepartmentRef(view.id(), view.name(), view.establishmentId()));
     }
 }

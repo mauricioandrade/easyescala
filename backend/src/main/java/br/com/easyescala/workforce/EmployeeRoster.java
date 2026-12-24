@@ -5,12 +5,12 @@ import br.com.easyescala.shared.tenant.AccessScope;
 import br.com.easyescala.workforce.data.DepartmentAssignmentRepository;
 import br.com.easyescala.workforce.data.Employee;
 import br.com.easyescala.workforce.data.EmployeeRepository;
-import br.com.easyescala.workforce.service.EmployeeTimeline;
 import br.com.easyescala.workforce.service.EmployeeTimelines;
 import br.com.easyescala.workforce.service.EmployeeTimelines.ScopedEmployee;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
@@ -47,9 +47,10 @@ public class EmployeeRoster {
             throw new NotFoundException();
         }
         var ids = assignments.findEmployeeIdsPostedUntil(scope.requireCompanyId(), departmentId, period.to());
+        var dates = period.from().datesUntil(period.to().plusDays(1)).toList();
         var byId = employees.findAllById(ids).stream().collect(Collectors.toMap(Employee::getId, Function.identity()));
         return timelines.of(ids).entrySet().stream()
-                .map(entry -> toEntry(byId.get(entry.getKey()), daysIn(entry.getValue(), departmentId, period)))
+                .map(entry -> toEntry(byId.get(entry.getKey()), dates, entry.getValue().awayDays(departmentId, dates)))
                 .filter(entry -> !entry.days().isEmpty())
                 .sorted(Comparator.comparing(RosterEntry::name, String.CASE_INSENSITIVE_ORDER))
                 .toList();
@@ -79,16 +80,10 @@ public class EmployeeRoster {
         }
     }
 
-    private static List<LocalDate> daysIn(EmployeeTimeline timeline, UUID departmentId, Period period) {
-        return period.from().datesUntil(period.to().plusDays(1))
-                .filter(timeline::isActiveOn)
-                .filter(day -> timeline.departmentOn(day).filter(departmentId::equals).isPresent())
-                .toList();
-    }
-
-    private static RosterEntry toEntry(Employee employee, List<LocalDate> days) {
+    private static RosterEntry toEntry(Employee employee, List<LocalDate> dates, Map<LocalDate, AwayReason> awayDays) {
         var data = employee.data();
-        return new RosterEntry(employee.getId(), data.name(), data.jobTitle(), days);
+        var days = dates.stream().filter(date -> !awayDays.containsKey(date)).toList();
+        return new RosterEntry(employee.getId(), data.name(), data.jobTitle(), days, awayDays);
     }
 
     /**

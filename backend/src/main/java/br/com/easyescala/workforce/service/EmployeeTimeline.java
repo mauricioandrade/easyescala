@@ -1,11 +1,14 @@
 package br.com.easyescala.workforce.service;
 
 import br.com.easyescala.shared.tenant.AccessScope;
+import br.com.easyescala.workforce.AwayReason;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public record EmployeeTimeline(List<EmploymentPeriod> employments, List<Posting> postings, LocalDate today) {
 
@@ -55,6 +58,23 @@ public record EmployeeTimeline(List<EmploymentPeriod> employments, List<Posting>
 
     public boolean isActiveOn(LocalDate date) {
         return employments.stream().anyMatch(period -> period.covers(date));
+    }
+
+    /**
+     * The dates on which the employee cannot work in the department, each with its reason.
+     */
+    public Map<LocalDate, AwayReason> awayDays(UUID departmentId, List<LocalDate> dates) {
+        return dates.stream()
+                .filter(date -> !isActiveOn(date) || departmentOn(date).filter(departmentId::equals).isEmpty())
+                .collect(Collectors.toMap(date -> date, this::awayReasonOn));
+    }
+
+    private AwayReason awayReasonOn(LocalDate date) {
+        if (isActiveOn(date)) {
+            return AwayReason.OTHER_DEPARTMENT;
+        }
+        return date.isBefore(employments.getFirst().admissionDate()) ? AwayReason.BEFORE_ADMISSION
+                : AwayReason.DISMISSED;
     }
 
     public boolean isWritableBy(AccessScope scope) {

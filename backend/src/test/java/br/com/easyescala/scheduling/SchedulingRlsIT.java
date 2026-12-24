@@ -44,7 +44,8 @@ class SchedulingRlsIT extends ApiIntegrationTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"schedule_settings", "shifts", "schedule_patterns", "schedule_pattern_positions",
-        "coverage_requirements", "pattern_assignments", "pattern_assignment_overrides", "holiday_balance_openings"})
+        "coverage_requirements", "pattern_assignments", "pattern_assignment_overrides", "holiday_balance_openings",
+        "monthly_schedules", "day_assignments", "work_segments", "known_warnings", "known_warning_employees"})
     void shouldForceRowLevelSecurityOnEverySchedulingTable(String table) {
         var forced = jdbcClient.sql("SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE relname = ?")
                 .param(table).query(Boolean.class).single();

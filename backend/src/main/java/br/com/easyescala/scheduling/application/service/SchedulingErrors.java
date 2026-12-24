@@ -36,4 +36,23 @@ final class SchedulingErrors {
         return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "pattern-archived",
                 "Este padrão está arquivado. Reative o padrão ou escolha outro.");
     }
+
+    static BusinessException scheduleNotGenerated() {
+        return new BusinessException(HttpStatus.NOT_FOUND, "schedule-not-generated",
+                "A escala deste mês ainda não foi gerada.");
+    }
+
+    static BusinessException scheduleExists() {
+        return new BusinessException(HttpStatus.CONFLICT, "schedule-exists", "A escala deste mês já foi gerada.");
+    }
+
+    static BusinessException schedulePublished() {
+        return new BusinessException(HttpStatus.CONFLICT, "schedule-published",
+                "Esta escala já foi publicada e não pode ser alterada.");
+    }
+
+    static BusinessException monthOutOfRange(int maxMonths) {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "month-out-of-range",
+                "Escolha um mês até %d meses antes ou depois do atual.".formatted(maxMonths));
+    }
 }
