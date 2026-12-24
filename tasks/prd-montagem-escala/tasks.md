@@ -29,8 +29,8 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 23 | Frontend: publicar, avisos conhecidos e fila do feriado | 15, 16, 22 | não | feita |
 | 24 | E2E do fluxo principal | 17 a 23 | não | feita |
 | 25 | Correção do QA: avisar quando não há escala do mês anterior | 24 | sim (com 27) | feita |
-| 26 | Correção do QA: item do painel de problemas leva à célula | 25 | não | pendente |
-| 27 | Correção do QA: campo "Turno do modelo" dentro da caixa | 24 | sim (com 25) | pendente |
+| 26 | Correção do QA: item do painel de problemas leva à célula | 25 | não | em andamento |
+| 27 | Correção do QA: campo "Turno do modelo" dentro da caixa | 24 | sim (com 25) | feita |
 
 Status possíveis: pendente · em andamento · feita · bloqueada
 

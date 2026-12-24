@@ -27,15 +27,17 @@ No diálogo "Novo padrão", o campo "Turno do modelo" respeita a largura da caix
 
 ## Testes
 
-- [ ] PatternEditor.test e PatternsPanel.test continuam verdes
-- [ ] Conferência no navegador em 1280 px e 390 px com o turno "NN · Noite sem intervalo" (o jsdom não mede largura); anotar o resultado nas notas
+- [x] PatternEditor.test e PatternsPanel.test continuam verdes
+- [x] Conferência no navegador em 1280 px e 390 px com o turno "NN · Noite sem intervalo" (o jsdom não mede largura); anotar o resultado nas notas
 
 ## Critérios de pronto
 
-- [ ] Nenhum campo passa da borda do diálogo nas duas larguras
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] Nenhum campo passa da borda do diálogo nas duas larguras
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Só estilo: não mudar o comportamento do campo.
+
+Conferência no navegador (Playwright, turno "NN · Noite sem intervalo"): antes, o campo passava da caixa em 1280 px e em 390 px; depois, nenhum campo passa nas duas larguras. O mesmo ajuste corrigiu o campo "Setor" da aba Cobertura em 390 px com nome de setor comprido. A aba Feriados continua igual. A tela Escala também usa o campo e não foi medida aqui.
