@@ -20,6 +20,7 @@ public final class ContextBuilder {
     private final Map<DayRef, DayKind> priorKinds = new HashMap<>();
     private final List<KnownWarning> known = new ArrayList<>();
     private final Set<LocalDate> holidays = new HashSet<>();
+    private ElsewhereDays elsewhere = ElsewhereDays.NONE;
     private YearMonth month = ScheduleFixtures.FEBRUARY_2027;
     private List<CoverageRequirement> coverage = List.of();
     private ScheduleSettings settings = ScheduleSettings.DEFAULT;
@@ -29,7 +30,7 @@ public final class ContextBuilder {
     }
 
     public static ContextBuilder of(DayAssignment... days) {
-        return new ContextBuilder(List.of(days));
+        return of(List.of(days));
     }
 
     public static ContextBuilder of(List<DayAssignment> days) {
@@ -71,6 +72,11 @@ public final class ContextBuilder {
         return this;
     }
 
+    public ContextBuilder elsewhere(List<DayAssignment> monthDays, DayAssignment... nextMonth) {
+        elsewhere = new ElsewhereDays(monthDays, List.of(nextMonth));
+        return this;
+    }
+
     public ContextBuilder commerce() {
         settings = new ScheduleSettings(DayOfWeek.MONDAY, true, 1);
         return this;
@@ -82,17 +88,12 @@ public final class ContextBuilder {
     }
 
     public ScheduleContext build() {
-        var dates = month.atDay(1).minusDays(ScheduleContext.PREVIOUS_DAYS)
-                .datesUntil(month.atEndOfMonth().plusDays(1));
-        var calendar = new LegalCalendar(holidays, dates.collect(Collectors.toMap(date -> date, ScheduleFixtures::lawOn)));
-        days.forEach(day -> allowed.computeIfAbsent(day.employeeId(), id -> allMonthDays()));
-        var cycle = twelveByThirtySix.stream().collect(Collectors.toMap(id -> id, id -> allMonthDays()));
+        var monthDays = month.atDay(1).datesUntil(month.atEndOfMonth().plusDays(1)).collect(Collectors.toSet());
+        var calendar = new LegalCalendar(holidays, ScheduleFixtures.lawsOf(month));
+        days.forEach(day -> allowed.computeIfAbsent(day.employeeId(), id -> monthDays));
         var setup = new ScheduleSetup(settings, Map.of(), new DepartmentCoverage(UUID.randomUUID(), coverage));
-        return new ScheduleContext(month, days, new StaffWindow(allowed, cycle), calendar, setup, known,
-                priorKinds);
-    }
-
-    private Set<LocalDate> allMonthDays() {
-        return month.atDay(1).datesUntil(month.atEndOfMonth().plusDays(1)).collect(Collectors.toSet());
+        var cycle = twelveByThirtySix.stream().collect(Collectors.toMap(id -> id, id -> monthDays));
+        var staff = new StaffWindow(allowed, cycle);
+        return new ScheduleContext(month, days, staff, calendar, setup, known, priorKinds, elsewhere);
     }
 }

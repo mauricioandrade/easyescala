@@ -26,6 +26,8 @@ class WeeklyRestRuleTest {
         "2027-05, MONDAY, 2027-04-26, MMMMMM-, 1",
         "2027-05, MONDAY, 2027-05-31, M, 0",
         "2027-04, MONDAY, 2027-04-26, MMMMM, 0",
+        "2027-07, MONDAY, 2027-07-26, MMMMMM-, 1",
+        "2027-08, MONDAY, 2027-07-26, MMMMMM-, 0",
         "2026-12, MONDAY, 2026-12-07, MMMMMM-, 0",
         "2026-12, MONDAY, 2026-12-07, MMMMMMM, 1",
         "2026-12, WEDNESDAY, 2026-12-09, MMMMMM-, 0",

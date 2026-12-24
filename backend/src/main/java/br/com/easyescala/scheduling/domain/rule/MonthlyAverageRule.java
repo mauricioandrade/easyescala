@@ -9,7 +9,6 @@ import br.com.easyescala.scheduling.domain.ScheduleWeek;
 import br.com.easyescala.scheduling.domain.Violation;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * Maximum weekly average of the month: hours of the month / (days of the month / 7), against the average of the
@@ -19,8 +18,9 @@ public final class MonthlyAverageRule implements ScheduleRule {
 
     @Override
     public List<Violation> check(ScheduleContext context) {
-        return context.monthDays().stream().filter(DayAssignment::isWork)
-                .collect(Collectors.groupingBy(DayAssignment::employeeId)).values().stream()
+        return context.workDaysByEmployee().values().stream()
+                .map(days -> days.stream().filter(day -> context.isInMonth(day.date())).toList())
+                .filter(context::concerns)
                 .filter(worked -> PlannedHours.worked(worked).toMinutes() > monthLimitMinutes(context))
                 .map(worked -> violation(context, worked))
                 .toList();

@@ -7,6 +7,7 @@ import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public final class ScheduleFixtures {
@@ -35,6 +36,11 @@ public final class ScheduleFixtures {
             return rules(Duration.ofHours(44), 1);
         }
         return rules(Duration.ofHours(date.isBefore(LocalDate.of(2027, 12, 16)) ? 42 : 40), 2);
+    }
+
+    public static Map<LocalDate, EffectiveRules> lawsOf(YearMonth month) {
+        return month.atDay(1).minusDays(ScheduleContext.PREVIOUS_DAYS).datesUntil(month.atEndOfMonth().plusDays(1))
+                .collect(Collectors.toMap(date -> date, ScheduleFixtures::lawOn));
     }
 
     /**

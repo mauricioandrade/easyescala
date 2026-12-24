@@ -6,6 +6,7 @@ import br.com.easyescala.scheduling.application.port.out.LaborRulesPort;
 import br.com.easyescala.scheduling.application.port.out.SettingsRepositoryPort;
 import br.com.easyescala.scheduling.application.port.out.ShiftRepositoryPort;
 import br.com.easyescala.scheduling.domain.DepartmentCoverage;
+import br.com.easyescala.scheduling.domain.ElsewhereDays;
 import br.com.easyescala.scheduling.domain.LegalCalendar;
 import br.com.easyescala.scheduling.domain.PatternAssignment;
 import br.com.easyescala.scheduling.domain.ScheduleContext;
@@ -59,7 +60,7 @@ class AssignmentPreviewer {
         var setup = new ScheduleSetup(settings.find(companyId).orElse(ScheduleSettings.DEFAULT), shiftsById,
                 new DepartmentCoverage(departmentId, List.of()));
         return new ScheduleContext(YearMonth.from(window.start()), days, staffOf(assignment, window), calendar, setup,
-                List.of(), Map.of());
+                List.of(), Map.of(), ElsewhereDays.NONE);
     }
 
     private Map<UUID, Shift> shiftsOf(UUID companyId, PatternAssignment assignment) {

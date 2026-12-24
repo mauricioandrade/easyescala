@@ -7,16 +7,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
  * Everything the rules look at: the month of a department, the days of its employees (with the
- * {@value #PREVIOUS_DAYS} days before the month, in any department), the legal calendar, the setup,
- * the known warnings and, while editing, the kind each changed day had before.
+ * {@value #PREVIOUS_DAYS} days before the month, in any department) and those they have in other schedules, the legal
+ * calendar, the setup, the known warnings and, while editing, the kind each changed day had before. A problem concerns
+ * the schedule when one of its days is of this month and department.
  */
 public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWindow staff, LegalCalendar calendar,
-        ScheduleSetup setup, List<KnownWarning> knownWarnings, Map<DayRef, DayKind> priorKinds) {
+        ScheduleSetup setup, List<KnownWarning> knownWarnings, Map<DayRef, DayKind> priorKinds,
+        ElsewhereDays elsewhere) {
 
     public static final int PREVIOUS_DAYS = 6;
 
@@ -27,7 +28,7 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
     }
 
     public ScheduleContext withPriorKinds(Map<DayRef, DayKind> kinds) {
-        return new ScheduleContext(month, days, staff, calendar, setup, knownWarnings, kinds);
+        return new ScheduleContext(month, days, staff, calendar, setup, knownWarnings, kinds, elsewhere);
     }
 
     /**
@@ -35,7 +36,7 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
      */
     public ScheduleContext movedTo(YearMonth other) {
         var known = days.stream().filter(day -> !day.date().isAfter(other.atEndOfMonth())).toList();
-        return new ScheduleContext(other, known, staff, calendar, setup, knownWarnings, priorKinds);
+        return new ScheduleContext(other, known, staff, calendar, setup, knownWarnings, priorKinds, elsewhere);
     }
 
     public LocalDate firstDay() {
@@ -67,12 +68,19 @@ public record ScheduleContext(YearMonth month, List<DayAssignment> days, StaffWi
     }
 
     public Map<UUID, List<DayAssignment>> workDaysByEmployee() {
-        return days.stream().filter(DayAssignment::isWork)
-                .collect(Collectors.groupingBy(DayAssignment::employeeId));
+        return elsewhere.joinedByEmployee(days, DayAssignment::isWork);
     }
 
     public Map<UUID, List<DayAssignment>> daysByEmployee() {
-        return days.stream().collect(Collectors.groupingBy(DayAssignment::employeeId));
+        return elsewhere.joinedByEmployee(days, day -> true);
+    }
+
+    public boolean concerns(List<DayAssignment> problem) {
+        return problem.stream().anyMatch(this::isOwn);
+    }
+
+    public boolean isOwn(DayAssignment day) {
+        return isInMonth(day.date()) && !elsewhere.month().contains(day);
     }
 
     public Optional<DayKind> priorKind(DayRef day) {

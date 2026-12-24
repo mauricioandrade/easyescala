@@ -31,7 +31,8 @@ final class GridRowsV1 {
 
     private GridRowV1 row(StaffMember member) {
         var days = daysByEmployee.getOrDefault(member.employeeId(), List.of());
-        var byDate = days.stream().collect(Collectors.toMap(DayAssignment::date, Function.identity()));
+        var byDate = days.stream().filter(view.context()::isOwn)
+                .collect(Collectors.toMap(DayAssignment::date, Function.identity()));
         var cells = view.context().monthDates().stream()
                 .map(date -> byDate.containsKey(date) ? cell(byDate.get(date)) : locked(member, date)).toList();
         return new GridRowV1(member.employeeId(), member.name(), member.jobTitle(),

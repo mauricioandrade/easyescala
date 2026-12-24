@@ -5,13 +5,13 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Planned hours of an employee: each schedule week that touches the month, the month, and the night time of the month
- * in reduced night hours.
+ * Planned hours of an employee: each schedule week that touches the month, in any department, and the month of this
+ * schedule, with its night time in reduced night hours.
  */
 public record PlannedTotals(List<WeekTotal> weeks, Duration month, Duration night) {
 
     public static PlannedTotals of(ScheduleContext context, List<DayAssignment> employeeDays) {
-        var monthDays = employeeDays.stream().filter(day -> context.isInMonth(day.date())).toList();
+        var monthDays = employeeDays.stream().filter(day -> context.isOwn(day)).toList();
         var weeks = context.weeks().stream().map(week -> totalOf(week, employeeDays)).toList();
         var night = monthDays.stream().map(day -> reducedNight(context, day)).reduce(Duration.ZERO, Duration::plus);
         return new PlannedTotals(weeks, PlannedHours.worked(monthDays), night);

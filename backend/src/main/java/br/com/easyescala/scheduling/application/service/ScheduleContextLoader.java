@@ -34,21 +34,25 @@ class ScheduleContextLoader {
     private final ShiftRepositoryPort shifts;
     private final CoverageRepositoryPort coverages;
     private final KnownWarningRepositoryPort knownWarnings;
+    private final ElsewhereDaysLoader elsewhere;
 
     ScheduleContextLoader(ScheduleRepositoryPort schedules, SettingsRepositoryPort settings,
-            ShiftRepositoryPort shifts, CoverageRepositoryPort coverages, KnownWarningRepositoryPort knownWarnings) {
+            ShiftRepositoryPort shifts, CoverageRepositoryPort coverages, KnownWarningRepositoryPort knownWarnings,
+            ElsewhereDaysLoader elsewhere) {
         this.schedules = schedules;
         this.settings = settings;
         this.shifts = shifts;
         this.coverages = coverages;
         this.knownWarnings = knownWarnings;
+        this.elsewhere = elsewhere;
     }
 
     ScheduleContext load(UUID companyId, ScheduleMonth month, List<DayAssignment> monthDays) {
         var window = month.staff().window();
         var days = Stream.concat(previousDays(companyId, month, window).stream(), monthDays.stream()).toList();
         return new ScheduleContext(month.month(), days, window, month.calendar(), setup(companyId, month),
-                knownWarnings.findActive(companyId).stream().map(KnownWarningRecord::warning).toList(), Map.of());
+                knownWarnings.findActive(companyId).stream().map(KnownWarningRecord::warning).toList(), Map.of(),
+                elsewhere.load(companyId, month));
     }
 
     private Collection<DayAssignment> previousDays(UUID companyId, ScheduleMonth month, StaffWindow window) {

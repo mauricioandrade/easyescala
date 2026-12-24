@@ -25,6 +25,7 @@ public final class InterShiftRestRule implements ScheduleRule {
     private static Stream<Violation> check(ScheduleContext context, List<DayAssignment> workDays) {
         return IntStream.range(1, workDays.size())
                 .filter(index -> context.isInMonth(workDays.get(index).date()))
+                .filter(index -> context.concerns(workDays.subList(index - 1, index + 1)))
                 .filter(index -> isShort(context, workDays.get(index - 1), workDays.get(index)))
                 .mapToObj(index -> violation(context, workDays.get(index - 1), workDays.get(index)));
     }

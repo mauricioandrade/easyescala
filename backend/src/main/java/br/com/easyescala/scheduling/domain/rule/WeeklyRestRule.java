@@ -24,8 +24,8 @@ public final class WeeklyRestRule implements ScheduleRule {
     private static Stream<Violation> check(ScheduleContext context, List<DayAssignment> workDays) {
         return context.weeks().stream().flatMap(week -> {
             var worked = workDays.stream().filter(day -> week.contains(day.date())).toList();
-            return restDays(worked) < minimum(context, week) ? Stream.of(violation(context, week, worked))
-                    : Stream.empty();
+            var tooFew = context.concerns(worked) && restDays(worked) < minimum(context, week);
+            return tooFew ? Stream.of(violation(context, week, worked)) : Stream.empty();
         });
     }
 

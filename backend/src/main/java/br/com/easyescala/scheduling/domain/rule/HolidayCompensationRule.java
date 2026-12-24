@@ -28,7 +28,7 @@ public final class HolidayCompensationRule implements ScheduleRule {
         var inWeek = days.stream().filter(day -> week.contains(day.date())).toList();
         var daysOff = inWeek.stream().filter(day -> day.kind() == DayKind.HOLIDAY_OFF).count();
         return inWeek.stream().filter(day -> isOwedDayOff(context, day)).skip(daysOff)
-                .filter(day -> context.isInMonth(day.date()))
+                .filter(context::isOwn)
                 .map(day -> violation(context, week, day));
     }
 

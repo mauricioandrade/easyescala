@@ -25,7 +25,8 @@ public final class WeeklyHoursRule implements ScheduleRule {
     private static Stream<Violation> check(ScheduleContext context, List<DayAssignment> workDays) {
         return context.weeks().stream().flatMap(week -> {
             var worked = workDays.stream().filter(day -> week.contains(day.date())).toList();
-            var exceeds = PlannedHours.worked(worked).toMinutes() > limitMinutes(context, week);
+            var exceeds = context.concerns(worked)
+                    && PlannedHours.worked(worked).toMinutes() > limitMinutes(context, week);
             return exceeds ? Stream.of(violation(context, week, worked)) : Stream.empty();
         });
     }

@@ -18,7 +18,7 @@ public final class ConsecutiveWorkDaysRule implements ScheduleRule {
     public List<Violation> check(ScheduleContext context) {
         return context.workDaysByEmployee().values().stream()
                 .flatMap(days -> runsOf(days).stream())
-                .filter(run -> context.isInMonth(run.getLast().date()))
+                .filter(run -> context.isInMonth(run.getLast().date()) && context.concerns(run))
                 .filter(run -> run.size() > maximum(context, run))
                 .map(run -> violation(context, run))
                 .toList();

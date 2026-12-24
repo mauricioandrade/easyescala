@@ -20,7 +20,7 @@ public final class SundayOffRule implements ScheduleRule {
     public List<Violation> check(ScheduleContext context) {
         return context.workDaysByEmployee().values().stream()
                 .flatMap(days -> runsOfSundays(days).stream())
-                .filter(run -> context.isInMonth(run.getLast().date()))
+                .filter(run -> context.isInMonth(run.getLast().date()) && context.concerns(run))
                 .filter(run -> run.size() >= maxWeeks(context, run))
                 .map(run -> violation(context, run))
                 .toList();
