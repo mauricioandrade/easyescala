@@ -7,11 +7,17 @@ import java.util.Map;
 /**
  * Legal parameters of the schedule rules in force on a date. Sources are keyed by rule code.
  */
-public record LaborRuleParameters(Rest rest, Breaks breaks, Sunday sunday, Night night,
+public record LaborRuleParameters(Daily daily, Rest rest, Breaks breaks, Sunday sunday, Night night,
         boolean twelveByThirtySixHolidayCompensated, Map<String, String> ruleSources) {
 
     public LaborRuleParameters {
         ruleSources = Map.copyOf(ruleSources);
+    }
+
+    /**
+     * Maximum hours of a work day with overtime, and the maximum in the 12x36.
+     */
+    public record Daily(Duration limit, Duration twelveByThirtySixLimit) {
     }
 
     /**

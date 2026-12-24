@@ -123,6 +123,7 @@ Esta entrega cobre o coração do EasyEscala (visão §6.1). O admin e o gestor 
 | RF-22 | Aviso grave quando houver mais de 6 dias seguidos de trabalho | Sequência de dias | Aviso com o período | US-07 | Must |
 | RF-23 | Aviso grave quando uma semana da escala tiver menos de 2 repousos | Semana | Aviso com a semana | US-07 | Must |
 | RF-24 | Aviso grave quando as horas planejadas passarem do limite semanal da lei ou da média do mês (com o excedente mostrado, como na 12x36) | Horas planejadas | Aviso com horas e excedente | US-07 | Must |
+| RF-24A | Aviso grave quando a jornada planejada de um dia passar do máximo da lei com hora extra (8 h + 2 h; na 12x36, 12 h), decisão de 23/12/2026 | Dia de trabalho | Aviso com as horas e o excedente | US-07 | Must |
 | RF-25 | Aviso grave quando o intervalo de um turno estiver fora da regra (acima de 6 h: de 1 h a 2 h; de 4 h a 6 h: 15 min) | Turno | Aviso com o intervalo | US-07 | Must |
 | RF-26 | Regra do domingo: empresa de comércio, aviso grave após 3 semanas sem domingo de folga; demais empresas, atenção após 4 semanas | Domingos | Aviso conforme a configuração | US-07 | Must |
 | RF-27 | Cada feriado trabalhado gera 1 folga devida no saldo do funcionário; aviso grave quando a folga não estiver marcada na mesma semana da escala do feriado; feriado na folga não gera nada; na 12x36 o feriado já é compensado (padrão da CLT) | Feriados trabalhados | Saldo atualizado e aviso | US-10 | Must |

@@ -42,4 +42,4 @@ Status possíveis: pendente · em andamento · feita · bloqueada
 - **Onda 7:** 23
 - **Onda 8:** 24 (E2E)
 
-Migrations: V10 (tarefa 1), V11 (2), V12 (4), V13 (7), V14 (13). Eu crio os arquivos; o usuário aplica no banco local.
+Migrations: V10 (tarefa 1), V11 (2), V12 (4), V13 (7), V14 (13), V15 (turno de 24 h), V16 (jornada diária). Eu crio os arquivos; o usuário aplica no banco local.

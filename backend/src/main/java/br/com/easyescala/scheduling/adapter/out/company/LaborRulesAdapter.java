@@ -6,6 +6,7 @@ import br.com.easyescala.company.LaborRuleParameters;
 import br.com.easyescala.scheduling.application.port.out.LaborRulesPort;
 import br.com.easyescala.scheduling.domain.EffectiveRules;
 import br.com.easyescala.scheduling.domain.EffectiveRules.Breaks;
+import br.com.easyescala.scheduling.domain.EffectiveRules.Daily;
 import br.com.easyescala.scheduling.domain.EffectiveRules.Night;
 import br.com.easyescala.scheduling.domain.EffectiveRules.Rest;
 import br.com.easyescala.scheduling.domain.EffectiveRules.SundayOff;
@@ -53,6 +54,7 @@ class LaborRulesAdapter implements LaborRulesPort {
         var sunday = parameters.sunday();
         var night = parameters.night();
         return new EffectiveRules(weeklyLimit,
+                new Daily(parameters.daily().limit(), parameters.daily().twelveByThirtySixLimit()),
                 new Rest(rest.minInterShiftRest(), rest.maxConsecutiveWorkDays(), rest.minWeeklyRestDays()),
                 toBreaks(parameters.breaks()), new SundayOff(sunday.maxWeeksCommerce(), sunday.weeksOther()),
                 new Night(night.start(), night.end(), night.reducedHour()),

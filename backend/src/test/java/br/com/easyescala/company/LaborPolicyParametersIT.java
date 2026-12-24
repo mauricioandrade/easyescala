@@ -28,6 +28,8 @@ class LaborPolicyParametersIT extends IntegrationTest {
     void shouldExposeRestBreakSundayAndNightParametersInForce() {
         var rules = provider.forDate(LocalDate.parse("2027-02-01")).rules();
 
+        assertThat(rules.daily().limit()).isEqualTo(Duration.ofHours(10));
+        assertThat(rules.daily().twelveByThirtySixLimit()).isEqualTo(Duration.ofHours(12));
         assertThat(rules.rest().minInterShiftRest()).isEqualTo(Duration.ofHours(11));
         assertThat(rules.rest().maxConsecutiveWorkDays()).isEqualTo(6);
         assertThat(rules.breaks().longBreakMin()).isEqualTo(Duration.ofHours(1));
@@ -44,6 +46,7 @@ class LaborPolicyParametersIT extends IntegrationTest {
         var rules = provider.forDate(LocalDate.parse("2027-02-01")).rules();
 
         assertThat(rules.ruleSources()).containsEntry("INTER_SHIFT_REST", "CLT art. 66")
+                .containsEntry("DAILY_HOURS", "CLT arts. 59 e 59-A")
                 .containsEntry("WEEKLY_REST", "Emenda Constitucional 141/2026");
     }
 }

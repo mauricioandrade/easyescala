@@ -25,7 +25,8 @@ public final class ScheduleFixtures {
         var breaks = new EffectiveRules.Breaks(Duration.ofHours(6), Duration.ofHours(1), Duration.ofHours(2),
                 Duration.ofHours(4), Duration.ofMinutes(15));
         var night = new EffectiveRules.Night(LocalTime.of(22, 0), LocalTime.of(5, 0), Duration.ofSeconds(3150));
-        return new EffectiveRules(weeklyLimit, rest, breaks, new EffectiveRules.SundayOff(3, 4), night, true,
+        var daily = new EffectiveRules.Daily(Duration.ofHours(10), Duration.ofHours(12));
+        return new EffectiveRules(weeklyLimit, daily, rest, breaks, new EffectiveRules.SundayOff(3, 4), night, true,
                 Map.of("INTER_SHIFT_REST", "CLT art. 66", "WEEKLY_HOURS", "EC 141/2026"));
     }
 

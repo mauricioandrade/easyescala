@@ -3,6 +3,7 @@ package br.com.easyescala.scheduling.application.service;
 import br.com.easyescala.scheduling.domain.rule.BreakCoverageRule;
 import br.com.easyescala.scheduling.domain.rule.ConsecutiveWorkDaysRule;
 import br.com.easyescala.scheduling.domain.rule.CoverageRule;
+import br.com.easyescala.scheduling.domain.rule.DailyHoursRule;
 import br.com.easyescala.scheduling.domain.rule.HolidayCompensationRule;
 import br.com.easyescala.scheduling.domain.rule.InterShiftRestRule;
 import br.com.easyescala.scheduling.domain.rule.IntraShiftBreakRule;
@@ -29,6 +30,7 @@ class ScheduleRulesConfig {
                 new WorkOnAbsenceRule(),
                 new InterShiftRestRule(),
                 new ConsecutiveWorkDaysRule(),
+                new DailyHoursRule(),
                 new WeeklyRestRule(),
                 new WeeklyHoursRule(),
                 new MonthlyAverageRule(),

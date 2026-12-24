@@ -2,6 +2,7 @@ package br.com.easyescala.company.data;
 
 import br.com.easyescala.company.LaborRuleParameters;
 import br.com.easyescala.company.LaborRuleParameters.Breaks;
+import br.com.easyescala.company.LaborRuleParameters.Daily;
 import br.com.easyescala.company.LaborRuleParameters.Night;
 import br.com.easyescala.company.LaborRuleParameters.Rest;
 import br.com.easyescala.company.LaborRuleParameters.Sunday;
@@ -30,6 +31,9 @@ public class LaborPolicy {
     private LocalDate validTo;
     private BigDecimal weeklyHoursLimit;
     private String legalSource;
+    private int dailyLimitMinutes;
+    @Column(name = "twelve_by_thirty_six_daily_limit_minutes")
+    private int twelveByThirtySixDailyLimitMinutes;
     private int minInterShiftRestMinutes;
     private int maxConsecutiveWorkDays;
     private int minWeeklyRestDays;
@@ -68,12 +72,13 @@ public class LaborPolicy {
     }
 
     public LaborRuleParameters rules() {
+        var daily = new Daily(minutes(dailyLimitMinutes), minutes(twelveByThirtySixDailyLimitMinutes));
         var rest = new Rest(minutes(minInterShiftRestMinutes), maxConsecutiveWorkDays, minWeeklyRestDays);
         var breaks = new Breaks(minutes(longShiftThresholdMinutes), minutes(longBreakMinMinutes),
                 minutes(longBreakMaxMinutes), minutes(shortShiftThresholdMinutes), minutes(shortBreakMinMinutes));
         var night = new Night(timeOf(nightStartMinute), timeOf(nightEndMinute), Duration.ofSeconds(nightHourSeconds));
-        return new LaborRuleParameters(rest, breaks, new Sunday(sundayOffMaxWeeksCommerce, sundayOffWeeksOther),
-                night, twelveByThirtySixHolidayCompensated, ruleSources);
+        return new LaborRuleParameters(daily, rest, breaks,
+                new Sunday(sundayOffMaxWeeksCommerce, sundayOffWeeksOther), night, twelveByThirtySixHolidayCompensated, ruleSources);
     }
 
     private static LocalTime timeOf(int minuteOfDay) {

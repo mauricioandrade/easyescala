@@ -117,6 +117,7 @@ Violation(code, severity, employeeId?, dates, facts, legalSource, known)
 | `WORK_ON_ABSENCE` | BLOCKING | trocar diretamente um dia de férias, atestado ou afastamento por turno |
 | `INTER_SHIFT_REST` | LEGAL_WARNING | descanso entre o fim de um período e o início do próximo < `minInterShiftRest` (11 h) |
 | `CONSECUTIVE_WORK_DAYS` | LEGAL_WARNING | sequência de dias com trabalho > `maxConsecutiveWorkDays` (6) |
+| `DAILY_HOURS` | LEGAL_WARNING | horas do dia, sem o intervalo > `dailyLimit` (10 h; 12 h na 12x36), RF-24A, `V16` |
 | `WEEKLY_REST` | LEGAL_WARNING | semana da escala (início configurável) com folgas < `minWeeklyRestDays` (2; 1 antes de 16/12/2026) |
 | `WEEKLY_HOURS` | LEGAL_WARNING | horas da semana > `weeklyHoursLimit` do dia (semana que cruza mudança de lei: limite proporcional por dia) |
 | `MONTHLY_AVERAGE` | LEGAL_WARNING | horas do mês ÷ (dias do mês ÷ 7) > limite semanal (média ponderada por dia se o mês cruza mudança de lei); fórmula provisória isolada nesta regra |
@@ -407,6 +408,7 @@ Nenhuma. A grade é feita com os componentes atuais (Tailwind/shadcn). Datas no 
 | RF-22 | `ConsecutiveWorkDaysRule` |
 | RF-23 | `WeeklyRestRule` |
 | RF-24 | `WeeklyHoursRule`, `MonthlyAverageRule` (excedente em `facts`) |
+| RF-24A | `DailyHoursRule` |
 | RF-25 | `IntraShiftBreakRule` |
 | RF-26 | `SundayOffRule` + `schedule_settings.commerce` + `twelveByThirtySix` |
 | RF-27 | `HolidayCompensationRule`, `HolidayBalance` |

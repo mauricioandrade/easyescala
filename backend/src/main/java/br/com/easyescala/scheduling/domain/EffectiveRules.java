@@ -8,8 +8,8 @@ import java.util.Map;
  * The legal parameters in force on one date: the law or a stricter collective agreement.
  * Never built from constants: it comes from the labor policy with its validity.
  */
-public record EffectiveRules(Duration weeklyLimit, Rest rest, Breaks breaks, SundayOff sundayOff, Night night,
-        boolean twelveByThirtySixHolidayCompensated, Map<String, String> sources) {
+public record EffectiveRules(Duration weeklyLimit, Daily daily, Rest rest, Breaks breaks, SundayOff sundayOff,
+        Night night, boolean twelveByThirtySixHolidayCompensated, Map<String, String> sources) {
 
     public EffectiveRules {
         sources = Map.copyOf(sources);
@@ -17,6 +17,12 @@ public record EffectiveRules(Duration weeklyLimit, Rest rest, Breaks breaks, Sun
 
     public String sourceOf(RuleCode code) {
         return sources.get(code.name());
+    }
+
+    /**
+     * Maximum hours of a work day with overtime, and the maximum in the 12x36.
+     */
+    public record Daily(Duration limit, Duration twelveByThirtySixLimit) {
     }
 
     /**
