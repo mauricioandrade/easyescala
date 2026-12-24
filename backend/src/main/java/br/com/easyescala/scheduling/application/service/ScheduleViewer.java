@@ -45,8 +45,8 @@ class ScheduleViewer {
 
     ScheduleView view(UUID companyId, ScheduleMonth month, MonthlySchedule schedule) {
         var days = month.staff().completeMonth(schedules.findDays(companyId, schedule.id()));
-        return withPublisher(withBalances(companyId,
-                check(schedule, month, contexts.load(companyId, month, days))));
+        var view = check(schedule, month, contexts.load(companyId, month, days));
+        return withPublisher(withBalances(companyId, withPreviousMonth(companyId, view)));
     }
 
     /**
@@ -72,12 +72,18 @@ class ScheduleViewer {
         var days = draft.days().stream().map(day -> editedByDay.getOrDefault(day.day(), day)).toList();
         var priorKinds = draft.days().stream().filter(day -> editedByDay.containsKey(day.day()))
                 .collect(Collectors.toMap(DayAssignment::day, DayAssignment::kind));
-        return check(schedule, draft.month(),
-                contexts.load(draft.companyId(), draft.month(), days).withPriorKinds(priorKinds));
+        var context = contexts.load(draft.companyId(), draft.month(), days).withPriorKinds(priorKinds);
+        return withPreviousMonth(draft.companyId(), check(schedule, draft.month(), context));
+    }
+
+    private ScheduleView withPreviousMonth(UUID companyId, ScheduleView view) {
+        var schedule = view.schedule();
+        return view.withPreviousMonthScheduled(schedules
+                .findCurrent(companyId, schedule.departmentId(), schedule.month().minusMonths(1)).isPresent());
     }
 
     private ScheduleView check(MonthlySchedule schedule, ScheduleMonth month, ScheduleContext context) {
         var violations = ruleEngine.validate(context).stream().sorted(MOST_SEVERE_FIRST).toList();
-        return new ScheduleView(schedule, month, context, violations, Map.of(), null);
+        return new ScheduleView(schedule, month, context, violations, Map.of(), null, false);
     }
 }

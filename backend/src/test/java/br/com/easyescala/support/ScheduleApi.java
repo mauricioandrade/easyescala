@@ -64,6 +64,10 @@ public final class ScheduleApi {
         return work.replace("}", ",\"breakStart\":\"" + breakStart + "\"}");
     }
 
+    public static boolean previousMonthScheduled(MvcResult grid) throws Exception {
+        return Json.<Boolean>read(grid, "$.previousMonthScheduled");
+    }
+
     public static <T> List<T> cells(MvcResult grid, UUID employeeId, String field) {
         return Json.read(grid, "$.rows[?(@.employeeId == '%s')].cells[*].%s".formatted(employeeId, field));
     }

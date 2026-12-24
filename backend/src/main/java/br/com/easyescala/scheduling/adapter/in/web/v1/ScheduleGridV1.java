@@ -12,11 +12,13 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The whole schedule of a department in a month. Times are HH:mm and durations are in minutes.
+ * The whole schedule of a department in a month. Without a schedule of the previous month, the rules that look back
+ * only saw the days of this one. Times are HH:mm and durations are in minutes.
  */
 record ScheduleGridV1(ScheduleDepartmentV1 department, YearMonth month, ScheduleStatus status, Instant publishedAt,
         PublisherV1 publishedBy, GridSettingsV1 settings, List<GridDayV1> days, List<ShiftRefV1> shifts,
-        List<GridRowV1> rows, List<GridCoverageV1> coverage, List<ViolationV1> violations) {
+        List<GridRowV1> rows, List<GridCoverageV1> coverage, List<ViolationV1> violations,
+        boolean previousMonthScheduled) {
 
     record ScheduleDepartmentV1(UUID id, String name) {
     }

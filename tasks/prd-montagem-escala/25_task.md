@@ -33,18 +33,19 @@ Quando o setor não tem escala do mês anterior no sistema, a tela avisa que as 
 
 ## Testes
 
-- [ ] ScheduleGenerationIT: sem mês anterior → `false`; com mês anterior gerado → `true`; escala do mês anterior só em outro setor → `false`
-- [ ] ScheduleEditIT ou equivalente: a resposta da edição mantém o valor
-- [ ] ScheduleView.test: o aviso aparece no primeiro mês, inclusive sem problemas, e some quando há mês anterior
+- [x] ScheduleGenerationIT: sem mês anterior → `false`; com mês anterior gerado → `true`; escala do mês anterior só em outro setor → `false`
+- [x] ScheduleEditIT ou equivalente: a resposta da edição mantém o valor
+- [x] ScheduleView.test: o aviso aparece no primeiro mês, inclusive sem problemas, e some quando há mês anterior
 
 ## Critérios de pronto
 
-- [ ] O aviso aparece ao gerar o primeiro mês e some no mês seguinte
-- [ ] O aviso não é uma violação: não pede confirmação ao publicar nem entra no snapshot
-- [ ] Comando de verificação passa: `(cd backend && ./mvnw verify) && cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] O aviso aparece ao gerar o primeiro mês e some no mês seguinte
+- [x] O aviso não é uma violação: não pede confirmação ao publicar nem entra no snapshot
+- [x] Comando de verificação passa: `(cd backend && ./mvnw verify) && cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 - É uma informação da tela, não uma regra trabalhista: não criar `RuleCode`.
 - Funcionário transferido: o critério é o setor da escala, não cada pessoa.
+- Os testes ficaram em `SchedulePreviousMonthIT` e `FirstMonthNotice.test.tsx`: `ScheduleGenerationIT`, `ScheduleEditIT` e `ScheduleView.test.tsx` passariam de 100 linhas.

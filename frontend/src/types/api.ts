@@ -1366,6 +1366,7 @@ export interface components {
             rows?: components["schemas"]["GridRowV1"][];
             coverage?: components["schemas"]["GridCoverageV1"][];
             violations?: components["schemas"]["ViolationV1"][];
+            previousMonthScheduled?: boolean;
         };
         ShiftRefV1: {
             /** Format: uuid */

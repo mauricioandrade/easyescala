@@ -2,6 +2,7 @@ import { useId } from "react";
 import type { ScheduleGrid } from "@/types/scheduleGrid";
 import { DISCLAIMER } from "@/utils/violationMessages";
 import { bySeverity, countLabel } from "@/utils/scheduleCells";
+import { FirstMonthNotice } from "./FirstMonthNotice";
 import { KnownViolations } from "./KnownViolations";
 import { KnownWarningDialog } from "./KnownWarningDialog";
 import { ViolationSections } from "./ViolationSections";
@@ -17,6 +18,7 @@ export function ViolationPanel({ grid }: { grid: ScheduleGrid }) {
       <div className="grid gap-1">
         <h2 id={titleId} className="text-lg font-semibold">Problemas da escala</h2>
         <p aria-live="polite" className="text-sm">{summary || "Nenhum problema encontrado."}</p>
+        {!grid.previousMonthScheduled && <FirstMonthNotice month={grid.month} />}
         <p className="text-sm text-muted-foreground">{DISCLAIMER}</p>
       </div>
       <ViolationSections violations={active} names={grid} renderLegalAction={(group) => (

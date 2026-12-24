@@ -68,6 +68,7 @@ export type ScheduleGrid = {
   rows: GridRow[];
   coverage: GridCoverage[];
   violations: Violation[];
+  previousMonthScheduled: boolean;
 };
 
 export type ScheduleRef = { departmentId: string; month: string };

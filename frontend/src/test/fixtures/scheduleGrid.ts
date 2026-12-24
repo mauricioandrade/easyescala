@@ -44,7 +44,7 @@ export function scheduleGrid(overrides: Partial<ScheduleGrid> = {}): ScheduleGri
     rows: [gridRow()],
     coverage: [{ date: "2027-02-06", shiftId: "s-1", required: 2, scheduled: 1,
       breakGaps: [{ time: "09:00", working: 0 }] }],
-    violations: [shortRest()], ...overrides,
+    violations: [shortRest()], previousMonthScheduled: true, ...overrides,
   };
 }
 

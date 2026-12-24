@@ -31,7 +31,7 @@ final class ScheduleGridMapperV1 {
                 new GridSettingsV1(view.context().setup().settings().weekStart()), days(view), shifts(view),
                 new GridRowsV1(view).rows(), ShiftStaffing.of(view.context()).stream()
                         .map(ScheduleGridMapperV1::coverage).toList(),
-                view.violations().stream().map(ViolationV1::from).toList());
+                view.violations().stream().map(ViolationV1::from).toList(), view.previousMonthScheduled());
     }
 
     private static List<GridDayV1> days(ScheduleView view) {
