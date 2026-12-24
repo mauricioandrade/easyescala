@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useGridSelection } from "@/hooks/useGridSelection";
+import type { GridSelection } from "@/hooks/useGridSelection";
 import type { Versioned } from "@/services/apiClient";
 import type { ScheduleGrid as Grid } from "@/types/scheduleGrid";
 import { selectedDays } from "@/utils/gridSelection";
@@ -9,10 +8,15 @@ import { RegenerateDialog } from "./RegenerateDialog";
 import { ScheduleGrid } from "./ScheduleGrid";
 import { SelectionBar } from "./SelectionBar";
 
-export function EditableSchedule({ schedule }: { schedule: Versioned<Grid> }) {
+type EditableScheduleProps = {
+  schedule: Versioned<Grid>;
+  selection: GridSelection;
+  isPicking: boolean;
+  onPicked: () => void;
+};
+
+export function EditableSchedule({ schedule, selection, isPicking, onPicked }: EditableScheduleProps) {
   const grid = schedule.data;
-  const [isPicking, setIsPicking] = useState(false);
-  const selection = useGridSelection({ rows: grid.rows.length, cols: grid.days.length }, () => setIsPicking(true));
   const days = selectedDays(grid, selection.area);
   return (
     <div className="grid min-w-0 gap-3">
@@ -24,7 +28,7 @@ export function EditableSchedule({ schedule }: { schedule: Versioned<Grid> }) {
         </div>
       </div>
       <ScheduleGrid grid={grid} selection={selection} />
-      {isPicking && <CellPicker schedule={schedule} days={days} onClose={() => setIsPicking(false)} />}
+      {isPicking && <CellPicker schedule={schedule} days={days} onClose={onPicked} />}
     </div>
   );
 }

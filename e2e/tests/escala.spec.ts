@@ -37,6 +37,7 @@ test("should take the monthly schedule from the setup to the publication", async
   await openSchedule(page, "Pista", "2027-02");
   await page.getByRole("button", { name: "Gerar rascunho" }).click();
   await expect(page.getByRole("grid")).toBeVisible();
+  await goToShortRest(page);
   await acceptShortRest(page);
   await applyHolidayQueue(page);
   await publish(page);
@@ -48,6 +49,12 @@ test("should take the monthly schedule from the setup to the publication", async
   await expect(manager.getByText("Não foi possível carregar")).toBeVisible();
   await expect(manager.getByRole("grid")).toBeHidden();
 });
+
+async function goToShortRest(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "Ana Pista: 9 h (sáb 21:00 → dom 06:00)" }).first().click();
+  const saturday = page.getByRole("row", { name: /^Ana Pista/ }).getByRole("gridcell", { name: /^sábado, .*Tarde/ });
+  await expect(saturday.and(page.locator(":focus"))).toBeInViewport();
+}
 
 async function acceptShortRest(page: Page): Promise<void> {
   const problems = page.getByRole("region", { name: "Problemas da escala" });

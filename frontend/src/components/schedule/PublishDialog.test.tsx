@@ -32,6 +32,8 @@ describe("PublishDialog", () => {
     const dialog = await openDialog([shortRest(), shortRest({ key: "k-2", known: true })]);
 
     expect(dialog.getByText(/publicar com 1 aviso grave\./)).toBeVisible();
+    expect(dialog.getByText("Ana: 9 h (sáb 21:00 → dom 06:00)")).toBeVisible();
+    expect(dialog.queryByRole("button", { name: /^Ana: 9 h/ })).not.toBeInTheDocument();
     await userEvent.click(dialog.getByRole("button", { name: "Publicar mesmo assim" }));
 
     expect(await screen.findByText("Publicada")).toBeVisible();

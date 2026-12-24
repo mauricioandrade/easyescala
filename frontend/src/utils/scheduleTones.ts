@@ -12,6 +12,9 @@ const SHIFT_TONES = [
 const LOCKED_TONE = "bg-[repeating-linear-gradient(135deg,var(--muted)_0_3px,transparent_3px_7px)]";
 const ABSENCE_TONE = "border border-dashed border-foreground/40 text-xs";
 
+export const CELL_FOCUS_CLASS = "scroll-mt-14 scroll-ml-36 sm:scroll-ml-56 focus:outline-2 "
+  + "focus:-outline-offset-2 focus:outline-foreground";
+
 export const MARK_CLASSES: Record<Severity, string> = {
   BLOCKING: "size-2.5 bg-red-700",
   LEGAL_WARNING: "border-t-10 border-l-10 border-t-red-600 border-l-transparent",

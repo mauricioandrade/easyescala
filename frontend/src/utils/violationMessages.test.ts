@@ -36,7 +36,7 @@ describe("groupViolations", () => {
     const [group] = groupViolations([shortRest({ code: code as RuleCode, facts })], scheduleGrid());
 
     expect(group?.title).not.toBe("");
-    expect(group?.findings).toEqual([{ key: "k-1", text: found }]);
+    expect(group?.findings).toMatchObject([{ key: "k-1", text: found }]);
   });
 
   it("should tell what the law asks, the source and the risk", () => {

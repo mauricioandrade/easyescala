@@ -34,18 +34,22 @@ Ao acionar um item do painel, por mouse ou teclado, a grade rola até a célula 
 
 ## Testes
 
-- [ ] ViolationPanel.test: clicar foca a célula; Enter no item também; cobertura foca a linha do turno; aviso que começa no mês anterior foca a primeira data do mês
-- [ ] Escala publicada: foca e não abre o seletor
-- [ ] PublishDialog.test: os itens continuam texto
-- [ ] escala.spec.ts: o item de interjornada leva à célula do sábado
+- [x] ViolationPanel.test: clicar foca a célula; Enter no item também; cobertura foca a linha do turno; aviso que começa no mês anterior foca a primeira data do mês
+- [x] Escala publicada: foca e não abre o seletor
+- [x] PublishDialog.test: os itens continuam texto
+- [x] escala.spec.ts: o item de interjornada leva à célula do sábado
 
 ## Critérios de pronto
 
-- [ ] Todos os itens do painel, inclusive os conhecidos, levam à célula
-- [ ] Foco visível e nome acessível no botão
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test && cd ../e2e && npx playwright test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] Todos os itens do painel, inclusive os conhecidos, levam à célula
+- [x] Foco visível e nome acessível no botão
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test && cd ../e2e && npx playwright test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Se faltar espaço na sessão, a parte dos conhecidos pode ficar por último, mas entra na mesma tarefa.
+
+- Conferência no navegador: os 86 itens de uma escala levaram à célula, com foco visível e sem ficar atrás do cabeçalho ou dos nomes fixos, no rascunho (1280 px e 390 px) e na publicada (1280 px). Os conhecidos foram conferidos no `ViolationPanel.test`.
+- A seleção da grade subiu do `EditableSchedule` para o `ScheduleBoard`, para o painel também mover a célula ativa.
+- Corrigido junto: o contorno de foco das células nunca aparecia, porque `outline-none` anula `outline-2` no Tailwind 4.

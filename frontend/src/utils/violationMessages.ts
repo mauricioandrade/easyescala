@@ -1,9 +1,12 @@
 import type { GridRow, RuleCode, ShiftRef, Violation } from "@/types/scheduleGrid";
+import { problemPlace, type ProblemPlace } from "./problemCell";
 import { DAY_KIND_LABELS } from "./scheduleCells";
 import { momentFact, numberFact, textFact } from "./violationFacts";
 import { daysLabel, LEGAL_TEXTS, type ViolationText } from "./violationTexts";
 
 export const DISCLAIMER = "Estes avisos são uma orientação com base na lei. Não são um parecer jurídico.";
+
+export type ViolationFinding = { key: string; text: string; place: ProblemPlace };
 
 export type ViolationGroup = {
   id: string;
@@ -12,7 +15,7 @@ export type ViolationGroup = {
   title: string;
   rule: string;
   risk?: string;
-  findings: { key: string; text: string }[];
+  findings: ViolationFinding[];
 };
 
 const TEXTS: Record<RuleCode, ViolationText> = {
@@ -66,7 +69,7 @@ export function groupViolations(violations: Violation[], names: ViolationNames):
     const id = `${violation.code}|${rule}`;
     const group = groups.get(id)
       ?? { id, code: violation.code, employeeIds: [], title: text.title, rule, risk: text.risk, findings: [] };
-    group.findings.push({ key: violation.key, text: findingText(violation, names) });
+    group.findings.push({ key: violation.key, text: findingText(violation, names), place: problemPlace(violation) });
     if (violation.employeeId && !group.employeeIds.includes(violation.employeeId)) {
       group.employeeIds.push(violation.employeeId);
     }

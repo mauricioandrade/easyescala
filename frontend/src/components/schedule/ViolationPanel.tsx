@@ -1,5 +1,6 @@
 import { useId } from "react";
 import type { ScheduleGrid } from "@/types/scheduleGrid";
+import type { ProblemPlace } from "@/utils/problemCell";
 import { DISCLAIMER } from "@/utils/violationMessages";
 import { bySeverity, countLabel } from "@/utils/scheduleCells";
 import { FirstMonthNotice } from "./FirstMonthNotice";
@@ -7,7 +8,9 @@ import { KnownViolations } from "./KnownViolations";
 import { KnownWarningDialog } from "./KnownWarningDialog";
 import { ViolationSections } from "./ViolationSections";
 
-export function ViolationPanel({ grid }: { grid: ScheduleGrid }) {
+type ViolationPanelProps = { grid: ScheduleGrid; onGoTo?: (place: ProblemPlace) => void };
+
+export function ViolationPanel({ grid, onGoTo }: ViolationPanelProps) {
   const titleId = useId();
   const active = grid.violations.filter(({ known }) => !known);
   const known = grid.violations.filter((violation) => violation.known);
@@ -21,10 +24,10 @@ export function ViolationPanel({ grid }: { grid: ScheduleGrid }) {
         {!grid.previousMonthScheduled && <FirstMonthNotice month={grid.month} />}
         <p className="text-sm text-muted-foreground">{DISCLAIMER}</p>
       </div>
-      <ViolationSections violations={active} names={grid} renderLegalAction={(group) => (
+      <ViolationSections violations={active} names={grid} onGoTo={onGoTo} renderLegalAction={(group) => (
         grid.status === "DRAFT" && <KnownWarningDialog group={group} employees={grid.rows} />
       )} />
-      <KnownViolations violations={known} grid={grid} />
+      <KnownViolations violations={known} grid={grid} onGoTo={onGoTo} />
     </section>
   );
 }

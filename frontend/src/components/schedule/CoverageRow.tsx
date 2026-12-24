@@ -11,7 +11,9 @@ export function CoverageRow({ shift, days, coverage }: CoverageRowProps) {
         sm:max-w-52 sm:px-3">
         Pessoas em {shift.name}
       </th>
-      {days.map(({ date }) => <CoverageCell key={date} date={date} coverage={byDate.get(date)} />)}
+      {days.map(({ date }, col) => (
+        <CoverageCell key={date} date={date} shiftId={shift.id} col={col} coverage={byDate.get(date)} />
+      ))}
     </tr>
   );
 }
