@@ -259,7 +259,7 @@ Todas as rotas usam o tenant da sessão, Problem Details nos erros e `412`/`428`
 | POST | `.../publish` | `{ acknowledged: [violationKey] }` (`If-Match`) | `200 ScheduleGridV1` | `409 warnings-not-acknowledged { violations }`, `409 schedule-published`, `412` |
 
 `ScheduleGridV1`:
-- **Cabeçalho:** `department`, `month`, `status`, `publishedAt?`, `publishedBy?`, `settings { weekStart }`.
+- **Cabeçalho:** `department`, `month`, `status`, `publishedAt?`, `publishedBy? { id, name }`, `settings { weekStart }`.
 - **Calendário:** `days: [{ date, dayType (WEEKDAY/SATURDAY/SUNDAY/HOLIDAY), holidayName? }]`, `shifts: [ShiftRefV1]`.
 - **Linhas:** `rows: [{ employeeId, name, jobTitle, patternName?, cells: [{ date, kind, shiftId?, start?, end?, breakStart?, locked?: reason }], totals: { weeks: [{ start, minutes }], monthMinutes, nightMinutes }, holidayBalance }]`.
 - **Cobertura:** `coverage: [{ date, shiftId, required, scheduled, breakGaps: [{ time, working }] }]`.
@@ -308,6 +308,7 @@ Todas as rotas usam o tenant da sessão, Problem Details nos erros e `412`/`428`
 - **Seleção e teclado:** ficam em `hooks/useGridSelection`, com lógica pura e testável:
   - setas movem o foco (roving tabindex);
   - Shift+setas estende a seleção;
+  - "Selecionar vários" estende a seleção no próximo toque ou clique, sem o Shift;
   - Enter abre o `CellPicker`;
   - Esc limpa.
 - **Hooks e services:**

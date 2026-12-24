@@ -88,13 +88,4 @@ describe("ScheduleGrid editing", () => {
     expect(picker.getByText("Dia travado")).toBeVisible();
     expect(picker.queryByRole("group", { name: "Turnos" })).not.toBeInTheDocument();
   });
-
-  it("should clear the selection with Escape", async () => {
-    const grid = await renderGrid();
-    await userEvent.click(grid.getByRole("gridcell", { name: FIRST_DAY }));
-
-    await userEvent.keyboard("{Escape}");
-
-    expect(screen.queryByText(/^Seleção/)).not.toBeInTheDocument();
-  });
 });

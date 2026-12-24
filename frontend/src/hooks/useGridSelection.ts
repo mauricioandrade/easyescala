@@ -9,20 +9,23 @@ export type GridSelection = {
   onKeyDown: (event: KeyboardEvent<HTMLTableElement>) => void;
   onClick: (event: MouseEvent<HTMLTableElement>) => void;
   clear: () => void;
+  open: () => void;
+  isExtending: boolean;
+  toggleExtending: () => void;
 };
 
 export function useGridSelection(size: GridSize, onOpen: () => void): GridSelection {
-  const [state, setState] = useState(INITIAL_SELECTION);
-  const clear = () => setState({ ...state, anchor: null });
+  const { state, setState, isExtending, toggleExtending, finish } = useSelectionState();
+  const clear = () => finish(null);
   const open = () => {
-    if (!state.anchor) setState(selectCell(state, state.focus, false));
+    finish(state.anchor ?? state.focus);
     onOpen();
   };
   const onKeyDown = (event: KeyboardEvent<HTMLTableElement>) => {
     if (event.key === "Enter") open();
     else if (event.key === "Escape") clear();
     else if (isMoveKey(event.key)) {
-      const next = move(state, event.key, { ...size, extend: event.shiftKey });
+      const next = move(state, event.key, { ...size, extend: event.shiftKey || isExtending });
       setState(next);
       focusCell(event.currentTarget, next.focus);
     } else return;
@@ -30,9 +33,21 @@ export function useGridSelection(size: GridSize, onOpen: () => void): GridSelect
   };
   const onClick = (event: MouseEvent<HTMLTableElement>) => {
     const position = clickedCell(event.target);
-    if (position) setState(selectCell(state, position, event.shiftKey));
+    if (position) setState(selectCell(state, position, event.shiftKey || isExtending));
   };
-  return { focus: state.focus, area: selectionArea(state), onKeyDown, onClick, clear };
+  const area = selectionArea(state);
+  return { focus: state.focus, area, onKeyDown, onClick, clear, open, isExtending, toggleExtending };
+}
+
+function useSelectionState() {
+  const [state, setState] = useState(INITIAL_SELECTION);
+  const [isExtending, setIsExtending] = useState(false);
+  const toggleExtending = () => setIsExtending(!isExtending);
+  const finish = (anchor: Position | null) => {
+    setState({ ...state, anchor });
+    setIsExtending(false);
+  };
+  return { state, setState, isExtending, toggleExtending, finish };
 }
 
 function focusCell(table: HTMLTableElement, { row, col }: Position): void {

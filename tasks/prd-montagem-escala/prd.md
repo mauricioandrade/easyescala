@@ -224,13 +224,13 @@ Esta entrega cobre o coração do EasyEscala (visão §6.1). O admin e o gestor 
 
 - **Diretrizes:** seguir o visual das telas existentes (Estrutura, Funcionários). A grade é a tela principal: uma célula por dia com o código do turno, a folga ou a ausência; feriados e domingos destacados; cores por severidade sempre acompanhadas de ícone e texto (nunca só cor).
 - **Painel de problemas:** agrupado por severidade, cada item leva à célula. Avisos conhecidos ficam num grupo recolhido.
-- **Estados:** carregando, vazio (setor sem funcionários, mês sem rascunho com o botão "Gerar rascunho"), erro, sucesso; escala publicada com selo de somente leitura.
+- **Estados:** carregando, vazio (setor sem funcionários, mês sem rascunho com o botão "Gerar rascunho"), erro, sucesso; escala publicada com selo de somente leitura, data e nome de quem publicou.
 - **Acessibilidade:**
   - a grade é navegável por setas, com seleção por Shift e aplicação por teclado;
   - cada célula tem nome acessível com funcionário, data e valor;
   - avisos são anunciados a leitores de tela sem interromper a digitação;
   - contraste WCAG AA.
-- **Celular:** configuração e grade priorizam o computador. No celular, a grade rola na horizontal com a coluna de nomes fixa.
+- **Celular:** configuração e grade priorizam o computador. No celular, a grade rola na horizontal com a coluna de nomes fixa, e o botão "Selecionar vários" marca do primeiro ao último dia tocado, sem precisar do Shift.
 
 ## 10. Fora do escopo
 
