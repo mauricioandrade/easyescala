@@ -23,9 +23,9 @@ PRD: `prd.md` · Techspec: `techspec.md`
 | 17 | Frontend: tela Configurar escala (Geral e Turnos) e menu | 4 | sim (com 5, 6, 8) | feita |
 | 18 | Frontend: aba Padrões (editor e modelos) | 5, 17 | sim (com 19) | feita |
 | 19 | Frontend: abas Feriados e Cobertura | 2, 6, 17 | sim (com 18) | feita |
-| 20 | Frontend: padrão e saldo de feriados no detalhe do funcionário | 16, 21 | sim (com 22) | pendente |
+| 20 | Frontend: padrão e saldo de feriados no detalhe do funcionário | 16, 21 | sim (com 22) | feita |
 | 21 | Frontend: tela Escala (gerar, grade, totais, cobertura e problemas) | 13 | sim (com 14, 15, 16) | feita |
-| 22 | Frontend: edição na grade (seleção, valores, café, regerar) | 14, 21 | sim (com 20) | pendente |
+| 22 | Frontend: edição na grade (seleção, valores, café, regerar) | 14, 21 | sim (com 20) | em andamento |
 | 23 | Frontend: publicar, avisos conhecidos e fila do feriado | 15, 16, 22 | não | pendente |
 | 24 | E2E do fluxo principal | 17 a 23 | não | pendente |
 
@@ -42,4 +42,4 @@ Status possíveis: pendente · em andamento · feita · bloqueada
 - **Onda 7:** 23
 - **Onda 8:** 24 (E2E)
 
-Migrations: V10 (tarefa 1), V11 (2), V12 (4), V13 (7), V14 (13), V15 (turno de 24 h), V16 (jornada diária). Eu crio os arquivos; o usuário aplica no banco local.
+Migrations: V10 (tarefa 1), V11 (2), V12 (4), V13 (7), V14 (13), V15 (turno de 24 h), V16 (jornada diária). Todas aplicadas no banco local em 2026-12-24.

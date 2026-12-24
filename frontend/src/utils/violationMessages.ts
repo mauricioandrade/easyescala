@@ -1,4 +1,4 @@
-import type { RuleCode, ScheduleGrid, Violation } from "@/types/scheduleGrid";
+import type { GridRow, RuleCode, ShiftRef, Violation } from "@/types/scheduleGrid";
 import { DAY_KIND_LABELS } from "./scheduleCells";
 import { momentFact, numberFact, textFact } from "./violationFacts";
 import { daysLabel, LEGAL_TEXTS, type ViolationText } from "./violationTexts";
@@ -46,24 +46,29 @@ const TEXTS: Record<RuleCode, ViolationText> = {
   },
 };
 
+export type ViolationNames = {
+  shifts: Pick<ShiftRef, "id" | "name">[];
+  rows: Pick<GridRow, "employeeId" | "name">[];
+};
+
 /** One group for each rule and limit, so the law is told once for everyone it applies to. */
-export function groupViolations(violations: Violation[], grid: ScheduleGrid): ViolationGroup[] {
+export function groupViolations(violations: Violation[], names: ViolationNames): ViolationGroup[] {
   const groups = new Map<string, ViolationGroup>();
   for (const violation of violations) {
     const text = TEXTS[violation.code];
     const rule = withSource(text.rule(violation.facts), violation.legalSource);
     const id = `${violation.code}|${rule}`;
     const group = groups.get(id) ?? { id, title: text.title, rule, risk: text.risk, findings: [] };
-    group.findings.push({ key: violation.key, text: findingText(violation, grid) });
+    group.findings.push({ key: violation.key, text: findingText(violation, names) });
     groups.set(id, group);
   }
   return [...groups.values()];
 }
 
-function findingText(violation: Violation, grid: ScheduleGrid): string {
-  const shift = grid.shifts.find(({ id }) => id === violation.facts.shiftId);
+function findingText(violation: Violation, names: ViolationNames): string {
+  const shift = names.shifts.find(({ id }) => id === violation.facts.shiftId);
   const found = TEXTS[violation.code].found(violation, shift?.name ?? "Turno");
-  const employee = grid.rows.find(({ employeeId }) => employeeId === violation.employeeId);
+  const employee = names.rows.find(({ employeeId }) => employeeId === violation.employeeId);
   return employee ? `${employee.name}: ${found}` : found;
 }
 

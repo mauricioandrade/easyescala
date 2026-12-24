@@ -10,6 +10,7 @@ import {
 } from "@/test/fixtures/schedule";
 import { companyAdminSession } from "@/test/fixtures/session";
 import { department, departmentOption, establishment } from "@/test/fixtures/structure";
+import { assignmentPreview, holidayBalance, patternAssignment } from "@/test/fixtures/employeeSchedule";
 import { SCHEDULE_ETAG, scheduleGrid } from "@/test/fixtures/scheduleGrid";
 
 export const handlers: HttpHandler[] = [
@@ -85,4 +86,10 @@ export const handlers: HttpHandler[] = [
     HttpResponse.json(scheduleGrid(), { headers: { ETag: SCHEDULE_ETAG } })),
   http.post("*/api/v1/schedules/:departmentId/:month/generate", () =>
     HttpResponse.json(scheduleGrid(), { status: 201, headers: { ETag: SCHEDULE_ETAG } })),
+  http.get("*/api/v1/employees/:id/pattern-assignments", () => HttpResponse.json([patternAssignment()])),
+  http.post("*/api/v1/employees/:id/pattern-assignments", () =>
+    HttpResponse.json(patternAssignment(), { status: 201 })),
+  http.post("*/api/v1/employees/:id/pattern-assignments/preview", () => HttpResponse.json(assignmentPreview())),
+  http.get("*/api/v1/employees/:id/holiday-balance", () => HttpResponse.json(holidayBalance())),
+  http.put("*/api/v1/employees/:id/holiday-balance/opening", () => HttpResponse.json(holidayBalance())),
 ];

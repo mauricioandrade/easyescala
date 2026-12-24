@@ -30,6 +30,12 @@ export function countLabel(severity: Severity, count: number): string {
   return `${count} ${count === 1 ? SEVERITY_LABELS[severity].one : SEVERITY_LABELS[severity].many}`;
 }
 
+export function bySeverity(violations: Violation[]): { severity: Severity; violations: Violation[] }[] {
+  return SEVERITY_ORDER
+    .map((severity) => ({ severity, violations: violations.filter((violation) => violation.severity === severity) }))
+    .filter((section) => section.violations.length > 0);
+}
+
 export function cellKey(employeeId: string, date: string): string {
   return `${employeeId}|${date}`;
 }

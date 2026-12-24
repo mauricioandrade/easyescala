@@ -32,15 +32,19 @@ No detalhe do funcionário, admin e gestor veem e trocam o padrão (com folgas f
 
 ## Testes
 
-- [ ] PatternAssignmentDialog.test: atribuir com ajuste; prévia mostra aviso de 9 dias seguidos; erro de data no passado
-- [ ] HolidayBalanceCard.test: saldo e histórico; gestor não vê o botão de saldo inicial
+- [x] PatternAssignmentDialog.test: atribuir com ajuste; prévia mostra aviso de 9 dias seguidos; erro de data no passado
+- [x] HolidayBalanceCard.test: saldo e histórico; gestor não vê o botão de saldo inicial
 
 ## Critérios de pronto
 
-- [ ] RF-06, RF-07, RF-31 e RF-32 atendidos na tela
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-06, RF-07, RF-31 e RF-32 atendidos na tela
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Usa `utils/violationMessages` criado na tarefa 21.
+- Feito:
+  - Cada dia do ciclo vira um campo com o turno do padrão; o que for diferente do padrão é enviado como ajuste. A prévia some quando o formulário muda, para não mostrar um resultado antigo.
+  - `ViolationSections` (usada aqui e no painel da Escala) recebe só os nomes de turnos e funcionários.
+  - Funcionário desligado ou em consulta pelo gestor não mostra os botões.
