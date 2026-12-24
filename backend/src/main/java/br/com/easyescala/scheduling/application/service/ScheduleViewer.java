@@ -2,9 +2,11 @@ package br.com.easyescala.scheduling.application.service;
 
 import br.com.easyescala.scheduling.application.port.in.ScheduleView;
 import br.com.easyescala.scheduling.application.port.out.ScheduleRepositoryPort;
+import br.com.easyescala.scheduling.application.port.out.UserPort;
 import br.com.easyescala.scheduling.application.service.DayEditor.Draft;
 import br.com.easyescala.scheduling.domain.DayAssignment;
 import br.com.easyescala.scheduling.domain.MonthlySchedule;
+import br.com.easyescala.scheduling.domain.MonthlySchedule.Publication;
 import br.com.easyescala.scheduling.domain.ScheduleContext;
 import br.com.easyescala.scheduling.domain.ScheduleMonth;
 import br.com.easyescala.scheduling.domain.Violation;
@@ -12,6 +14,7 @@ import br.com.easyescala.scheduling.domain.rule.RuleEngine;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -29,18 +32,21 @@ class ScheduleViewer {
     private final ScheduleContextLoader contexts;
     private final RuleEngine ruleEngine;
     private final HolidayBalances balances;
+    private final UserPort users;
 
     ScheduleViewer(ScheduleRepositoryPort schedules, ScheduleContextLoader contexts, RuleEngine ruleEngine,
-            HolidayBalances balances) {
+            HolidayBalances balances, UserPort users) {
         this.schedules = schedules;
         this.contexts = contexts;
         this.ruleEngine = ruleEngine;
         this.balances = balances;
+        this.users = users;
     }
 
     ScheduleView view(UUID companyId, ScheduleMonth month, MonthlySchedule schedule) {
         var days = month.staff().completeMonth(schedules.findDays(companyId, schedule.id()));
-        return withBalances(companyId, check(schedule, month, contexts.load(companyId, month, days)));
+        return withPublisher(withBalances(companyId,
+                check(schedule, month, contexts.load(companyId, month, days))));
     }
 
     /**
@@ -48,6 +54,14 @@ class ScheduleViewer {
      */
     ScheduleView withBalances(UUID companyId, ScheduleView view) {
         return view.withHolidayBalances(balances.of(companyId, view.month().staff().employeeIds()));
+    }
+
+    /**
+     * The view with the name of who published the schedule, if it is published.
+     */
+    ScheduleView withPublisher(ScheduleView view) {
+        return Optional.ofNullable(view.schedule().publication()).map(Publication::by).flatMap(users::findName)
+                .map(view::withPublisherName).orElse(view);
     }
 
     /**
@@ -64,6 +78,6 @@ class ScheduleViewer {
 
     private ScheduleView check(MonthlySchedule schedule, ScheduleMonth month, ScheduleContext context) {
         var violations = ruleEngine.validate(context).stream().sorted(MOST_SEVERE_FIRST).toList();
-        return new ScheduleView(schedule, month, context, violations, Map.of());
+        return new ScheduleView(schedule, month, context, violations, Map.of(), null);
     }
 }

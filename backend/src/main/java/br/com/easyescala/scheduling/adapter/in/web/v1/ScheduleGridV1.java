@@ -15,10 +15,13 @@ import java.util.UUID;
  * The whole schedule of a department in a month. Times are HH:mm and durations are in minutes.
  */
 record ScheduleGridV1(ScheduleDepartmentV1 department, YearMonth month, ScheduleStatus status, Instant publishedAt,
-        UUID publishedBy, GridSettingsV1 settings, List<GridDayV1> days, List<ShiftRefV1> shifts,
+        PublisherV1 publishedBy, GridSettingsV1 settings, List<GridDayV1> days, List<ShiftRefV1> shifts,
         List<GridRowV1> rows, List<GridCoverageV1> coverage, List<ViolationV1> violations) {
 
     record ScheduleDepartmentV1(UUID id, String name) {
+    }
+
+    record PublisherV1(UUID id, String name) {
     }
 
     record GridSettingsV1(DayOfWeek weekStart) {

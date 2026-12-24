@@ -1342,6 +1342,11 @@ export interface components {
             /** Format: int64 */
             nightMinutes?: number;
         };
+        PublisherV1: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
         ScheduleDepartmentV1: {
             /** Format: uuid */
             id?: string;
@@ -1354,8 +1359,7 @@ export interface components {
             status?: "DRAFT" | "PUBLISHED" | "SUPERSEDED";
             /** Format: date-time */
             publishedAt?: string;
-            /** Format: uuid */
-            publishedBy?: string;
+            publishedBy?: components["schemas"]["PublisherV1"];
             settings?: components["schemas"]["GridSettingsV1"];
             days?: components["schemas"]["GridDayV1"][];
             shifts?: components["schemas"]["ShiftRefV1"][];

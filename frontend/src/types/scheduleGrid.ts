@@ -61,7 +61,7 @@ export type ScheduleGrid = {
   month: string;
   status: ScheduleStatus;
   publishedAt: string | null;
-  publishedBy: string | null;
+  publishedBy: { id: string; name: string } | null;
   settings: { weekStart: Weekday };
   days: GridDay[];
   shifts: ShiftRef[];

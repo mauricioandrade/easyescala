@@ -10,16 +10,21 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * A schedule with everything needed to show it: staff, days, holidays and the violations found right now.
+ * A schedule with everything needed to show it: staff, days, holidays, the violations found right now
+ * and the name of who published it, null in a draft.
  */
 public record ScheduleView(MonthlySchedule schedule, ScheduleMonth month, ScheduleContext context,
-        List<Violation> violations, Map<UUID, HolidayBalance> holidayBalances) {
+        List<Violation> violations, Map<UUID, HolidayBalance> holidayBalances, String publisherName) {
 
     public ScheduleView withSchedule(MonthlySchedule saved) {
-        return new ScheduleView(saved, month, context, violations, holidayBalances);
+        return new ScheduleView(saved, month, context, violations, holidayBalances, publisherName);
     }
 
     public ScheduleView withHolidayBalances(Map<UUID, HolidayBalance> balances) {
-        return new ScheduleView(schedule, month, context, violations, balances);
+        return new ScheduleView(schedule, month, context, violations, balances, publisherName);
+    }
+
+    public ScheduleView withPublisherName(String name) {
+        return new ScheduleView(schedule, month, context, violations, holidayBalances, name);
     }
 }

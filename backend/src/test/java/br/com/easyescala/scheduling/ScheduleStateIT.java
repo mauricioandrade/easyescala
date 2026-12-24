@@ -60,6 +60,6 @@ class ScheduleStateIT extends ScheduleIntegrationTest {
         var grid = ScheduleApi.get(admin, pista, FEBRUARY);
 
         assertProblem(result, 409, "/schedule-published");
-        assertThat(Json.<String>read(grid, "$.publishedBy")).isEqualTo(owner.userId().toString());
+        assertThat(Json.<String>read(grid, "$.publishedBy.id")).isEqualTo(owner.userId().toString());
     }
 }

@@ -49,7 +49,7 @@ class SchedulePublishService implements PublishScheduleUseCase {
         var published = schedules.publish(companyId, open.schedule().publish(publication), view.violations());
         audit.record("schedule.published", companyId, published.id());
         events.schedulePublished(companyId, published);
-        return view.withSchedule(published);
+        return viewer.withPublisher(view.withSchedule(published));
     }
 
     private static void requireAccepted(List<Violation> violations, Set<String> acknowledged) {

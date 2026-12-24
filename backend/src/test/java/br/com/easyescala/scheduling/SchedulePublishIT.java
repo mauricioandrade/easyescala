@@ -52,8 +52,9 @@ class SchedulePublishIT extends ScheduleIntegrationTest {
         assertThat(published.getResponse().getStatus()).isEqualTo(200);
         assertThat(published.getResponse().getHeader("ETag")).isEqualTo("\"2\"");
         assertThat(Json.<String>read(published, "$.status")).isEqualTo("PUBLISHED");
-        assertThat(Json.<String>read(published, "$.publishedBy")).isEqualTo(owner.userId().toString());
+        assertThat(Json.<String>read(published, "$.publishedBy.id")).isEqualTo(owner.userId().toString());
         assertThat(Json.<String>read(admin.get(path), "$.publishedAt")).startsWith("2027-01-02");
+        assertThat(Json.<String>read(admin.get(path), "$.publishedBy.name")).isEqualTo("Maria Teste");
         assertThat(savedWarnings()).isEqualTo(2);
     }
 

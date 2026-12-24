@@ -75,5 +75,6 @@ async function publish(page: Page): Promise<void> {
   await expect(dialog.getByText(SHORT_REST)).toBeHidden();
   await dialog.getByRole("button", { name: "Publicar mesmo assim" }).click();
   await expect(page.getByText("Publicada", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^Publicada em .+ por Admin E2E\./)).toBeVisible();
   await expect(page.getByRole("button", { name: "Regerar funcionários" })).toBeHidden();
 }

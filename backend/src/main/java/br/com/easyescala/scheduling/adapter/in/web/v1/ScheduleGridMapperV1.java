@@ -4,6 +4,7 @@ import br.com.easyescala.scheduling.adapter.in.web.v1.ScheduleGridV1.BreakGapV1;
 import br.com.easyescala.scheduling.adapter.in.web.v1.ScheduleGridV1.GridCoverageV1;
 import br.com.easyescala.scheduling.adapter.in.web.v1.ScheduleGridV1.GridDayV1;
 import br.com.easyescala.scheduling.adapter.in.web.v1.ScheduleGridV1.GridSettingsV1;
+import br.com.easyescala.scheduling.adapter.in.web.v1.ScheduleGridV1.PublisherV1;
 import br.com.easyescala.scheduling.adapter.in.web.v1.ScheduleGridV1.ScheduleDepartmentV1;
 import br.com.easyescala.scheduling.adapter.in.web.v1.ScheduleGridV1.ShiftRefV1;
 import br.com.easyescala.scheduling.application.port.in.ScheduleView;
@@ -26,7 +27,7 @@ final class ScheduleGridMapperV1 {
         var publication = Optional.ofNullable(schedule.publication());
         return new ScheduleGridV1(new ScheduleDepartmentV1(department.id(), department.name()), schedule.month(),
                 schedule.status(), publication.map(Publication::at).orElse(null),
-                publication.map(Publication::by).orElse(null),
+                publication.map(it -> new PublisherV1(it.by(), view.publisherName())).orElse(null),
                 new GridSettingsV1(view.context().setup().settings().weekStart()), days(view), shifts(view),
                 new GridRowsV1(view).rows(), ShiftStaffing.of(view.context()).stream()
                         .map(ScheduleGridMapperV1::coverage).toList(),

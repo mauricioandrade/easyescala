@@ -48,5 +48,5 @@ A chave da violação é a `ViolationKey` da tarefa 8.
   - `409 warnings-not-acknowledged` devolve só os avisos graves que faltam confirmar. O snapshot guarda todas as violações do momento, inclusive as conhecidas e as de atenção.
   - `ScheduleOpener` junta setor, escala e mês; `openDraft` confere rascunho e versão para editar, regerar e publicar.
   - **Avisos conhecidos:** `GET` mostra só as pessoas do setor pedido, mesmo que o aviso inclua outras. O gestor só desfaz um aviso se todas as pessoas dele forem do seu escopo; o admin desfaz qualquer um. Até 200 funcionários por aviso.
-  - `createdBy` e `publishedBy` são ids de usuário: o `scheduling` não depende do `identity`. Se a tela precisar do nome, é uma decisão à parte.
+  - `createdBy` e `publishedBy` são ids de usuário: o `scheduling` não depende do `identity`. Se a tela precisar do nome, é uma decisão à parte. (Decidido em 2026-12-24: a grade mostra o nome de quem publicou; `publishedBy` virou `{ id, name }`, pela porta `UserPort`.)
   - Evento `SchedulePublished` publicado, sem ouvinte.

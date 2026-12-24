@@ -59,10 +59,10 @@ describe("ScheduleView", () => {
   });
 
   it("should show a published schedule as read-only", async () => {
-    await renderSchedule({ status: "PUBLISHED", publishedAt: "2027-01-20T12:00:00Z", publishedBy: "u-1" });
+    const publishedBy = { id: "u-1", name: "Carla Dona" };
+    await renderSchedule({ status: "PUBLISHED", publishedAt: "2027-01-20T12:00:00Z", publishedBy });
 
-    expect(screen.getByText("Publicada")).toBeVisible();
-    expect(screen.getByText(/Não pode mais ser alterada/)).toBeVisible();
+    expect(screen.getByText(/^Publicada em .+ por Carla Dona\. Não pode mais ser alterada\.$/)).toBeVisible();
   });
 
   it("should generate the draft when the month has none", async () => {
