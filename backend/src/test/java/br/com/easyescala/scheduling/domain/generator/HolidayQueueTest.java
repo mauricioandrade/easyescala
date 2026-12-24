@@ -8,7 +8,6 @@ import static br.com.easyescala.scheduling.domain.ShiftFixtures.AFTERNOON;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.easyescala.scheduling.domain.CoverageRequirement;
-import br.com.easyescala.scheduling.domain.DepartmentCoverage;
 import br.com.easyescala.scheduling.domain.generator.HolidayQueue.ShiftSuggestion;
 import java.util.List;
 import java.util.UUID;
@@ -36,8 +35,7 @@ class HolidayQueueTest {
     void shouldSuggestPeopleForEachShiftWithoutRepeating() {
         var queue = new HolidayQueue(List.of(new HolidayCandidate(ANA, "Ana", 0, false),
                 new HolidayCandidate(BRUNO, "Bruno", 1, false), new HolidayCandidate(CARLA, "Carla", 2, false)));
-        var coverage = new DepartmentCoverage(UUID.randomUUID(), List.of(holidayNeeds(MORNING, 2),
-                holidayNeeds(AFTERNOON, 2)));
+        var coverage = List.of(holidayNeeds(MORNING, 2), holidayNeeds(AFTERNOON, 2));
 
         var suggestions = queue.suggest(coverage);
 
@@ -47,7 +45,7 @@ class HolidayQueueTest {
 
     @Test
     void shouldSkipShiftsThatNeedNobodyOnHolidays() {
-        var coverage = new DepartmentCoverage(UUID.randomUUID(), List.of(holidayNeeds(MORNING, 0)));
+        var coverage = List.of(holidayNeeds(MORNING, 0));
 
         assertThat(new HolidayQueue(List.of()).suggest(coverage)).isEmpty();
     }

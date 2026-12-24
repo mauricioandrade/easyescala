@@ -1,7 +1,6 @@
 package br.com.easyescala.scheduling.domain.generator;
 
 import br.com.easyescala.scheduling.domain.CoverageRequirement;
-import br.com.easyescala.scheduling.domain.DepartmentCoverage;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
@@ -24,11 +23,11 @@ public record HolidayQueue(List<HolidayCandidate> order) {
     }
 
     /**
-     * Fills each shift, in the order of the coverage, with the next people of the queue. Nobody gets two shifts.
+     * Fills each shift, in the given order, with the next people of the queue. Nobody gets two shifts.
      */
-    public List<ShiftSuggestion> suggest(DepartmentCoverage coverage) {
+    public List<ShiftSuggestion> suggest(List<CoverageRequirement> requirements) {
         var next = order.iterator();
-        return coverage.requirements().stream().filter(requirement -> requirement.holiday() > 0)
+        return requirements.stream().filter(requirement -> requirement.holiday() > 0)
                 .map(requirement -> suggestion(requirement, next)).toList();
     }
 

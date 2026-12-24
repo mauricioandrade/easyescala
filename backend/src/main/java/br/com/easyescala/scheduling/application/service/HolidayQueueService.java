@@ -3,13 +3,16 @@ package br.com.easyescala.scheduling.application.service;
 import br.com.easyescala.scheduling.application.port.in.HolidayQueueUseCase;
 import br.com.easyescala.scheduling.application.port.in.ScheduleRef;
 import br.com.easyescala.scheduling.application.port.out.HolidayPort;
+import br.com.easyescala.scheduling.domain.CoverageRequirement;
 import br.com.easyescala.scheduling.domain.DayAssignment;
-import br.com.easyescala.scheduling.domain.DepartmentCoverage;
 import br.com.easyescala.scheduling.domain.ScheduleContext;
+import br.com.easyescala.scheduling.domain.Shift;
 import br.com.easyescala.scheduling.domain.generator.HolidayCandidate;
 import br.com.easyescala.scheduling.domain.generator.HolidayQueue;
 import br.com.easyescala.shared.tenant.AccessScope;
 import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -47,7 +50,7 @@ class HolidayQueueService implements HolidayQueueUseCase {
                     return new HolidayCandidate(member.employeeId(), member.name(), balance.workedIn(date.getYear()),
                             last.filter(balance::hasWorkedOn).isPresent());
                 }).toList());
-        return new Suggestion(date, month.holidayNames().get(date), queue.suggest(activeCoverage(view.context())),
+        return new Suggestion(date, month.holidayNames().get(date), queue.suggest(coverageByShiftCode(view.context())),
                 queue.order());
     }
 
@@ -56,10 +59,11 @@ class HolidayQueueService implements HolidayQueueUseCase {
                 .max(LocalDate::compareTo);
     }
 
-    private static DepartmentCoverage activeCoverage(ScheduleContext context) {
-        var coverage = context.setup().coverage();
-        return new DepartmentCoverage(coverage.departmentId(), coverage.requirements().stream()
-                .filter(item -> context.setup().shift(item.shiftId()).filter(shift -> !shift.isArchived()).isPresent())
-                .toList());
+    private static List<CoverageRequirement> coverageByShiftCode(ScheduleContext context) {
+        var setup = context.setup();
+        var active = setup.shifts().values().stream().filter(shift -> !shift.isArchived())
+                .collect(Collectors.toMap(Shift::id, shift -> shift.definition().code()));
+        return setup.coverage().requirements().stream().filter(item -> active.containsKey(item.shiftId()))
+                .sorted(Comparator.comparing(item -> active.get(item.shiftId()))).toList();
     }
 }

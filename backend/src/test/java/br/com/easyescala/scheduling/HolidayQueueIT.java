@@ -3,7 +3,7 @@ package br.com.easyescala.scheduling;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.easyescala.support.ApiClient;
-import br.com.easyescala.support.EmploymentApi;
+import br.com.easyescala.support.CoverageApi;
 import br.com.easyescala.support.HolidayApi;
 import br.com.easyescala.support.HolidayBalanceApi;
 import br.com.easyescala.support.Json;
@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MvcResult;
 
 class HolidayQueueIT extends ScheduleIntegrationTest {
@@ -38,7 +37,7 @@ class HolidayQueueIT extends ScheduleIntegrationTest {
     void shouldPutWhoWorkedFewerHolidaysFirstAndFillTheShifts() throws Exception {
         HolidayBalanceApi.open(admin, bruno, 0, 3);
         HolidayBalanceApi.open(admin, ana, 0, 1);
-        coverOnHolidays(2);
+        CoverageApi.save(admin, pista, CoverageApi.of(morning.toString(), 2));
 
         var queue = queue(admin, SECOND);
 
@@ -77,14 +76,6 @@ class HolidayQueueIT extends ScheduleIntegrationTest {
 
         assertProblem(queue(admin, "2027-02-10"), 422, "/not-a-holiday");
         assertProblem(queue(managerOf(caixa), FIRST), 404, "/not-found");
-    }
-
-    private void coverOnHolidays(int people) throws Exception {
-        var coverage = "/api/v1/coverage-requirements?departmentId=" + pista;
-        var headers = new HttpHeaders();
-        headers.setIfMatch(EmploymentApi.etag(admin.get(coverage)));
-        admin.put(coverage, "[{\"shiftId\":\"%s\",\"weekday\":1,\"saturday\":1,\"sunday\":1,\"holiday\":%d}]"
-                .formatted(morning, people), headers);
     }
 
     private MvcResult queue(ApiClient client, String date) throws Exception {
