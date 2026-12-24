@@ -10,6 +10,7 @@ import {
 } from "@/test/fixtures/schedule";
 import { companyAdminSession } from "@/test/fixtures/session";
 import { department, departmentOption, establishment } from "@/test/fixtures/structure";
+import { SCHEDULE_ETAG, scheduleGrid } from "@/test/fixtures/scheduleGrid";
 
 export const handlers: HttpHandler[] = [
   http.get("*/api/v1/auth/session", () => HttpResponse.json(companyAdminSession())),
@@ -80,4 +81,8 @@ export const handlers: HttpHandler[] = [
     HttpResponse.json([coverageRequirement()], { headers: { ETag: COVERAGE_ETAG } })),
   http.put("*/api/v1/coverage-requirements", () =>
     HttpResponse.json([coverageRequirement()], { headers: { ETag: '"8"' } })),
+  http.get("*/api/v1/schedules/:departmentId/:month", () =>
+    HttpResponse.json(scheduleGrid(), { headers: { ETag: SCHEDULE_ETAG } })),
+  http.post("*/api/v1/schedules/:departmentId/:month/generate", () =>
+    HttpResponse.json(scheduleGrid(), { status: 201, headers: { ETag: SCHEDULE_ETAG } })),
 ];

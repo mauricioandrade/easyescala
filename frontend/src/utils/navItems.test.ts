@@ -15,12 +15,12 @@ describe("navItemsFor", () => {
 
   it("should show the management pages to a company admin", () => {
     expect(labels(navItemsFor(companyAdminSession()))).toEqual(
-      ["Estrutura", "Funcionários", "Configurar escala", "Gestores", "Administradores", "Trocar senha"],
+      ["Estrutura", "Funcionários", "Escala", "Configurar escala", "Gestores", "Administradores", "Trocar senha"],
     );
   });
 
-  it("should show only employees to a manager", () => {
-    expect(labels(navItemsFor(sessionWithRole("MANAGER")))).toEqual(["Funcionários", "Trocar senha"]);
+  it("should show employees and the schedule to a manager", () => {
+    expect(labels(navItemsFor(sessionWithRole("MANAGER")))).toEqual(["Funcionários", "Escala", "Trocar senha"]);
   });
 
   it("should show only their own data to an employee", () => {
@@ -33,7 +33,7 @@ describe("navItemsFor", () => {
 
   it("should add my data for a manager linked to an employee record", () => {
     expect(labels(navItemsFor(sessionWithRole("MANAGER"), true)))
-      .toEqual(["Funcionários", "Meus dados", "Trocar senha"]);
+      .toEqual(["Funcionários", "Escala", "Meus dados", "Trocar senha"]);
   });
 
   it("should not repeat my data for an employee", () => {

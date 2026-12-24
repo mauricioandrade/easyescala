@@ -46,6 +46,7 @@ function companyRoutes() {
         <Route path={ROUTES.scheduleSetup} element={<Views.ScheduleSetupView />} />
       </Route>
       <Route element={<RequireRole roles={MANAGEMENT_ROLES} />}>
+        <Route path={ROUTES.schedule} element={<Views.ScheduleView />} />
         <Route path={ROUTES.employees} element={<Views.EmployeeListView />} />
         <Route path={ROUTES.employeeNew} element={<Views.EmployeeCreateView />} />
         <Route path={ROUTES.employee} element={<Views.EmployeeDetailView />} />

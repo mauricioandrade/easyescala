@@ -38,16 +38,24 @@ Admin e gestor escolhem setor e mês, geram o rascunho e veem a grade somente le
 
 ## Testes
 
-- [ ] ScheduleView.test: gerar; grade com feriado; célula travada; painel com aviso grave e texto completo; escala publicada com selo; estados
-- [ ] violationMessages.test: texto de interjornada com horas e fonte; todo código tem texto
+- [x] ScheduleView.test: gerar; grade com feriado; célula travada; painel com aviso grave e texto completo; escala publicada com selo; estados
+- [x] violationMessages.test: texto de interjornada com horas e fonte; todo código tem texto
 
 ## Critérios de pronto
 
-- [ ] RF-13, RF-15 e RF-20 atendidos na tela
-- [ ] Revisão com `web-design-guidelines` sem itens graves
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-13, RF-15 e RF-20 atendidos na tela
+- [x] Revisão com `web-design-guidelines` sem itens graves
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Os textos ficam só no frontend; o backend manda `code` + `facts`.
+- Feito:
+  - Os tipos da grade ficam em `types/scheduleGrid.ts` (separado de `types/schedule.ts`, que é a configuração).
+  - Os textos ficam em `violationTexts.ts` (lei) e `violationMessages.ts` (demais regras e agrupamento): a lei aparece uma vez para todos os casos da mesma regra e limite.
+  - Cada turno tem a sua cor pela ordem na escala; as cores só se repetem depois de 6 turnos. O código do turno sempre aparece, a cor é só um apoio.
+  - A tela usa a largura toda (`AppShell`), as outras continuam com a largura máxima.
+  - Conferida no navegador com a API simulada (1440 px e 390 px). Ainda não foi vista com o backend real: falta a V16 no banco local.
+  - `types/api.ts` foi gerado a partir do OpenAPI de um teste com Testcontainers.
+- Para a tarefa 22: a grade é somente leitura (`aria-readonly`) e o foco fica na área de rolagem; a navegação por célula entra com a edição.
