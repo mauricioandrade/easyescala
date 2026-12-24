@@ -25,19 +25,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 class ScheduleEditService implements EditScheduleUseCase {
 
-    private final DepartmentAccess departments;
-    private final DraftAccess drafts;
+    private final ScheduleOpener opener;
     private final ScheduleRepositoryPort schedules;
-    private final ScheduleMonthLoader months;
     private final DayEditor editor;
     private final ScheduleViewer viewer;
 
-    ScheduleEditService(DepartmentAccess departments, DraftAccess drafts, ScheduleRepositoryPort schedules,
-            ScheduleMonthLoader months, DayEditor editor, ScheduleViewer viewer) {
-        this.departments = departments;
-        this.drafts = drafts;
+    ScheduleEditService(ScheduleOpener opener, ScheduleRepositoryPort schedules, DayEditor editor,
+            ScheduleViewer viewer) {
+        this.opener = opener;
         this.schedules = schedules;
-        this.months = months;
         this.editor = editor;
         this.viewer = viewer;
     }
@@ -45,9 +41,9 @@ class ScheduleEditService implements EditScheduleUseCase {
     @Override
     public ScheduleView edit(AccessScope scope, Edition request) {
         var companyId = scope.requireCompanyId();
-        var department = departments.requireActive(scope, request.schedule().departmentId());
-        var schedule = drafts.requireEditable(companyId, request.schedule(), request.expectedVersion());
-        var month = months.load(scope, department, request.schedule().month());
+        var open = opener.openDraft(scope, request.schedule(), request.expectedVersion());
+        var schedule = open.schedule();
+        var month = open.month();
         requireEditableDays(month.staff(), request.changes());
         var draft = new Draft(companyId, month,
                 month.staff().completeMonth(schedules.findDays(companyId, schedule.id())));

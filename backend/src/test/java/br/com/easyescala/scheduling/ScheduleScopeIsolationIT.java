@@ -8,8 +8,6 @@ import br.com.easyescala.support.IdentityFixture;
 import br.com.easyescala.support.Json;
 import br.com.easyescala.support.ScheduleApi;
 import br.com.easyescala.support.StructureApi;
-import java.time.LocalDate;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -66,18 +64,10 @@ class ScheduleScopeIsolationIT extends ScheduleIntegrationTest {
         var regenerated = ScheduleApi.regenerate(outsider, ScheduleApi.path(pista, FEBRUARY), "\"0\"", ana);
         var edited = ScheduleApi.edit(outsider, ScheduleApi.path(pista, FEBRUARY), "\"0\"",
                 REST_ON_FIRST.formatted(ana));
-        assertThat(List.of(read, generated, regenerated, edited)).allSatisfy(result -> {
+        var published = ScheduleApi.publish(outsider, ScheduleApi.path(pista, FEBRUARY), "\"0\"", List.of());
+        assertThat(List.of(read, generated, regenerated, edited, published)).allSatisfy(result -> {
             assertThat(result.getResponse().getStatus()).isEqualTo(404);
             assertThat(Json.<String>read(result, "$.type")).endsWith("/not-found");
         });
-    }
-
-    private ApiClient managerOf(UUID departmentId) throws Exception {
-        var email = IdentityFixture.uniqueEmail();
-        identity.grant(owner.companyId(), identity.member(email).getId(), Role.MANAGER);
-        var memberId = Json.<List<String>>read(admin.get("/api/v1/members?role=MANAGER"), "$.content[*].id").getFirst();
-        admin.put("/api/v1/members/" + memberId + "/departments",
-                "{\"departmentIds\":[\"%s\"]}".formatted(departmentId));
-        return client(email);
     }
 }

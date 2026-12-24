@@ -90,9 +90,4 @@ class ScheduleEditIT extends ScheduleIntegrationTest {
     private List<String> kinds(MvcResult grid) {
         return ScheduleApi.cells(grid, ana, "kind");
     }
-
-    private static void assertProblem(MvcResult result, int status, String type) {
-        assertThat(result.getResponse().getStatus()).isEqualTo(status);
-        assertThat(Json.<String>read(result, "$.type")).endsWith(type);
-    }
 }

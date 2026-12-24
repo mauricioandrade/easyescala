@@ -1,6 +1,7 @@
 package br.com.easyescala.scheduling.application.service;
 
 import br.com.easyescala.scheduling.application.port.out.CoverageRepositoryPort;
+import br.com.easyescala.scheduling.application.port.out.KnownWarningRepositoryPort;
 import br.com.easyescala.scheduling.application.port.out.ScheduleRepositoryPort;
 import br.com.easyescala.scheduling.application.port.out.ScheduleRepositoryPort.EmployeesPeriod;
 import br.com.easyescala.scheduling.application.port.out.ScheduleRepositoryPort.ScheduledDay;
@@ -8,6 +9,7 @@ import br.com.easyescala.scheduling.application.port.out.SettingsRepositoryPort;
 import br.com.easyescala.scheduling.application.port.out.ShiftRepositoryPort;
 import br.com.easyescala.scheduling.domain.DayAssignment;
 import br.com.easyescala.scheduling.domain.DepartmentRef;
+import br.com.easyescala.scheduling.domain.KnownWarningRecord;
 import br.com.easyescala.scheduling.domain.ScheduleContext;
 import br.com.easyescala.scheduling.domain.ScheduleMonth;
 import br.com.easyescala.scheduling.domain.ScheduleSettings;
@@ -31,20 +33,22 @@ class ScheduleContextLoader {
     private final SettingsRepositoryPort settings;
     private final ShiftRepositoryPort shifts;
     private final CoverageRepositoryPort coverages;
+    private final KnownWarningRepositoryPort knownWarnings;
 
     ScheduleContextLoader(ScheduleRepositoryPort schedules, SettingsRepositoryPort settings,
-            ShiftRepositoryPort shifts, CoverageRepositoryPort coverages) {
+            ShiftRepositoryPort shifts, CoverageRepositoryPort coverages, KnownWarningRepositoryPort knownWarnings) {
         this.schedules = schedules;
         this.settings = settings;
         this.shifts = shifts;
         this.coverages = coverages;
+        this.knownWarnings = knownWarnings;
     }
 
     ScheduleContext load(UUID companyId, ScheduleMonth month, List<DayAssignment> monthDays) {
         var window = month.staff().window();
         var days = Stream.concat(previousDays(companyId, month, window).stream(), monthDays.stream()).toList();
-        return new ScheduleContext(month.month(), days, window, month.calendar(), setup(companyId, month), List.of(),
-                Map.of());
+        return new ScheduleContext(month.month(), days, window, month.calendar(), setup(companyId, month),
+                knownWarnings.findActive(companyId).stream().map(KnownWarningRecord::warning).toList(), Map.of());
     }
 
     private Collection<DayAssignment> previousDays(UUID companyId, ScheduleMonth month, StaffWindow window) {

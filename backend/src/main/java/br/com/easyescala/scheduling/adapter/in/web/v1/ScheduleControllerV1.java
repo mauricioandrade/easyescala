@@ -4,6 +4,8 @@ import br.com.easyescala.scheduling.application.port.in.EditScheduleUseCase;
 import br.com.easyescala.scheduling.application.port.in.EditScheduleUseCase.Edition;
 import br.com.easyescala.scheduling.application.port.in.GenerateScheduleUseCase;
 import br.com.easyescala.scheduling.application.port.in.GenerateScheduleUseCase.Regeneration;
+import br.com.easyescala.scheduling.application.port.in.PublishScheduleUseCase;
+import br.com.easyescala.scheduling.application.port.in.PublishScheduleUseCase.PublishRequest;
 import br.com.easyescala.scheduling.application.port.in.ScheduleRef;
 import br.com.easyescala.scheduling.application.port.in.ScheduleView;
 import br.com.easyescala.scheduling.application.port.in.ViewScheduleUseCase;
@@ -32,12 +34,14 @@ class ScheduleControllerV1 {
     private final ViewScheduleUseCase viewSchedule;
     private final GenerateScheduleUseCase generateSchedule;
     private final EditScheduleUseCase editSchedule;
+    private final PublishScheduleUseCase publishSchedule;
 
     ScheduleControllerV1(ViewScheduleUseCase viewSchedule, GenerateScheduleUseCase generateSchedule,
-            EditScheduleUseCase editSchedule) {
+            EditScheduleUseCase editSchedule, PublishScheduleUseCase publishSchedule) {
         this.viewSchedule = viewSchedule;
         this.generateSchedule = generateSchedule;
         this.editSchedule = editSchedule;
+        this.publishSchedule = publishSchedule;
     }
 
     @GetMapping
@@ -66,6 +70,15 @@ class ScheduleControllerV1 {
         var request = new Edition(new ScheduleRef(departmentId, month), EntityTag.parseRequired(ifMatch),
                 body.toChanges());
         return withTag(HttpStatus.OK, editSchedule.edit(scope(), request));
+    }
+
+    @PostMapping("/publish")
+    ResponseEntity<ScheduleGridV1> publish(@PathVariable UUID departmentId, @PathVariable YearMonth month,
+            @RequestHeader(name = HttpHeaders.IF_MATCH, required = false) String ifMatch,
+            @Valid @RequestBody PublishScheduleRequestV1 body) {
+        var request = new PublishRequest(new ScheduleRef(departmentId, month), EntityTag.parseRequired(ifMatch),
+                body.acknowledged());
+        return withTag(HttpStatus.OK, publishSchedule.publish(scope(), request));
     }
 
     private static ResponseEntity<ScheduleGridV1> withTag(HttpStatus status, ScheduleView view) {

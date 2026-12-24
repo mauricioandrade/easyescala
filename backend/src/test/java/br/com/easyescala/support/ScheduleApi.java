@@ -34,6 +34,14 @@ public final class ScheduleApi {
         return client.post(schedulePath + "/regenerate", "{\"employeeIds\":[" + ids + "]}", headers);
     }
 
+    public static MvcResult publish(ApiClient client, String schedulePath, String etag, List<String> acknowledged)
+            throws Exception {
+        var keys = acknowledged.stream().map(key -> "\"" + key + "\"").collect(Collectors.joining(","));
+        var headers = new HttpHeaders();
+        headers.setIfMatch(etag);
+        return client.post(schedulePath + "/publish", "{\"acknowledged\":[" + keys + "]}", headers);
+    }
+
     public static MvcResult edit(ApiClient client, String schedulePath, String etag, String... changes)
             throws Exception {
         var headers = new HttpHeaders();

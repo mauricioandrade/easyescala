@@ -56,6 +56,11 @@ final class SchedulingErrors {
                 "O funcionário não está neste setor em um dos dias escolhidos.");
     }
 
+    static BusinessException notALegalWarning() {
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "not-a-legal-warning",
+                "Só avisos graves da lei podem ser marcados como conhecidos.");
+    }
+
     static BusinessException monthOutOfRange(int maxMonths) {
         return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, "month-out-of-range",
                 "Escolha um mês até %d meses antes ou depois do atual.".formatted(maxMonths));

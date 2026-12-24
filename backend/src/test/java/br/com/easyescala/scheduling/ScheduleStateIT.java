@@ -11,7 +11,6 @@ import br.com.easyescala.support.ScheduleApi;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.test.web.servlet.MvcResult;
 
 class ScheduleStateIT extends ScheduleIntegrationTest {
 
@@ -62,10 +61,5 @@ class ScheduleStateIT extends ScheduleIntegrationTest {
 
         assertProblem(result, 409, "/schedule-published");
         assertThat(Json.<String>read(grid, "$.publishedBy")).isEqualTo(owner.userId().toString());
-    }
-
-    private static void assertProblem(MvcResult result, int status, String type) {
-        assertThat(result.getResponse().getStatus()).isEqualTo(status);
-        assertThat(Json.<String>read(result, "$.type")).endsWith(type);
     }
 }

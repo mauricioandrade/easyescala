@@ -17,7 +17,9 @@ class ScheduleRefusedHandlerV1 {
     ProblemDetail handleRefused(ScheduleRefusedException exception) {
         var refusal = switch (exception.reason()) {
             case BLOCKING_VIOLATION -> new Refusal(HttpStatus.UNPROCESSABLE_CONTENT, "blocking-violation",
-                    "A mudança não foi salva porque deixaria a escala com um problema impossível.");
+                    "Nada foi salvo: a escala ficaria com um problema impossível.");
+            case WARNINGS_NOT_ACKNOWLEDGED -> new Refusal(HttpStatus.CONFLICT, "warnings-not-acknowledged",
+                    "Confirme os avisos graves antes de publicar.");
         };
         var problem = ProblemDetail.forStatusAndDetail(refusal.status(), refusal.message());
         problem.setType(ProblemTypes.of(refusal.type()));

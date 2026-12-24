@@ -26,6 +26,7 @@ public class ScheduleRefusedException extends RuntimeException {
     }
 
     public enum Reason {
-        BLOCKING_VIOLATION
+        BLOCKING_VIOLATION,
+        WARNINGS_NOT_ACKNOWLEDGED
     }
 }

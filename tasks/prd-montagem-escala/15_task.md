@@ -32,15 +32,21 @@ Admin e gestor publicam a escala confirmando os avisos graves e marcam avisos re
 
 ## Testes
 
-- [ ] SchedulePublishIT: 2 avisos graves sem confirmar → 409 com a lista; confirmando → publica e guarda os 2; publicada recusa PATCH; aviso conhecido não pede confirmação
-- [ ] KnownWarningIT: criar, desfazer, motivo curto → 400, gestor com funcionário de outro setor → 404, mês seguinte mostra recolhido
+- [x] SchedulePublishIT: 2 avisos graves sem confirmar → 409 com a lista; confirmando → publica e guarda os 2; publicada recusa PATCH; aviso conhecido não pede confirmação
+- [x] KnownWarningIT: criar, desfazer, motivo curto → 400, gestor com funcionário de outro setor → 404, mês seguinte mostra recolhido
 
 ## Critérios de pronto
 
-- [ ] RF-34 e RF-35 atendidos
-- [ ] Comando de verificação passa: `cd backend && ./mvnw verify`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-34 e RF-35 atendidos
+- [x] Comando de verificação passa: `cd backend && ./mvnw verify`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 A chave da violação é a `ViolationKey` da tarefa 8.
+- Feito:
+  - `409 warnings-not-acknowledged` devolve só os avisos graves que faltam confirmar. O snapshot guarda todas as violações do momento, inclusive as conhecidas e as de atenção.
+  - `ScheduleOpener` junta setor, escala e mês; `openDraft` confere rascunho e versão para editar, regerar e publicar.
+  - **Avisos conhecidos:** `GET` mostra só as pessoas do setor pedido, mesmo que o aviso inclua outras. O gestor só desfaz um aviso se todas as pessoas dele forem do seu escopo; o admin desfaz qualquer um. Até 200 funcionários por aviso.
+  - `createdBy` e `publishedBy` são ids de usuário: o `scheduling` não depende do `identity`. Se a tela precisar do nome, é uma decisão à parte.
+  - Evento `SchedulePublished` publicado, sem ouvinte.

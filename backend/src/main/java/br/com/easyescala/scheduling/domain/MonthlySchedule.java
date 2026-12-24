@@ -31,6 +31,14 @@ public record MonthlySchedule(UUID id, UUID departmentId, YearMonth month, Sched
         return status == ScheduleStatus.DRAFT;
     }
 
+    /**
+     * The published schedule, with the version its draft had.
+     */
+    public MonthlySchedule publish(Publication newPublication) {
+        return new MonthlySchedule(id, departmentId, month, ScheduleStatus.PUBLISHED, versionNumber, newPublication,
+                version);
+    }
+
     public MonthlySchedule withNextVersion() {
         return new MonthlySchedule(id, departmentId, month, status, versionNumber, publication, version + 1);
     }

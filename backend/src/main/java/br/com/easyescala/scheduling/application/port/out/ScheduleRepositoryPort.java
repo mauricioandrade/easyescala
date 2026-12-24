@@ -2,6 +2,7 @@ package br.com.easyescala.scheduling.application.port.out;
 
 import br.com.easyescala.scheduling.domain.DayAssignment;
 import br.com.easyescala.scheduling.domain.MonthlySchedule;
+import br.com.easyescala.scheduling.domain.Violation;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.Collection;
@@ -35,6 +36,11 @@ public interface ScheduleRepositoryPort {
      * Replaces only the days in the list, under the same version rule.
      */
     MonthlySchedule replaceDays(UUID companyId, MonthlySchedule schedule, List<DayAssignment> days);
+
+    /**
+     * Stores the publication and a snapshot of the violations, under the same version rule.
+     */
+    MonthlySchedule publish(UUID companyId, MonthlySchedule published, List<Violation> violations);
 
     /**
      * Employees and an inclusive date range.

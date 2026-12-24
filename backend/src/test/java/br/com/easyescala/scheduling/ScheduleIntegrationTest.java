@@ -1,5 +1,8 @@
 package br.com.easyescala.scheduling;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import br.com.easyescala.shared.tenant.Role;
 import br.com.easyescala.support.ApiClient;
 import br.com.easyescala.support.ApiIntegrationTest;
 import br.com.easyescala.support.EmployeeApi;
@@ -13,9 +16,11 @@ import br.com.easyescala.support.StructureApi;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.web.servlet.MvcResult;
 
 /**
  * A company with the Pista department and the M (05:00-13:00) and T (13:00-21:00) shifts, seen on 2027-01-02.
@@ -67,5 +72,19 @@ abstract class ScheduleIntegrationTest extends ApiIntegrationTest {
                 .toArray(String[]::new);
         var pattern = PatternApi.createId(admin, "Ciclo " + UUID.randomUUID(), shifts);
         PatternApi.assign(admin, employeeId, Assignment.from(pattern, from));
+    }
+
+    protected ApiClient managerOf(UUID departmentId) throws Exception {
+        var email = IdentityFixture.uniqueEmail();
+        identity.grant(owner.companyId(), identity.member(email).getId(), Role.MANAGER);
+        var memberId = Json.<List<String>>read(admin.get("/api/v1/members?role=MANAGER"), "$.content[*].id").getFirst();
+        admin.put("/api/v1/members/" + memberId + "/departments",
+                "{\"departmentIds\":[\"%s\"]}".formatted(departmentId));
+        return client(email);
+    }
+
+    protected static void assertProblem(MvcResult result, int status, String type) {
+        assertThat(result.getResponse().getStatus()).isEqualTo(status);
+        assertThat(Json.<String>read(result, "$.type")).endsWith(type);
     }
 }
