@@ -34,16 +34,22 @@ Admin e gestor publicam confirmando os avisos graves, marcam avisos como conheci
 
 ## Testes
 
-- [ ] PublishDialog.test: confirmar e publicar; 409 atualiza a lista; sem avisos publica direto
-- [ ] KnownWarningDialog: motivo curto mostra erro
-- [ ] HolidayQueueDialog.test: aplicar a sugestão
+- [x] PublishDialog.test: confirmar e publicar; 409 atualiza a lista; sem avisos publica direto
+- [x] KnownWarningDialog: motivo curto mostra erro
+- [x] HolidayQueueDialog.test: aplicar a sugestão
 
 ## Critérios de pronto
 
-- [ ] RF-33 a RF-35 atendidos na tela
-- [ ] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
-- [ ] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
+- [x] RF-33 a RF-35 atendidos na tela
+- [x] Comando de verificação passa: `cd frontend && npm run lint && npm run typecheck && npm test`
+- [x] Commit na branch `feat/montagem-escala` (Conventional Commits, em inglês)
 
 ## Notas
 
 Nenhuma.
+
+- Feito:
+  - **Publicar:** confirma os avisos graves que estão na tela. No `409`, junta os que o servidor encontrou, recarrega a grade e pede a confirmação de novo.
+  - **Avisos conhecidos:** o botão aparece em cada aviso grave do rascunho; "Desfazer" fica no grupo recolhido, com o motivo e a data.
+  - **Fila do feriado:** aplica pelo `PATCH /days`. Quem estava num turno coberto e não foi sugerido recebe folga, com uma opção marcada que lista os nomes e pode ser desligada. Turno sem sugestão não muda.
+  - Os handlers da escala nos testes ficam em `test/mocks/scheduleHandlers.ts`.

@@ -1,4 +1,4 @@
-import type { GridCell, GridRow, ScheduleGrid, Violation } from "@/types/scheduleGrid";
+import type { GridCell, GridRow, HolidayQueue, KnownWarning, ScheduleGrid, Violation } from "@/types/scheduleGrid";
 
 export const SCHEDULE_ETAG = '"0"';
 const DATES = ["2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09"];
@@ -45,5 +45,21 @@ export function scheduleGrid(overrides: Partial<ScheduleGrid> = {}): ScheduleGri
     coverage: [{ date: "2027-02-06", shiftId: "s-1", required: 2, scheduled: 1,
       breakGaps: [{ time: "09:00", working: 0 }] }],
     violations: [shortRest()], ...overrides,
+  };
+}
+
+export function holidayQueue(overrides: Partial<HolidayQueue> = {}): HolidayQueue {
+  return {
+    date: "2027-02-09", holidayName: "Aniversário da cidade",
+    byShift: [{ shiftId: "s-1", needed: 1, suggested: ["emp-2"] }],
+    order: [{ employeeId: "emp-2", name: "Bruno", workedInYear: 0, workedLast: false },
+      { employeeId: "emp-1", name: "Ana", workedInYear: 1, workedLast: true }], ...overrides,
+  };
+}
+
+export function knownWarning(overrides: Partial<KnownWarning> = {}): KnownWarning {
+  return {
+    id: "kw-1", ruleCode: "INTER_SHIFT_REST", employees: [{ id: "emp-1", name: "Ana" }],
+    reason: "acordo entre os frentistas", createdBy: "u-1", createdAt: "2027-01-10T12:00:00Z", ...overrides,
   };
 }

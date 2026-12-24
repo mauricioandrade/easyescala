@@ -1,8 +1,9 @@
 import { useId } from "react";
 import type { ScheduleGrid } from "@/types/scheduleGrid";
-import { groupViolations, DISCLAIMER } from "@/utils/violationMessages";
+import { DISCLAIMER } from "@/utils/violationMessages";
 import { bySeverity, countLabel } from "@/utils/scheduleCells";
 import { KnownViolations } from "./KnownViolations";
+import { KnownWarningDialog } from "./KnownWarningDialog";
 import { ViolationSections } from "./ViolationSections";
 
 export function ViolationPanel({ grid }: { grid: ScheduleGrid }) {
@@ -18,8 +19,10 @@ export function ViolationPanel({ grid }: { grid: ScheduleGrid }) {
         <p aria-live="polite" className="text-sm">{summary || "Nenhum problema encontrado."}</p>
         <p className="text-sm text-muted-foreground">{DISCLAIMER}</p>
       </div>
-      <ViolationSections violations={active} names={grid} />
-      {known.length > 0 && <KnownViolations count={known.length} groups={groupViolations(known, grid)} />}
+      <ViolationSections violations={active} names={grid} renderLegalAction={(group) => (
+        grid.status === "DRAFT" && <KnownWarningDialog group={group} employees={grid.rows} />
+      )} />
+      <KnownViolations violations={known} grid={grid} />
     </section>
   );
 }

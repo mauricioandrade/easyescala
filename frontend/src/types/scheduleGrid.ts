@@ -75,3 +75,21 @@ export type ScheduleRef = { departmentId: string; month: string };
 export type DayValue = { kind: Exclude<DayKind, "UNSET">; shiftId: string | null; breakStart: string | null };
 
 export type DayChange = DayValue & { employeeId: string; date: string };
+
+export type HolidayQueue = {
+  date: string;
+  holidayName: string;
+  byShift: { shiftId: string; needed: number; suggested: string[] }[];
+  order: { employeeId: string; name: string; workedInYear: number; workedLast: boolean }[];
+};
+
+export type KnownWarning = {
+  id: string;
+  ruleCode: RuleCode;
+  employees: { id: string; name: string }[];
+  reason: string;
+  createdBy: string;
+  createdAt: string;
+};
+
+export type KnownWarningInput = { ruleCode: RuleCode; employeeIds: string[]; reason: string };

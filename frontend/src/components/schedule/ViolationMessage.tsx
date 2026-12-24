@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { Severity } from "@/types/scheduleGrid";
 import type { ViolationGroup } from "@/utils/violationMessages";
@@ -8,9 +9,9 @@ const EDGE_CLASSES: Record<Severity, string> = {
   ADVISORY: "border-amber-600",
 };
 
-type ViolationMessageProps = { group: ViolationGroup; severity: Severity };
+type ViolationMessageProps = { group: ViolationGroup; severity: Severity; action?: ReactNode };
 
-export function ViolationMessage({ group, severity }: ViolationMessageProps) {
+export function ViolationMessage({ group, severity, action }: ViolationMessageProps) {
   return (
     <article className={cn("grid gap-1 border-l-2 pl-3 text-sm", EDGE_CLASSES[severity])}>
       <h4 className="font-medium">{group.title}</h4>
@@ -19,6 +20,7 @@ export function ViolationMessage({ group, severity }: ViolationMessageProps) {
         {group.findings.map(({ key, text }) => <li key={key}>{text}</li>)}
       </ul>
       {group.risk && <p className="text-muted-foreground">Risco: {group.risk}</p>}
+      {action}
     </article>
   );
 }

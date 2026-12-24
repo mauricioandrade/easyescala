@@ -10,7 +10,7 @@ export function ScheduleBoard({ schedule }: { schedule: Versioned<Grid> }) {
   const grid = schedule.data;
   return (
     <div className="grid min-w-0 gap-4">
-      <ScheduleStatusLine grid={grid} />
+      <ScheduleStatusLine schedule={schedule} />
       {grid.status === "DRAFT" ? <EditableSchedule schedule={schedule} /> : <ScheduleGrid grid={grid} />}
       <ScheduleLegend grid={grid} />
       <ViolationPanel grid={grid} />

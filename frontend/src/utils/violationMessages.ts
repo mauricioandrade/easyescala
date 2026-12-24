@@ -7,6 +7,8 @@ export const DISCLAIMER = "Estes avisos são uma orientação com base na lei. N
 
 export type ViolationGroup = {
   id: string;
+  code: RuleCode;
+  employeeIds: string[];
   title: string;
   rule: string;
   risk?: string;
@@ -51,6 +53,10 @@ export type ViolationNames = {
   rows: Pick<GridRow, "employeeId" | "name">[];
 };
 
+export function ruleTitle(code: RuleCode): string {
+  return TEXTS[code].title;
+}
+
 /** One group for each rule and limit, so the law is told once for everyone it applies to. */
 export function groupViolations(violations: Violation[], names: ViolationNames): ViolationGroup[] {
   const groups = new Map<string, ViolationGroup>();
@@ -58,8 +64,12 @@ export function groupViolations(violations: Violation[], names: ViolationNames):
     const text = TEXTS[violation.code];
     const rule = withSource(text.rule(violation.facts), violation.legalSource);
     const id = `${violation.code}|${rule}`;
-    const group = groups.get(id) ?? { id, title: text.title, rule, risk: text.risk, findings: [] };
+    const group = groups.get(id)
+      ?? { id, code: violation.code, employeeIds: [], title: text.title, rule, risk: text.risk, findings: [] };
     group.findings.push({ key: violation.key, text: findingText(violation, names) });
+    if (violation.employeeId && !group.employeeIds.includes(violation.employeeId)) {
+      group.employeeIds.push(violation.employeeId);
+    }
     groups.set(id, group);
   }
   return [...groups.values()];

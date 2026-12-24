@@ -4,6 +4,7 @@ import type { Versioned } from "@/services/apiClient";
 import type { ScheduleGrid as Grid } from "@/types/scheduleGrid";
 import { selectedDays } from "@/utils/gridSelection";
 import { CellPicker } from "./CellPicker";
+import { HolidayQueues } from "./HolidayQueues";
 import { RegenerateDialog } from "./RegenerateDialog";
 import { ScheduleGrid } from "./ScheduleGrid";
 import { SelectionBar } from "./SelectionBar";
@@ -18,7 +19,10 @@ export function EditableSchedule({ schedule }: { schedule: Versioned<Grid> }) {
     <div className="grid min-w-0 gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SelectionBar count={days.length} onChange={openPicker} onClear={selection.clear} />
-        <RegenerateDialog schedule={schedule} />
+        <div className="flex flex-wrap gap-2">
+          <HolidayQueues schedule={schedule} />
+          <RegenerateDialog schedule={schedule} />
+        </div>
       </div>
       <ScheduleGrid grid={grid} selection={selection} />
       {isPicking && <CellPicker schedule={schedule} days={days} onClose={() => setIsPicking(false)} />}

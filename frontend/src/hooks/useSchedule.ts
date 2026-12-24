@@ -7,8 +7,10 @@ import { SHARED_DATA_STALE_TIME_MS } from "@/utils/queryClient";
 
 type VersionedGrid = Versioned<ScheduleGrid>;
 
+export const SCHEDULES_KEY = "schedules";
+
 export function scheduleKey({ departmentId, month }: ScheduleRef): string[] {
-  return ["schedules", departmentId, month];
+  return [SCHEDULES_KEY, departmentId, month];
 }
 
 export function useSchedule(ref: ScheduleRef): UseQueryResult<VersionedGrid> {

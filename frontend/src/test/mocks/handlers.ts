@@ -10,8 +10,7 @@ import {
 } from "@/test/fixtures/schedule";
 import { companyAdminSession } from "@/test/fixtures/session";
 import { department, departmentOption, establishment } from "@/test/fixtures/structure";
-import { assignmentPreview, holidayBalance, patternAssignment } from "@/test/fixtures/employeeSchedule";
-import { SCHEDULE_ETAG, scheduleGrid } from "@/test/fixtures/scheduleGrid";
+import { scheduleHandlers } from "./scheduleHandlers";
 
 export const handlers: HttpHandler[] = [
   http.get("*/api/v1/auth/session", () => HttpResponse.json(companyAdminSession())),
@@ -82,18 +81,5 @@ export const handlers: HttpHandler[] = [
     HttpResponse.json([coverageRequirement()], { headers: { ETag: COVERAGE_ETAG } })),
   http.put("*/api/v1/coverage-requirements", () =>
     HttpResponse.json([coverageRequirement()], { headers: { ETag: '"8"' } })),
-  http.get("*/api/v1/schedules/:departmentId/:month", () =>
-    HttpResponse.json(scheduleGrid(), { headers: { ETag: SCHEDULE_ETAG } })),
-  http.patch("*/api/v1/schedules/:departmentId/:month/days", () =>
-    HttpResponse.json(scheduleGrid(), { headers: { ETag: '"1"' } })),
-  http.post("*/api/v1/schedules/:departmentId/:month/regenerate", () =>
-    HttpResponse.json(scheduleGrid(), { headers: { ETag: '"1"' } })),
-  http.post("*/api/v1/schedules/:departmentId/:month/generate", () =>
-    HttpResponse.json(scheduleGrid(), { status: 201, headers: { ETag: SCHEDULE_ETAG } })),
-  http.get("*/api/v1/employees/:id/pattern-assignments", () => HttpResponse.json([patternAssignment()])),
-  http.post("*/api/v1/employees/:id/pattern-assignments", () =>
-    HttpResponse.json(patternAssignment(), { status: 201 })),
-  http.post("*/api/v1/employees/:id/pattern-assignments/preview", () => HttpResponse.json(assignmentPreview())),
-  http.get("*/api/v1/employees/:id/holiday-balance", () => HttpResponse.json(holidayBalance())),
-  http.put("*/api/v1/employees/:id/holiday-balance/opening", () => HttpResponse.json(holidayBalance())),
+  ...scheduleHandlers,
 ];

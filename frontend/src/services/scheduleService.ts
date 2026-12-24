@@ -1,5 +1,6 @@
-import type { DayChange, ScheduleGrid, ScheduleRef } from "@/types/scheduleGrid";
-import { requestVersioned, type Versioned } from "./apiClient";
+import type { DayChange, HolidayQueue, ScheduleGrid, ScheduleRef } from "@/types/scheduleGrid";
+import { withQuery } from "@/utils/queryString";
+import { apiGet, requestVersioned, type Versioned } from "./apiClient";
 
 function scheduleUrl({ departmentId, month }: ScheduleRef): string {
   return `/api/v1/schedules/${encodeURIComponent(departmentId)}/${encodeURIComponent(month)}`;
@@ -22,4 +23,15 @@ export function regenerateSchedule(
 ): Promise<Versioned<ScheduleGrid>> {
   return requestVersioned<ScheduleGrid>("POST", `${scheduleUrl(ref)}/regenerate`,
     { body: { employeeIds }, ifMatch: etag });
+}
+
+export function publishSchedule(
+  ref: ScheduleRef, acknowledged: string[], etag: string,
+): Promise<Versioned<ScheduleGrid>> {
+  return requestVersioned<ScheduleGrid>("POST", `${scheduleUrl(ref)}/publish`,
+    { body: { acknowledged }, ifMatch: etag });
+}
+
+export function getHolidayQueue(ref: ScheduleRef, date: string): Promise<HolidayQueue> {
+  return apiGet<HolidayQueue>(withQuery(`${scheduleUrl(ref)}/holiday-queue`, { date }));
 }
