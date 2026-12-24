@@ -46,5 +46,6 @@ export function toShiftInput(values: ShiftValues): ShiftInput {
 }
 
 export function shiftHours(start: string, end: string): string {
-  return end <= start ? `${start}–${end} (dia seguinte)` : `${start}–${end}`;
+  if (end === start) return `${start}–${end} (24 h)`;
+  return end < start ? `${start}–${end} (dia seguinte)` : `${start}–${end}`;
 }

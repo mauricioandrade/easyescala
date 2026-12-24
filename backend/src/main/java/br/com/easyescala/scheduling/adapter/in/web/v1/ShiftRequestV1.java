@@ -39,10 +39,6 @@ record ShiftRequestV1(
             throw new ScheduleDataException(SUNDAY_TYPE, "sundayEnd",
                     "Informe o início e o fim do horário de domingo e feriado.");
         }
-        try {
-            return new ShiftTimes(sundayStart, sundayEnd);
-        } catch (ScheduleDataException invalid) {
-            throw new ScheduleDataException(SUNDAY_TYPE, "sundayEnd", invalid.getMessage());
-        }
+        return new ShiftTimes(sundayStart, sundayEnd);
     }
 }

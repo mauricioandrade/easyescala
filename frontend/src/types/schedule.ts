@@ -33,6 +33,7 @@ export type PatternTemplate = {
   key: string;
   name: string;
   twelveByThirtySix: boolean;
+  requiresAgreement: boolean;
   positions: ("WORK" | "REST")[];
 };
 

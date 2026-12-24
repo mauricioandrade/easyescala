@@ -26,6 +26,17 @@ class PlannedTotalsTest {
     }
 
     @Test
+    void shouldCountWholeTwentyFourHourShiftOnTheDayItStarts() {
+        var wholeDay = work(ANA, "2027-02-10", "07:00", "07:00");
+        var context = ContextBuilder.of(wholeDay).build();
+
+        var totals = PlannedTotals.of(context, context.days());
+
+        assertThat(totals.month()).isEqualTo(Duration.ofHours(23));
+        assertThat(totals.night()).isEqualTo(Duration.ofHours(8));
+    }
+
+    @Test
     void shouldCountNightInReducedHours() {
         var night = work(ANA, "2027-02-10", "22:00", "05:00");
         var context = ContextBuilder.of(night).build();

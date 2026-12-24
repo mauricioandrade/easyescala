@@ -6,7 +6,7 @@ import { FormDialog } from "../structure/FormDialog";
 import { SubmitButton } from "../SubmitButton";
 import { ShiftFields } from "./ShiftFields";
 
-const DESCRIPTION = "Fim antes do início significa que o turno termina no dia seguinte. "
+const DESCRIPTION = "Fim antes do início significa que o turno termina no dia seguinte; fim igual ao início, um turno de 24 h. "
   + "O café é tirado num dos horários informados, com a duração do intervalo.";
 
 export function ShiftDialog({ shift }: { shift?: Shift }) {

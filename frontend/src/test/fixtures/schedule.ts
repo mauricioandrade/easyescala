@@ -34,9 +34,11 @@ export function schedulePattern(overrides: Partial<SchedulePattern> = {}): Sched
 }
 
 export const PATTERN_TEMPLATES: PatternTemplate[] = [
-  { key: "5x2", name: "5x2", twelveByThirtySix: false,
+  { key: "5x2", name: "5x2", twelveByThirtySix: false, requiresAgreement: false,
     positions: ["WORK", "WORK", "WORK", "WORK", "WORK", "REST", "REST"] },
-  { key: "12x36", name: "12x36", twelveByThirtySix: true, positions: ["WORK", "REST"] },
+  { key: "12x36", name: "12x36", twelveByThirtySix: true, requiresAgreement: false, positions: ["WORK", "REST"] },
+  { key: "24x48", name: "24x48", twelveByThirtySix: false, requiresAgreement: true,
+    positions: ["WORK", "REST", "REST"] },
 ];
 
 export const NATIONAL_HOLIDAY: Holiday = { id: null, date: "2026-12-25", name: "Natal", scope: "NATIONAL" };

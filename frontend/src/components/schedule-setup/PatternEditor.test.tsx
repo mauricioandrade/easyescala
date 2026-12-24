@@ -38,6 +38,17 @@ describe("PatternEditor", () => {
     expect(calls[0]?.body).toEqual({ name: "12x36", twelveByThirtySix: true, positions: ["s-2", null] });
   });
 
+  it("should warn about the collective agreement only for templates that need one", async () => {
+    renderEditor();
+    await screen.findByRole("option", { name: "24x48" });
+
+    await userEvent.selectOptions(screen.getByLabelText("Modelo"), "24x48");
+    expect(screen.getByText(/só é aceita com acordo ou convenção coletiva/)).toBeVisible();
+    await userEvent.selectOptions(screen.getByLabelText("Modelo"), "12x36");
+
+    expect(screen.queryByText(/convenção coletiva/)).not.toBeInTheDocument();
+  });
+
   it("should change and remove days of an existing pattern", async () => {
     const calls = captureRequests("put", "*/api/v1/schedule-patterns/p-1", schedulePattern());
     renderEditor(schedulePattern());

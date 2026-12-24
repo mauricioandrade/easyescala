@@ -50,5 +50,5 @@ A checagem de "padrão em uso" é completada na tarefa 7 (atribuições).
   - `PatternUsageAdapter.isInUse` devolve sempre `false`; a tarefa 7 deve consultar `pattern_assignments`.
   - Turno inexistente ou de outra empresa no padrão → 404; turno arquivado → 422 `shift-archived`.
   - Filtro de status compartilhado: `StatusFilter`, renomeado de `ShiftStatusFilter`.
-  - **Pendente de decisão do usuário:** os modelos 24x48 e 24x72 pedem um turno de 24 h, mas o RF-02 recusa turno com fim igual ao início. Por enquanto o modelo aparece e o admin escolhe os turnos.
+  - **Resolvido em 23/12/2026:** fim igual ao início passou a valer como turno de 24 h (`V15`), e os modelos 24x48 e 24x72 mostram que dependem de acordo ou convenção coletiva (`requiresAgreement`). Antes: os modelos 24x48 e 24x72 pedem um turno de 24 h, mas o RF-02 recusa turno com fim igual ao início. Por enquanto o modelo aparece e o admin escolhe os turnos.
   - O 12x72 é um ciclo de 7 dias com 2 dias de trabalho em turnos diferentes (dia e noite), para dar 72 h de descanso.

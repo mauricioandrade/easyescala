@@ -8,7 +8,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 /**
- * Start and end of a shift. An end at or before the start means the shift ends on the next day.
+ * Start and end of a shift. An end at or before the start means the shift ends on the next day, so
+ * equal times are a 24-hour shift.
  */
 public record ShiftTimes(LocalTime start, LocalTime end) {
 
@@ -17,14 +18,10 @@ public record ShiftTimes(LocalTime start, LocalTime end) {
         Objects.requireNonNull(end, "end is required");
         start = start.truncatedTo(ChronoUnit.MINUTES);
         end = end.truncatedTo(ChronoUnit.MINUTES);
-        if (start.equals(end)) {
-            throw new ScheduleDataException("invalid-shift-times", "end",
-                    "O fim do turno não pode ser igual ao início.");
-        }
     }
 
     public boolean crossesMidnight() {
-        return end.isBefore(start);
+        return !end.isAfter(start);
     }
 
     public Duration length() {

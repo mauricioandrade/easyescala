@@ -145,7 +145,7 @@ Esta entrega cobre o coração do EasyEscala (visão §6.1). O admin e o gestor 
 - **RF-02 / RF-03**
   - Dado o turno M (05:00–13:00; domingo e feriado 06:00–13:00), quando o dia é domingo, então a grade usa 06:00–13:00 e conta 6 h trabalhadas (7 h menos 1 h de intervalo).
   - Dado um turno 22:00–06:00 no dia 10, então ele aparece no dia 10, e o descanso até o próximo turno conta a partir das 06:00 do dia 11.
-  - Dado um turno com fim igual ao início, quando o admin salva, então é recusado.
+  - Dado um turno com fim igual ao início, quando o admin salva, então ele vale como turno de 24 h (decisão de 23/12/2026, para 24x48 e 24x72).
 - **RF-04 / RF-05**
   - Dado o modelo 12x36, quando o admin cria o padrão, então o ciclo tem 2 posições (turno de 12 h, folga).
   - Dada a lista de modelos, então a 6x1 não aparece.
@@ -265,7 +265,7 @@ Esta entrega cobre o coração do EasyEscala (visão §6.1). O admin e o gestor 
 
 ## 13. Questões em aberto
 
-- [ ] Fórmula oficial da média semanal no mês (Portaria 2.041, art. 8º) e se o mês é o calendário: conferir o texto oficial (time).
+- [ ] Fórmula da média semanal no mês (Portaria 2.041, arts. 3º e 8º): fontes secundárias lidas em 23/12/2026 confirmam o mês-calendário e o limite × dias ÷ 7, como no código. Falta conferir no DOU (time).
 - [ ] Redação retificada do art. 4º §3º (repouso dentro de 6 dias seguidos) e se a regra do domingo vale para a 12x36 (liminar no STF): conferir (time).
 - [ ] Base legal da folga de feriado "na mesma semana" (decisão de 22/12/2026); a Lei 605/49 não fixa prazo: confirmar com o contador do piloto.
 - [ ] Funcionário transferido no meio do mês: aparece nas duas escalas, cada uma só nos seus dias? (Proposta: sim; confirmar.)

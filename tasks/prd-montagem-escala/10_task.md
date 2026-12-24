@@ -44,4 +44,4 @@ Média do mês: decisão de 22/12/2026 (fórmula provisória até conferir o art
   - Limites calculados em `WeeklyLimits` (soma do limite de cada dia). A semana cortada pelo fim do mês compara as horas já conhecidas com o limite inteiro.
   - Intervalo: a jornada é contada **sem** o intervalo (CLT art. 71, § 2º). Um turno 06:00–12:15 com 15 min tem 6 h e não pede 1 h. A faixa curta vale acima de 4 h; 4 h exatas não avisam.
   - Dias do mesmo funcionário com o mesmo problema de intervalo viram um só aviso, com todas as datas, para não encher o painel.
-  - **Pendente de decisão do usuário:** a 12x36 estoura o limite semanal semana sim, semana não (4 plantões). A techspec não a exclui de `WEEKLY_HOURS`, então o aviso aparece, além do da média do mês.
+  - **Decidido em 23/12/2026: manter o aviso.** a 12x36 estoura o limite semanal semana sim, semana não (4 plantões). A techspec não a exclui de `WEEKLY_HOURS`, então o aviso aparece, além do da média do mês.

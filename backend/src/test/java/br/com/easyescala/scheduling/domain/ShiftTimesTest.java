@@ -27,9 +27,13 @@ class ShiftTimesTest {
     }
 
     @Test
-    void shouldRefuseShiftWhenEndEqualsStart() {
-        assertThatThrownBy(() -> times("06:00", "06:00")).isInstanceOf(ScheduleDataException.class)
-                .hasFieldOrPropertyWithValue("type", "invalid-shift-times");
+    void shouldLastTwentyFourHoursWhenEndEqualsStart() {
+        var wholeDay = times("07:00", "07:00");
+
+        assertThat(wholeDay.length()).isEqualTo(Duration.ofHours(24));
+        assertThat(wholeDay.endOn(DAY_10)).isEqualTo(LocalDateTime.parse("2027-02-11T07:00"));
+        assertThat(wholeDay.containsStrictly(LocalTime.of(3, 0))).isTrue();
+        assertThat(wholeDay.containsStrictly(LocalTime.of(7, 0))).isFalse();
     }
 
     @Test

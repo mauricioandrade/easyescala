@@ -48,16 +48,23 @@ class ShiftIT extends ApiIntegrationTest {
     }
 
     @Test
-    void shouldRefuseRepeatedCodeAndInvalidTimes() throws Exception {
+    void shouldCreateTwentyFourHourShiftWhenEndEqualsStart() throws Exception {
+        var wholeDay = NIGHT.replace("\"06:00\"", "\"22:00\",\"sundayStart\":\"07:00\",\"sundayEnd\":\"07:00\"");
+
+        var created = ShiftApi.create(admin, wholeDay);
+
+        assertThat(created.getResponse().getStatus()).isEqualTo(201);
+        assertThat(Json.<String>read(created, "$.end")).isEqualTo("22:00");
+    }
+
+    @Test
+    void shouldRefuseRepeatedCode() throws Exception {
         ShiftApi.create(admin, ShiftApi.MORNING);
 
         var repeated = ShiftApi.create(admin, ShiftApi.MORNING.replace("Manhã", "Outro"));
-        var sameTimes = ShiftApi.create(admin, NIGHT.replace("\"06:00\"", "\"22:00\""));
 
         assertThat(repeated.getResponse().getStatus()).isEqualTo(409);
         assertThat(Json.<String>read(repeated, "$.type")).endsWith("/shift-code-taken");
-        assertThat(sameTimes.getResponse().getStatus()).isEqualTo(422);
-        assertThat(Json.<String>read(sameTimes, "$.errors[0].field")).isEqualTo("end");
     }
 
     @Test

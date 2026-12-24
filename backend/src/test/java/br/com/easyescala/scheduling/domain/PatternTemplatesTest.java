@@ -32,6 +32,14 @@ class PatternTemplatesTest {
     }
 
     @Test
+    void shouldMarkTwentyFourHourTemplatesAsDependingOnCollectiveAgreement() {
+        var flagged = PatternTemplates.all().stream().filter(PatternTemplate::requiresAgreement)
+                .map(PatternTemplate::key).toList();
+
+        assertThat(flagged).containsExactly("24x48", "24x72");
+    }
+
+    @Test
     void shouldRefusePatternWithoutPositionsOrLongerThanLimit() {
         var tooLong = Collections.nCopies(PatternDefinition.MAX_POSITIONS + 1, PatternPosition.rest());
 

@@ -197,7 +197,7 @@ Horários do dia são guardados como `int` com o minuto do dia, porque o `hibern
 | Tabela | Campos principais | Restrições |
 |---|---|---|
 | `schedule_settings` | `company_id PK`, `week_start smallint` (1–7, ISO; padrão 1), `commerce boolean` (padrão false), `version` | linha criada sob demanda (ausente = padrão) |
-| `shifts` | `id`, `company_id`, `code varchar(6)`, `name varchar(60)`, `start_minute`, `end_minute`, `sunday_start_minute?`, `sunday_end_minute?` (minuto do dia, 0–1439), `break_minutes int`, `break_slot_minutes int[]` (faixas de café, na ordem; ajuste da tarefa 4, no lugar da tabela `shift_break_slots`), `archived_at`, `version` | `start ≠ end`; único `(company_id, lower(code))` entre ativos |
+| `shifts` | `id`, `company_id`, `code varchar(6)`, `name varchar(60)`, `start_minute`, `end_minute`, `sunday_start_minute?`, `sunday_end_minute?` (minuto do dia, 0–1439), `break_minutes int`, `break_slot_minutes int[]` (faixas de café, na ordem; ajuste da tarefa 4, no lugar da tabela `shift_break_slots`), `archived_at`, `version` | `start = end` é turno de 24 h (`V15`); único `(company_id, lower(code))` entre ativos |
 | `schedule_patterns` | `id`, `company_id`, `name varchar(60)`, `twelve_by_thirty_six boolean`, `archived_at`, `version` | único `(company_id, lower(name))` |
 | `schedule_pattern_positions` | `pattern_id`, `position int`, `shift_id?` (nulo = folga) | PK `(pattern_id, position)`; 1 ≤ N ≤ 56 |
 | `pattern_assignments` | `id`, `company_id`, `employee_id`, `pattern_id`, `anchor_date`, `valid_from`, `valid_to?`, `created_by`, `created_at` | sem sobreposição de vigência por funcionário (exclusão por `daterange`) |

@@ -20,6 +20,6 @@ describe("patternRules", () => {
   it("should keep the typed name when applying a template", () => {
     const values = PATTERN_TEMPLATES.map((template) => fromTemplate(template, "s-1", "Frentistas"));
 
-    expect(values.map((value) => value.name)).toEqual(["Frentistas", "Frentistas"]);
+    expect(values.map((value) => value.name)).toEqual(["Frentistas", "Frentistas", "Frentistas"]);
   });
 });

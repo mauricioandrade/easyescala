@@ -5,6 +5,9 @@ import type { PatternTemplate, Shift } from "@/types/schedule";
 import { shiftSelectOptions } from "@/utils/patternRules";
 import { LabeledSelect } from "./LabeledSelect";
 
+const AGREEMENT_NOTE = "A CLT não regula turnos de 24 h: em geral, esta escala só é aceita com acordo ou convenção "
+  + "coletiva. Isto é uma orientação, não parecer jurídico.";
+
 type PatternTemplatePickerProps = { shifts: Shift[]; onApply: (template: PatternTemplate, shiftId: string) => void };
 
 export function PatternTemplatePicker({ shifts, onApply }: PatternTemplatePickerProps) {
@@ -24,6 +27,7 @@ export function PatternTemplatePicker({ shifts, onApply }: PatternTemplatePicker
         <LabeledSelect id={`${id}-shift`} label="Turno do modelo" value={shiftId} onChange={setChosenShift}
           options={shiftSelectOptions(shifts)} />
       </div>
+      {template?.requiresAgreement && <p className="text-sm text-muted-foreground">{AGREEMENT_NOTE}</p>}
       <Button type="button" variant="outline" size="sm" disabled={!template || !shiftId}
         onClick={() => template && onApply(template, shiftId)}>
         Usar modelo
